@@ -1,7 +1,7 @@
 {
   "date": "2026-11-28",
   "day_number": 154,
-  "in_progress": true,
+  "in_progress": false,
   "sleep": {
     "sleep_start": "23:20",
     "sleep_end": "05:30",
@@ -297,5 +297,6 @@
   "assumptions": [
     "Lunch time not given (placeholder 13:00). Bream weight treated as cooked/eaten; potatoes 120g of a 280g baked batch (43%).",
     "Rhinolast ran out — PM spray not taken today; paused until further notice."
-  ]
+  ],
+  "steps": 4000
 }

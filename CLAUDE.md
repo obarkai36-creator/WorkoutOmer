@@ -78,7 +78,9 @@
   2026-11-26 (left at home while traveling). Rhinolast spray paused from
   2026-11-28 PM / 2026-11-29 AM until further notice (ran out) — open-ended
   window (end 2099-12-31); set a real end date when the user restocks, and
-  don't remind about the spray meanwhile. Add any future
+  don't remind about the spray meanwhile. Bilaxten pill likewise paused from
+  2026-11-29 until further notice (per user) — no AM allergy reminders at all
+  while both are paused. Add any future
   pause there (then re-export the affected dates).
 
 - Travel #2 (Tuesday 2026-11-24 out, Thursday 2026-11-26 back, per user
