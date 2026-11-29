@@ -1,7 +1,7 @@
 {
   "date": "2026-11-29",
   "day_number": 155,
-  "in_progress": true,
+  "in_progress": false,
   "sleep": {
     "sleep_start": "23:15",
     "sleep_end": "05:40",
@@ -10,16 +10,16 @@
     "notes": "6.4h (night of 2026-11-28) — below the 7-9h target band."
   },
   "workout_today": false,
-  "caffeine_shots": 1,
+  "caffeine_shots": 5,
   "micros_sperm_priority": {
-    "zinc_mg": 2.8,
-    "selenium_mcg": 0,
-    "folate_mcg_dfe": 100,
-    "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 0,
-    "vitamin_d_iu": 0,
-    "vitamin_e_mg": 0,
-    "lycopene_mg": 0
+    "zinc_mg": 30.8,
+    "selenium_mcg": 170,
+    "folate_mcg_dfe": 335,
+    "omega3_epa_dha_mg": 1000,
+    "vitamin_c_mg": 1189,
+    "vitamin_d_iu": 2000,
+    "vitamin_e_mg": 137,
+    "lycopene_mg": 25.8
   },
   "status_note": "In progress. Slept 6.4h.",
   "items": [
@@ -44,9 +44,171 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "10:00",
+      "name": "Cherry tomatoes",
+      "category": "food",
+      "qty": "20 pieces",
+      "kcal": 53,
+      "protein_g": 2.74,
+      "carbs_g": 11.74,
+      "fat_g": 0.6,
+      "fiber_g": 3.6,
+      "note": "standard reference."
+    },
+    {
+      "time": "10:00",
+      "name": "Yellow cheese, 9% (Tnuva Emek Light)",
+      "category": "food",
+      "qty": "3 slices (75 g)",
+      "kcal": 150,
+      "protein_g": 22.5,
+      "carbs_g": 0,
+      "fat_g": 6.75,
+      "fiber_g": 0
+    },
+    {
+      "time": "10:00",
+      "name": "Advance Physician Formulas Vitamin C+D3+E+Zinc+Selenium",
+      "category": "supplement",
+      "qty": "2 capsules",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0,
+      "note": "\"essential 5\"."
+    },
+    {
+      "time": "11:05",
+      "name": "Double espresso",
+      "category": "drink",
+      "qty": "2 shots",
+      "kcal": 5,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "12:15",
+      "name": "Lunch — build-your-own large salad (Wolt receipt)",
+      "category": "food",
+      "qty": "1 large salad: cucumber, red onion, cherry tomatoes, white + red cabbage, roasted sweet potato, roasted cauliflower, croutons + 2× chicken breast, pesto + lemon, no bread",
+      "kcal": 820,
+      "protein_g": 70,
+      "carbs_g": 60,
+      "fat_g": 32,
+      "fiber_g": 12,
+      "note": "receipt 11:46 delivery, eaten ~12:15 (placeholder). Portions estimated: ~350g raw veg, ~80g roasted sweet potato, ~60g roasted cauliflower, ~25g croutons, ~200g grilled chicken (2 add-ons), ~30g pesto. Credits ~40mcg selenium, ~2.5mg zinc, ~6mg lycopene, ~90mg vitamin C, ~120mcg folate, ~3mg vitamin E."
+    },
+    {
+      "time": "16:30",
+      "name": "Banana cake",
+      "category": "food",
+      "qty": "20 g",
+      "kcal": 70,
+      "protein_g": 1,
+      "carbs_g": 10,
+      "fat_g": 3,
+      "fiber_g": 0.3,
+      "note": "generic banana loaf (~350kcal/100g)."
+    },
+    {
+      "time": "16:30",
+      "name": "Double espresso",
+      "category": "drink",
+      "qty": "2 shots",
+      "kcal": 5,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "17:15",
+      "name": "Omega-3 fish oil (EPA/DHA)",
+      "category": "supplement",
+      "qty": "1 serving",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Angel PRO Pita",
+      "category": "food",
+      "qty": "2 units (125 g)",
+      "kcal": 251.2,
+      "protein_g": 25.8,
+      "carbs_g": 28.4,
+      "fat_g": 2.4,
+      "fiber_g": 7.4
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Yellow cheese, 9% (Tnuva Emek Light)",
+      "category": "food",
+      "qty": "4 slices (100 g)",
+      "kcal": 200,
+      "protein_g": 30,
+      "carbs_g": 0,
+      "fat_g": 9,
+      "fiber_g": 0
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Simfonia cheese spread",
+      "category": "food",
+      "qty": "30 g",
+      "kcal": 32.4,
+      "protein_g": 2.94,
+      "carbs_g": 1.38,
+      "fat_g": 1.5,
+      "fiber_g": 0,
+      "note": "verified label rate."
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Bulgarit cheese 5%",
+      "category": "food",
+      "qty": "20 g",
+      "kcal": 21,
+      "protein_g": 2.8,
+      "carbs_g": 0.2,
+      "fat_g": 1,
+      "fiber_g": 0
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Cherry tomatoes",
+      "category": "food",
+      "qty": "25 pieces",
+      "kcal": 66.3,
+      "protein_g": 3.4,
+      "carbs_g": 14.7,
+      "fat_g": 0.75,
+      "fiber_g": 4.5,
+      "note": "standard reference."
+    },
+    {
+      "time": "20:30",
+      "name": "Creatine monohydrate",
+      "category": "supplement",
+      "qty": "5 g",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ],
   "assumptions": [
-    "Allergy meds (Bilaxten + Rhinolast) paused until further notice."
-  ]
+    "Allergy meds (Bilaxten + Rhinolast) paused until further notice.",
+    "Dinner time not given (placeholder 19:00); lunch eaten ~12:15 after the 11:46 delivery (placeholder)."
+  ],
+  "steps": 7500
 }
