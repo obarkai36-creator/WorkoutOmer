@@ -398,15 +398,15 @@ const SNAPSHOT = [
   { name: "Forearm Twists",       section: "Arms", latest: { sets: 4, reps: 8, weight: 36, text: "18kg each × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 36, text: "18kg each × 4×8" } },
 
   // ---- Legs (incl. calves) ----
-  { name: "Calf Raises Machine",          section: "Legs", latest: { sets: 4, reps: 10, weight: 81, text: "81kg × 4×10 (inc. frame; ties best)" }, best: { sets: 4, reps: 10, weight: 81, text: "81kg × 4×10 (inc. frame)" } },
+  { name: "Calf Raises Machine",          section: "Legs", latest: { sets: 4, reps: 11, weight: 81, text: "81kg × 4×11 (inc. frame; new PR)" }, best: { sets: 4, reps: 11, weight: 81, text: "81kg × 4×11 (inc. frame)" } },
   { name: "Standing Calf Raises (Frame)", section: "Legs", latest: { sets: 4, reps: 11, weight: 73.5, text: "73.5kg × 4×11" }, best: { sets: 4, reps: 11, weight: 73.5, text: "73.5kg × 4×11" } },
-  { name: "Dumbbell Calf Raise",          section: "Legs", latest: { sets: 4, reps: 8, weight: 52, text: "26kg each × 4×8 (not a PR by est. 1RM)" }, best: { sets: 4, reps: 12, weight: 48, text: "24kg each × 4×12" } },
+  { name: "Dumbbell Calf Raise",          section: "Legs", latest: { sets: 4, reps: 8, weight: 52, text: "26kg each × 4×8 (repeat)" }, best: { sets: 4, reps: 12, weight: 48, text: "24kg each × 4×12" } },
   { name: "Leg Press",                    section: "Legs", latest: { sets: 4, reps: 8, weight: 137, text: "137kg × 4×8 (heavier; not a PR by est. 1RM)" }, best: { sets: 4, reps: 12, weight: 132, text: "132kg × 4×12" } },
   // NOTE: 11 Jul (202kg) is the first entry counting the full setup total
   // (plates each side x2 + sled/frame weight). Earlier entries (e.g. 131kg)
   // likely under-counted this (confirmed by user) — treat pre-11-Jul figures
   // as not directly comparable; use the each-side+frame total from now on.
-  { name: "Angled Leg Press",             section: "Legs", latest: { sets: 4, reps: 7, weight: 202, text: "202kg setup (70kg each side + 62kg frame) × 4×7 (ties best)" }, best: { sets: 4, reps: 7, weight: 202, text: "202kg setup (70kg each side + 62kg frame) × 4×7" } },
+  { name: "Angled Leg Press",             section: "Legs", latest: { sets: 4, reps: 8, weight: 202, text: "202kg setup × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 202, text: "202kg setup (70kg each side + 62kg frame) × 4×8" } },
   { name: "Leg Extensions",               section: "Legs", latest: { sets: 4, reps: 12, weight: 111, text: "111kg × 4×12 (ties best)" }, best: { sets: 4, reps: 12, weight: 111, text: "111kg × 4×12" } },
   { name: "Single-Leg Extensions",        section: "Legs", latest: { sets: 3, reps: 4, weight: 57, text: "57kg each × 3×4 each leg (uncomfortable — dropped from rotation per user)" }, best: { sets: 4, reps: 7, weight: 57, text: "57kg each × 4×7" } },
   { name: "Leg Curls",                    section: "Legs", latest: { sets: 4, reps: 8, weight: 116, text: "116kg × 4×8 (+5kg, as suggested — heaviest yet, below the 111kg×4×12 best by est. 1RM)" }, best: { sets: 4, reps: 12, weight: 111, text: "111kg × 4×12" } },
@@ -414,10 +414,10 @@ const SNAPSHOT = [
   { name: "Inner Thigh",                  section: "Legs", latest: { sets: 3, reps: 9, weight: 79, text: "79kg × 3×9" }, best: { sets: 3, reps: 9, weight: 79, text: "79kg × 3×9" } },
   { name: "Glute Extension",              section: "Legs", latest: { sets: 2, reps: 6, weight: 59, text: "59kg × 2×6 each (new PR)" }, best: { sets: 2, reps: 6, weight: 59, text: "59kg × 2×6 each" } },
   { name: "Dumbbell RDL",                 section: "Legs", latest: { sets: 4, reps: 8, weight: 44, text: "22kg each × 4×8 (new PR, as suggested reps)" }, best: { sets: 4, reps: 8, weight: 44, text: "22kg each × 4×8 (44kg total)" } },
-  { name: "Dumbbell Sumo Squat",          section: "Legs", latest: { sets: 4, reps: 8, weight: 26, text: "26kg × 4×8 (new PR, heavier DB)" }, best: { sets: 4, reps: 8, weight: 26, text: "26kg × 4×8" } },
-  { name: "Hip Thrust",                   section: "Legs", latest: { sets: 4, reps: 6, weight: 60, text: "30kg each side × 4×6 (new PR — heaviest yet)" }, best: { sets: 4, reps: 6, weight: 60, text: "30kg each side × 4×6 (60kg total)" } },
+  { name: "Dumbbell Sumo Squat",          section: "Legs", latest: { sets: 4, reps: 9, weight: 26, text: "26kg × 4×9 (new PR)" }, best: { sets: 4, reps: 9, weight: 26, text: "26kg × 4×9" } },
+  { name: "Hip Thrust",                   section: "Legs", latest: { sets: 4, reps: 7, weight: 60, text: "30kg each side × 4×7 (new PR)" }, best: { sets: 4, reps: 7, weight: 60, text: "30kg each side × 4×7 (60kg total)" } },
   { name: "Glute Bridge",                 section: "Legs", latest: { sets: 2, reps: 12, weight: 78, text: "BW × 2×12" }, best: { sets: 2, reps: 12, weight: 78, text: "BW × 2×12" } },
-  { name: "Hack Squat",                   section: "Legs", latest: { sets: 4, reps: 8, weight: 143.5, text: "Bodyweight + 42.6kg frame + 20kg plates (10kg each side) × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 143.5, text: "Bodyweight + 42.6kg frame + 20kg plates × 4×8" } },
+  { name: "Hack Squat",                   section: "Legs", latest: { sets: 4, reps: 8, weight: 163.5, text: "Bodyweight + 42.6kg frame + 40kg plates (20kg each side) × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 163.5, text: "Bodyweight + 42.6kg frame + 40kg plates (20kg each side) × 4×8" } },
 
   // ---- Core ----
   { name: "Plank", section: "Core", iso: true, latest: { sets: 3, seconds: 45, weight: 80.25, text: "BW × 3×45s (new PR, as suggested)" }, best: { sets: 3, seconds: 45, weight: 80.25, text: "BW × 3×45s" } },
@@ -425,7 +425,7 @@ const SNAPSHOT = [
   { name: "Pallof Press", section: "Core", latest: { sets: 3, reps: 6, weight: 10, text: "10kg × 3×6 each side (hotel stack)" }, best: { sets: 4, reps: 8, weight: 18, text: "18kg × 4×8" } },
   { name: "Back Extension (45°)", section: "Legs", latest: { sets: 4, reps: 8, weight: 80.45, text: "BW × 4×8 (first logged)" }, best: { sets: 4, reps: 8, weight: 80.45, text: "BW × 4×8" } },
   { name: "Side Plank", section: "Core", iso: true, latest: { sets: 2, seconds: 25, weight: 80.25, text: "BW × 2×25s each side (new PR, as suggested)" }, best: { sets: 2, seconds: 25, weight: 80.25, text: "BW × 2×25s each side" } },
-  { name: "Hanging Knee Raise", section: "Core", latest: { sets: 3, reps: 6, weight: 80.25, text: "BW × 3×6 (first logged)" }, best: { sets: 3, reps: 6, weight: 80.25, text: "BW × 3×6" } },
+  { name: "Hanging Knee Raise", section: "Core", latest: { sets: 3, reps: 7, weight: 80.25, text: "BW × 3×7 (new PR, as suggested)" }, best: { sets: 3, reps: 7, weight: 80.25, text: "BW × 3×7" } },
   { name: "Low-to-High Cable Press", section: "Chest", latest: { sets: 4, reps: 8, weight: 25, text: "12.5kg each side × 4×8 (first logged, hotel)" }, best: { sets: 4, reps: 8, weight: 25, text: "12.5kg each side × 4×8" } },
   { name: "Mid Cable Fly", section: "Chest", latest: { sets: 4, reps: 12, weight: 15, text: "7.5kg each side × 4×12 (first logged, hotel)" }, best: { sets: 4, reps: 12, weight: 15, text: "7.5kg each side × 4×12" } },
   { name: "Cable Shoulder Press", section: "Shoulders", latest: { sets: 4, reps: 8, weight: 25, text: "12.5kg each side × 4×8 (first logged, hotel)" }, best: { sets: 4, reps: 8, weight: 25, text: "12.5kg each side × 4×8" } },
@@ -445,6 +445,19 @@ const SNAPSHOT = [
  * log real timestamps. Today's session time is set to this morning.
  */
 const WORKOUTS = [
+  // 30 Nov — Legs (06:30)
+  {
+    datetime: "2026-11-30T06:30", note: "Legs day (06:30) — Angled Leg Press 202kg setup×4×8 (new PR). Hack Squat bodyweight + 42.6kg frame + 20kg plates each side (40kg)×4×8 (new PR, +20kg plates). Dumbbell Sumo Squat 26kg×4×9 (new PR). Hip Thrust 30kg each side×4×7 (new PR). Dumbbell Calf Raise 26kg each×4×8 (repeat). Calf Raises Machine 81kg×4×11 (new PR). Core: Hanging Knee Raise BW×3×7 (new PR). 6 new PRs.",
+    exercises: [
+      { name: "Angled Leg Press", sets: [ { reps: 8, weight: 202 }, { reps: 8, weight: 202 }, { reps: 8, weight: 202 }, { reps: 8, weight: 202 } ] },
+      { name: "Hack Squat", sets: [ { reps: 8, weight: 163.5 }, { reps: 8, weight: 163.5 }, { reps: 8, weight: 163.5 }, { reps: 8, weight: 163.5 } ] },
+      { name: "Dumbbell Sumo Squat", sets: [ { reps: 9, weight: 26 }, { reps: 9, weight: 26 }, { reps: 9, weight: 26 }, { reps: 9, weight: 26 } ] },
+      { name: "Hip Thrust", sets: [ { reps: 7, weight: 60 }, { reps: 7, weight: 60 }, { reps: 7, weight: 60 }, { reps: 7, weight: 60 } ] },
+      { name: "Dumbbell Calf Raise", sets: [ { reps: 8, weight: 52 }, { reps: 8, weight: 52 }, { reps: 8, weight: 52 }, { reps: 8, weight: 52 } ] },
+      { name: "Calf Raises Machine", sets: [ { reps: 11, weight: 81 }, { reps: 11, weight: 81 }, { reps: 11, weight: 81 }, { reps: 11, weight: 81 } ] },
+      { name: "Hanging Knee Raise", sets: [ { reps: 7 }, { reps: 7 }, { reps: 7 } ] },
+    ],
+  },
   // 28 Nov — Pull + quality-run baseline (08:00)
   {
     datetime: "2026-11-28T08:00", note: "Pull day + 10K-plan quality-run BASELINE (08:00). Lat Pulldown (Triangle) 77kg×3×10 (new PR). Diverging Seated Row 100kg×4×8 (repeat). Cable Face Pull 41kg×4×8 (new PR). Incline Hammer Curl 16kg each×3×8 — weight dropped for form; best reset per user. EZ Bar Curl 10kg each side + bar×3×12 (new PR). Plank BW×3×45s (new PR). Treadmill run: 0.8 km warm-up in 10 min; 2.0 km quality in 11:35 (5:47/km avg), progressive 9→12 km/h; 5 min cool-down at 4 km/h (~0.33 km). Riegel 10K estimate from the 2 km: ~64 min. 4 new PRs.",
