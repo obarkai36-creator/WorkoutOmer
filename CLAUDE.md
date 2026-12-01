@@ -83,6 +83,9 @@
   while both are paused. Add any future
   pause there (then re-export the affected dates).
 
+- Travel #3: short flight days 2026-12-01 and 2026-12-02 (per user) — mark
+  `travel_day: true` on both; no training pressure, expect low steps.
+
 - Travel #2 (Tuesday 2026-11-24 out, Thursday 2026-11-26 back, per user
   2026-11-23): ~5h + ~3h flights with a layover; warm destination (good
   weather, light clothing — consider sun-exposure vitamin D estimates when

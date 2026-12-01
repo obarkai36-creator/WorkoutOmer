@@ -1,7 +1,7 @@
 {
   "date": "2026-12-01",
   "day_number": 157,
-  "in_progress": true,
+  "in_progress": false,
   "sleep": {
     "sleep_start": "22:15",
     "sleep_end": "06:45",
@@ -200,20 +200,35 @@
       "fiber_g": 0,
       "time_approx": true,
       "note": "assumed roasted/grilled with skin, no heavy sauce (~55kcal each) — if fried or sauced, it's ~20-30% more. Credits ~35mcg selenium, ~4mg zinc."
+    },
+    {
+      "time": "23:00",
+      "name": "Advance Physician Formulas Vitamin C+D3+E+Zinc+Selenium",
+      "category": "supplement",
+      "qty": "2 capsules",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0,
+      "note": "\"essential 5\"."
     }
   ],
   "micros_sperm_priority": {
-    "zinc_mg": 31.8,
-    "selenium_mcg": 162,
+    "zinc_mg": 51.8,
+    "selenium_mcg": 262,
     "folate_mcg_dfe": 260,
     "omega3_epa_dha_mg": 1000,
-    "vitamin_c_mg": 58,
-    "vitamin_d_iu": 0,
-    "vitamin_e_mg": 1.5,
+    "vitamin_c_mg": 1058,
+    "vitamin_d_iu": 2000,
+    "vitamin_e_mg": 135.5,
     "lycopene_mg": 6.6
   },
   "status_note": "In progress. Slept 8.5h.",
   "assumptions": [
-    "Dinner time not given (placeholder 19:00); wings assumed roasted, unsauced."
-  ]
+    "Dinner time not given (placeholder 19:00); wings assumed roasted, unsauced.",
+    "Short flight day (per user) — 12-01 and 12-02."
+  ],
+  "steps": 6000,
+  "travel_day": true
 }
