@@ -161,18 +161,59 @@
       "fat_g": 5,
       "fiber_g": 1,
       "note": "verified per user: 90kcal, 5g protein per single cookie; fat/carbs estimated to fit (~5g fat, ~8g carbs incl. erythritol/fiber)."
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Caesar salad, no croutons",
+      "category": "food",
+      "qty": "1 salad (~200 g romaine + ~30 g Caesar dressing + ~10 g parmesan)",
+      "kcal": 230,
+      "protein_g": 5,
+      "carbs_g": 6,
+      "fat_g": 20,
+      "fiber_g": 3,
+      "time_approx": true,
+      "note": "restaurant-style estimate without croutons. Credits ~25mg vitamin C, ~120mcg folate, ~1.5mg vitamin E."
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Grilled chicken breast",
+      "category": "food",
+      "qty": "100 g",
+      "kcal": 165,
+      "protein_g": 31,
+      "carbs_g": 0,
+      "fat_g": 3.6,
+      "fiber_g": 0,
+      "time_approx": true,
+      "note": "on the salad. Credits ~27mcg selenium, ~1mg zinc."
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Chicken wings (half wings)",
+      "category": "food",
+      "qty": "10 pieces (wingettes/drumettes, ~25 g edible each)",
+      "kcal": 550,
+      "protein_g": 45,
+      "carbs_g": 2,
+      "fat_g": 40,
+      "fiber_g": 0,
+      "time_approx": true,
+      "note": "assumed roasted/grilled with skin, no heavy sauce (~55kcal each) — if fried or sauced, it's ~20-30% more. Credits ~35mcg selenium, ~4mg zinc."
     }
   ],
   "micros_sperm_priority": {
-    "zinc_mg": 26.8,
-    "selenium_mcg": 100,
-    "folate_mcg_dfe": 140,
+    "zinc_mg": 31.8,
+    "selenium_mcg": 162,
+    "folate_mcg_dfe": 260,
     "omega3_epa_dha_mg": 1000,
-    "vitamin_c_mg": 33,
+    "vitamin_c_mg": 58,
     "vitamin_d_iu": 0,
-    "vitamin_e_mg": 0,
+    "vitamin_e_mg": 1.5,
     "lycopene_mg": 6.6
   },
   "status_note": "In progress. Slept 8.5h.",
-  "assumptions": []
+  "assumptions": [
+    "Dinner time not given (placeholder 19:00); wings assumed roasted, unsauced."
+  ]
 }
