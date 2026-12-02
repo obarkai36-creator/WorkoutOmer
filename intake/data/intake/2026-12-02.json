@@ -1,7 +1,7 @@
 {
   "date": "2026-12-02",
   "day_number": 158,
-  "in_progress": true,
+  "in_progress": false,
   "travel_day": true,
   "sleep": {
     "sleep_start": "23:45",
@@ -13,10 +13,10 @@
   "workout_today": true,
   "caffeine_shots": 5,
   "micros_sperm_priority": {
-    "zinc_mg": 20,
+    "zinc_mg": 22.8,
     "selenium_mcg": 100,
-    "folate_mcg_dfe": 0,
-    "omega3_epa_dha_mg": 0,
+    "folate_mcg_dfe": 100,
+    "omega3_epa_dha_mg": 1000,
     "vitamin_c_mg": 1000,
     "vitamin_d_iu": 2000,
     "vitamin_e_mg": 134,
@@ -79,6 +79,39 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "20:30",
+      "name": "Mayven Full Volume Gummies",
+      "category": "supplement",
+      "qty": "2 gummies",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "21:15",
+      "name": "Omega-3 fish oil (EPA/DHA)",
+      "category": "supplement",
+      "qty": "1 serving",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "21:45",
+      "name": "Creatine monohydrate",
+      "category": "supplement",
+      "qty": "5 g",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ],
   "assumptions": [],
@@ -119,5 +152,6 @@
     ]
   },
   "exclude_from_monthly_macros": true,
-  "exclude_reason": "No food tracking today (per user, travel day)."
+  "exclude_reason": "No food tracking today (per user, travel day).",
+  "steps": 4500
 }
