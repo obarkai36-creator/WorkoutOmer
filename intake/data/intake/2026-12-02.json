@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-02",
+  "day_number": 158,
+  "in_progress": true,
+  "travel_day": true,
+  "sleep": null,
+  "workout_today": false,
+  "caffeine_shots": 0,
+  "micros_sperm_priority": {
+    "zinc_mg": 0,
+    "selenium_mcg": 0,
+    "folate_mcg_dfe": 0,
+    "omega3_epa_dha_mg": 0,
+    "vitamin_c_mg": 0,
+    "vitamin_d_iu": 0,
+    "vitamin_e_mg": 0,
+    "lycopene_mg": 0
+  },
+  "status_note": "In progress. Short flight day.",
+  "items": [],
+  "assumptions": [],
+  "planned_workout": {
+    "section": "Push (hotel, 5 exercises, no run)",
+    "note": "Hotel gym: one multi-press machine (chest/incline/shoulder, max 91kg), dual pulley in levels 1-10, DBs up to 10kg. Cable levels are guesses — adjust after set 1.",
+    "exercises": [
+      {
+        "name": "Chest Press Machine",
+        "last": "73kg × 4×6 (best)",
+        "target": "73kg × 4×7",
+        "reasoning": "Mid chest; +1 rep on your best (different machine — match effort if it feels off)."
+      },
+      {
+        "name": "Machine Incline Press",
+        "last": "—",
+        "target": "~55kg × 4×10",
+        "reasoning": "Upper chest on the same machine's incline setting; first time, pick a weight that leaves 1-2 reps in reserve."
+      },
+      {
+        "name": "Machine Shoulder Press",
+        "last": "Converging Shoulder Press 79kg × 4×9",
+        "target": "~65kg × 4×8",
+        "reasoning": "Front delts; different machine than your converging press, start lighter."
+      },
+      {
+        "name": "Cable Lateral Raise",
+        "last": "5kg × 4×8 each arm (hotel)",
+        "target": "level 2-3 × 4×12 each arm",
+        "reasoning": "Side delts, single arm, pulley low."
+      },
+      {
+        "name": "Overhead Cable Triceps Extension",
+        "last": "10kg × 4×12 (hotel)",
+        "target": "level 4 × 4×12",
+        "reasoning": "Triceps long head, rope, facing away."
+      }
+    ]
+  }
+}
