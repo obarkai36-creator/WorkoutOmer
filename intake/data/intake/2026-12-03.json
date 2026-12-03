@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03",
   "day_number": 159,
-  "in_progress": true,
+  "in_progress": false,
   "sleep": {
     "sleep_start": "00:40",
     "sleep_end": "06:40",
@@ -221,7 +221,19 @@
       "carbs_g": 0,
       "fat_g": 4.5,
       "fiber_g": 0
+    },
+    {
+      "time": "21:00",
+      "name": "Danone PRO yogurt",
+      "category": "food",
+      "qty": "1 cup",
+      "kcal": 112,
+      "protein_g": 20,
+      "carbs_g": 6,
+      "fat_g": 0.5,
+      "fiber_g": 0
     }
   ],
-  "assumptions": []
+  "assumptions": [],
+  "steps": 6000
 }
