@@ -15,8 +15,8 @@
     "zinc_mg": 5.8,
     "selenium_mcg": 10,
     "folate_mcg_dfe": 177,
-    "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 66,
+    "omega3_epa_dha_mg": 1000,
+    "vitamin_c_mg": 74,
     "vitamin_d_iu": 0,
     "vitamin_e_mg": 0,
     "lycopene_mg": 13.2
@@ -69,6 +69,29 @@
       "fat_g": 0.9,
       "fiber_g": 5.4,
       "note": "standard reference."
+    },
+    {
+      "time": "09:30",
+      "name": "Omega-3 fish oil (EPA/DHA)",
+      "category": "supplement",
+      "qty": "1 serving",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "10:00",
+      "name": "Green apple",
+      "category": "food",
+      "qty": "1 medium (~180 g)",
+      "kcal": 94,
+      "protein_g": 0.5,
+      "carbs_g": 25,
+      "fat_g": 0.3,
+      "fiber_g": 4.3,
+      "note": "Granny Smith-type, generic reference."
     }
   ],
   "assumptions": []
