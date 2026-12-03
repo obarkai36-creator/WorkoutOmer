@@ -10,16 +10,16 @@
     "notes": "6.0h (night of 2026-12-02) — below the 7-9h target band."
   },
   "workout_today": false,
-  "caffeine_shots": 2,
+  "caffeine_shots": 3,
   "micros_sperm_priority": {
-    "zinc_mg": 5.8,
-    "selenium_mcg": 10,
-    "folate_mcg_dfe": 177,
+    "zinc_mg": 30.8,
+    "selenium_mcg": 155,
+    "folate_mcg_dfe": 288,
     "omega3_epa_dha_mg": 1000,
-    "vitamin_c_mg": 74,
-    "vitamin_d_iu": 0,
-    "vitamin_e_mg": 0,
-    "lycopene_mg": 13.2
+    "vitamin_c_mg": 1143,
+    "vitamin_d_iu": 2000,
+    "vitamin_e_mg": 135,
+    "lycopene_mg": 22.0
   },
   "status_note": "In progress. Slept 6.0h. Weigh-in 82.10kg.",
   "items": [
@@ -92,6 +92,65 @@
       "fat_g": 0.3,
       "fiber_g": 4.3,
       "note": "Granny Smith-type, generic reference."
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch — roasted chicken thighs stuffed with rice",
+      "category": "food",
+      "qty": "2 stuffed thighs (~120 g meat with skin + ~60 g rice stuffing each)",
+      "kcal": 770,
+      "protein_g": 62,
+      "carbs_g": 40,
+      "fat_g": 39,
+      "fiber_g": 1,
+      "note": "estimated from photo: 2 skin-on stuffed thighs. Credits ~45mcg selenium, ~5mg zinc."
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch — string beans",
+      "category": "food",
+      "qty": "1 bowl (~200 g cooked)",
+      "kcal": 110,
+      "protein_g": 3.6,
+      "carbs_g": 14,
+      "fat_g": 5,
+      "fiber_g": 6,
+      "note": "sautéed green beans, ~5g oil assumed. Credits ~25mg vitamin C, ~60mcg folate, ~1mg vitamin E."
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch — Cherry tomatoes",
+      "category": "food",
+      "qty": "20 pieces",
+      "kcal": 53,
+      "protein_g": 2.74,
+      "carbs_g": 11.74,
+      "fat_g": 0.6,
+      "fiber_g": 3.6,
+      "note": "standard reference."
+    },
+    {
+      "time": "12:30",
+      "name": "Espresso",
+      "category": "drink",
+      "qty": "1 shot",
+      "kcal": 3,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "13:15",
+      "name": "Advance Physician Formulas Vitamin C+D3+E+Zinc+Selenium",
+      "category": "supplement",
+      "qty": "2 capsules",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0,
+      "note": "\"essential 5\"."
     }
   ],
   "assumptions": []
