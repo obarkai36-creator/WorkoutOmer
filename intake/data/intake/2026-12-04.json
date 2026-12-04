@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-04",
+  "day_number": 160,
+  "in_progress": true,
+  "sleep": {
+    "sleep_start": "00:15",
+    "sleep_end": "06:15",
+    "duration_hours": 6.0,
+    "quality": null,
+    "notes": "6.0h (night of 2026-12-03) — below the 7-9h target band."
+  },
+  "workout_today": false,
+  "caffeine_shots": 2,
+  "micros_sperm_priority": {
+    "zinc_mg": 2.8,
+    "selenium_mcg": 0,
+    "folate_mcg_dfe": 100,
+    "omega3_epa_dha_mg": 0,
+    "vitamin_c_mg": 0,
+    "vitamin_d_iu": 0,
+    "vitamin_e_mg": 0,
+    "lycopene_mg": 0
+  },
+  "status_note": "In progress. Slept 6.0h.",
+  "items": [
+    {
+      "time": "06:45",
+      "name": "Double espresso",
+      "category": "drink",
+      "qty": "2 shots",
+      "kcal": 5,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "06:55",
+      "name": "Mayven Full Volume Gummies",
+      "category": "supplement",
+      "qty": "2 gummies",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "07:15",
+      "name": "Danone PRO yogurt",
+      "category": "food",
+      "qty": "1 cup",
+      "kcal": 112,
+      "protein_g": 20,
+      "carbs_g": 6,
+      "fat_g": 0.5,
+      "fiber_g": 0
+    },
+    {
+      "time": "07:15",
+      "name": "Chocolate chip cookie",
+      "category": "food",
+      "qty": "15 g",
+      "kcal": 75,
+      "protein_g": 1,
+      "carbs_g": 9.5,
+      "fat_g": 3.8,
+      "fiber_g": 0.3
+    }
+  ],
+  "assumptions": [
+    "Chocolate chip cookie 15g estimated at ~5kcal/g (generic)."
+  ]
+}
