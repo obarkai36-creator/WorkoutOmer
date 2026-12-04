@@ -807,7 +807,6 @@ function recPlanText() {
   const opts = window.__recOpts || [], sel = window.__recSel || [];
   // Optional rows are left out of the copy (they're "only if fresh").
   return opts.map((os, i) => {
-    if ((window.__recOptional || [])[i]) return null;
     const o = os[sel[i]] || os[0];
     return `${o.name} ${o.target && o.target.plan ? o.target.plan : "?kg*?*?"}`;
   }).filter(Boolean).join("\n");

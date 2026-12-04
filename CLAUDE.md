@@ -14,7 +14,7 @@
   `targetExercises` 8→6 with 5 more slots made optional; core is now 1 per
   session; weeklyTarget aerobic 3. engine.js `programRecommendation()` appends
   the run row and only counts aerobic-only sessions as the Cardio/long-run
-  day. Copy button skips optional rows (`?v=20261127-1`). Factor this goal into every training suggestion.
+  day. Copy button includes optional rows since 2026-12-04 per user (`?v=20261204-1`). Factor this goal into every training suggestion.
 
 - Workout program switched to Push / Pull / Legs + Cardio (2026-11-12, per
   user: 4 sessions/week, one each; 60-75 min; 1-2 alternating core exercises
