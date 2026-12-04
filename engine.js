@@ -775,7 +775,10 @@ function programRecommendation(data, workouts, sectionFat, now, bal, trends) {
     if (ar) return a.readyInHours - b.readyInHours;
     return (b.daysSince == null ? 999 : b.daysSince) - (a.daysSince == null ? 999 : a.daysSince);
   });
-  const pick = ranked[0];
+  let pick = ranked[0];
+  // Manual day override (PROGRAM.override = { day, until: "YYYY-MM-DD" }).
+  if (P.override && P.days[P.override.day] && new Date(now).toISOString().slice(0, 10) <= P.override.until)
+    pick = ranked.find((r) => r.section === P.override.day) || pick;
   const day = P.days[pick.section];
   const holdLoad = !!(trends && trends.acwrZone === "danger");
   const snap = Object.fromEntries(data.SNAPSHOT.map((e) => [e.name, e]));

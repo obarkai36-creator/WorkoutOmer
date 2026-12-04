@@ -1,5 +1,5 @@
 {
-  "now": 1796334880992,
+  "now": 1796358958578,
   "workouts": [
     {
       "datetime": "2026-12-02T06:10",
@@ -11497,7 +11497,7 @@
       "key": "chest",
       "label": "Chest",
       "section": "Chest",
-      "pct": 30,
+      "pct": 26,
       "readyInHours": 0,
       "ready": true
     },
@@ -11513,7 +11513,7 @@
       "key": "shoulders",
       "label": "Shoulders",
       "section": "Shoulders",
-      "pct": 12,
+      "pct": 10,
       "readyInHours": 0,
       "ready": true
     },
@@ -11529,7 +11529,7 @@
       "key": "triceps",
       "label": "Triceps",
       "section": "Arms",
-      "pct": 13,
+      "pct": 11,
       "readyInHours": 0,
       "ready": true
     },
@@ -11545,7 +11545,7 @@
       "key": "quads",
       "label": "Quads",
       "section": "Legs",
-      "pct": 17,
+      "pct": 15,
       "readyInHours": 0,
       "ready": true
     },
@@ -11561,7 +11561,7 @@
       "key": "glutes",
       "label": "Glutes",
       "section": "Legs",
-      "pct": 21,
+      "pct": 19,
       "readyInHours": 0,
       "ready": true
     },
@@ -11577,7 +11577,7 @@
       "key": "calves",
       "label": "Calves",
       "section": "Legs",
-      "pct": 7,
+      "pct": 6,
       "readyInHours": 0,
       "ready": true
     },
@@ -11585,7 +11585,7 @@
       "key": "core",
       "label": "Core",
       "section": "Core",
-      "pct": 5,
+      "pct": 4,
       "readyInHours": 0,
       "ready": true
     },
@@ -11601,14 +11601,14 @@
   "sections": {
     "Chest": {
       "section": "Chest",
-      "pct": 30,
+      "pct": 26,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "chest",
           "label": "Chest",
           "section": "Chest",
-          "pct": 30,
+          "pct": 26,
           "readyInHours": 0,
           "ready": true
         }
@@ -11631,14 +11631,14 @@
     },
     "Shoulders": {
       "section": "Shoulders",
-      "pct": 12,
+      "pct": 10,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
-          "pct": 12,
+          "pct": 10,
           "readyInHours": 0,
           "ready": true
         }
@@ -11653,7 +11653,7 @@
           "key": "triceps",
           "label": "Triceps",
           "section": "Arms",
-          "pct": 13,
+          "pct": 11,
           "readyInHours": 0,
           "ready": true
         },
@@ -11677,14 +11677,14 @@
     },
     "Legs": {
       "section": "Legs",
-      "pct": 10,
+      "pct": 9,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "glutes",
           "label": "Glutes",
           "section": "Legs",
-          "pct": 21,
+          "pct": 19,
           "readyInHours": 0,
           "ready": true
         },
@@ -11692,7 +11692,7 @@
           "key": "quads",
           "label": "Quads",
           "section": "Legs",
-          "pct": 17,
+          "pct": 15,
           "readyInHours": 0,
           "ready": true
         },
@@ -11700,7 +11700,7 @@
           "key": "calves",
           "label": "Calves",
           "section": "Legs",
-          "pct": 7,
+          "pct": 6,
           "readyInHours": 0,
           "ready": true
         },
@@ -11724,14 +11724,14 @@
     },
     "Core": {
       "section": "Core",
-      "pct": 5,
+      "pct": 4,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "core",
           "label": "Core",
           "section": "Core",
-          "pct": 5,
+          "pct": 4,
           "readyInHours": 0,
           "ready": true
         }
@@ -13360,69 +13360,407 @@
         "label": "-5w",
         "stress": 424,
         "sessions": 3,
-        "acwr": 0.69
+        "acwr": 1.12
       },
       {
         "label": "-4w",
         "stress": 609,
         "sessions": 4,
-        "acwr": 0.76
+        "acwr": 0.61
       },
       {
         "label": "-3w",
         "stress": 233,
         "sessions": 2,
-        "acwr": 0.68
+        "acwr": 0.67
       },
       {
         "label": "-2w",
         "stress": 670,
         "sessions": 4,
-        "acwr": 0.98
+        "acwr": 1.41
       },
       {
         "label": "-1w",
         "stress": 711,
         "sessions": 4,
-        "acwr": 1.01
+        "acwr": 0.81
       },
       {
         "label": "This wk",
         "stress": 636,
         "sessions": 3,
-        "acwr": 0.94
+        "acwr": 0.76
       }
     ],
-    "acute": 77.41,
-    "chronic": 82.22,
-    "acwr": 0.94,
-    "acwrZone": "ok",
+    "acute": 58.06,
+    "chronic": 76.52,
+    "acwr": 0.76,
+    "acwrZone": "detraining",
     "sessions28": 13
   },
   "recommendation": {
-    "section": "Cardio",
+    "section": "Pull",
     "program": "Push / Pull / Legs + Cardio",
-    "fatigue": 0,
+    "fatigue": 5,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-03T21:54:40.992Z",
+    "readyAt": "2026-12-04T04:35:58.578Z",
     "neverLogged": false,
-    "daysSince": 7.7,
+    "daysSince": 5.9,
     "suggestedExercises": [
       {
-        "name": "Outdoor Run",
-        "region": "Run — Base phase · 10K in 60-65 min (~6:00-6:30/km) by end of Feb 2027",
+        "name": "Pull-Ups (Bodyweight)",
+        "region": "Lats — width (vertical pull)",
         "alternatives": [
-          "Treadmill Run"
+          {
+            "name": "Lat Pulldown (Wide Grip)",
+            "best": "75kg × 3×10",
+            "target": {
+              "status": "rebuild",
+              "text": "Rebuild to best (75kg × 3×10)",
+              "note": "Last session came in under your best (75kg × 3×10) — rebuild to that before pushing further.",
+              "plan": "75kg*3*10"
+            },
+            "isNew": false
+          },
+          {
+            "name": "Lat Pulldown (Triangle)",
+            "best": "77kg × 3×10",
+            "target": {
+              "status": "progress",
+              "text": "+1 rep (aim 3×11)",
+              "note": "Add 1 rep per set at the same weight — aim for 3×11 from 77kg × 3×10.",
+              "plan": "77kg*3*11"
+            },
+            "isNew": false
+          }
         ],
+        "optional": false,
         "best": "",
         "best1RM": 0,
         "iso": false,
-        "run": "long",
+        "isNew": true,
+        "target": {
+          "status": "new",
+          "text": "Not yet attempted",
+          "note": "No logged sessions yet — pick a comfortable starting weight/reps."
+        }
+      },
+      {
+        "name": "Row Machine",
+        "region": "Mid back — thickness (horizontal row)",
+        "alternatives": [
+          {
+            "name": "Diverging Seated Row",
+            "best": "97kg × 4×12",
+            "target": {
+              "status": "rebuild",
+              "text": "Rebuild to best (97kg × 4×12)",
+              "note": "Last session came in under your best (97kg × 4×12) — rebuild to that before pushing further.",
+              "plan": "97kg*4*12"
+            },
+            "isNew": false
+          },
+          {
+            "name": "Low Row",
+            "best": "79kg × 4×12",
+            "target": {
+              "status": "progress",
+              "text": "+2.5kg (reset to 4×8)",
+              "note": "You're at 12 reps on 79kg × 4×12 — step the weight up ~2.5kg and reset to 4×8.",
+              "plan": "81.5kg*4*8"
+            },
+            "isNew": false
+          }
+        ],
+        "optional": false,
+        "best": "85.5kg × 4×8",
+        "best1RM": 108.3,
+        "iso": false,
+        "target": {
+          "status": "progress",
+          "text": "+1 rep (aim 4×9)",
+          "note": "Add 1 rep per set at the same weight — aim for 4×9 from 85.5kg × 4×8.",
+          "plan": "85.5kg*4*9"
+        }
+      },
+      {
+        "name": "Reverse Incline DB Row",
+        "region": "Upper back — chest-supported row",
+        "alternatives": [],
+        "optional": true,
+        "best": "26kg each × 4×12",
+        "best1RM": 72.8,
+        "iso": false,
+        "target": {
+          "status": "progress",
+          "text": "+2.5kg (reset to 4×8)",
+          "note": "You're at 12 reps on 26kg each × 4×12 — step the weight up ~2.5kg and reset to 4×8.",
+          "plan": "28kg each*4*8"
+        }
+      },
+      {
+        "name": "Rear Delt Machine",
+        "region": "Rear delts",
+        "alternatives": [
+          {
+            "name": "Cable Face Pull",
+            "best": "41kg × 4×8",
+            "target": {
+              "status": "progress",
+              "text": "+1 rep (aim 4×9)",
+              "note": "Add 1 rep per set at the same weight — aim for 4×9 from 41kg × 4×8.",
+              "plan": "41kg*4*9"
+            },
+            "isNew": false
+          }
+        ],
+        "optional": false,
+        "best": "73kg × 3×10",
+        "best1RM": 97.3,
+        "iso": false,
+        "target": {
+          "status": "progress",
+          "text": "+1 rep (aim 3×11)",
+          "note": "Add 1 rep per set at the same weight — aim for 3×11 from 73kg × 3×10.",
+          "plan": "73kg*3*11"
+        }
+      },
+      {
+        "name": "Incline DB Curl",
+        "region": "Biceps — long head (stretched)",
+        "alternatives": [
+          {
+            "name": "Incline Hammer Curl",
+            "best": "16kg each × 3×8 (form reset 2026-11-28)",
+            "target": {
+              "status": "progress",
+              "text": "+1 rep (aim 3×9)",
+              "note": "Add 1 rep per set at the same weight — aim for 3×9 from 16kg each × 3×8 (form reset 2026-11-28).",
+              "plan": "16kg each*3*9"
+            },
+            "isNew": false
+          }
+        ],
+        "optional": false,
+        "best": "20kg each × 3×6",
+        "best1RM": 24,
+        "iso": false,
+        "target": {
+          "status": "rebuild",
+          "text": "Rebuild to best (20kg each × 3×6)",
+          "note": "Last session came in under your best (20kg each × 3×6) — rebuild to that before pushing further.",
+          "plan": "20kg each*3*6"
+        }
+      },
+      {
+        "name": "Preacher Curl",
+        "region": "Biceps — short head",
+        "alternatives": [
+          {
+            "name": "EZ Bar Curl",
+            "best": "10kg each side + 10kg bar × 3×12",
+            "target": {
+              "status": "progress",
+              "text": "+1.25kg each side (reset to 3×8)",
+              "note": "You're at 12 reps on 10kg each side + 10kg bar × 3×12 — step the weight up ~2kg and reset to 3×8.",
+              "plan": "11.25kg each side*3*8"
+            },
+            "isNew": false
+          },
+          {
+            "name": "Biceps Curl Machine",
+            "best": "45kg × 3×6",
+            "target": {
+              "status": "progress",
+              "text": "+1 rep (aim 3×7)",
+              "note": "Add 1 rep per set at the same weight — aim for 3×7 from 45kg × 3×6.",
+              "plan": "45kg*3*7"
+            },
+            "isNew": false
+          },
+          {
+            "name": "Cable Curl",
+            "best": "25kg × 3×10",
+            "target": {
+              "status": "progress",
+              "text": "+1 rep (aim 3×11)",
+              "note": "Add 1 rep per set at the same weight — aim for 3×11 from 25kg × 3×10.",
+              "plan": "25kg*3*11"
+            },
+            "isNew": false
+          },
+          {
+            "name": "Low Pulley Biceps Curl",
+            "best": "36kg × 4×8",
+            "target": {
+              "status": "progress",
+              "text": "+1 rep (aim 4×9)",
+              "note": "Add 1 rep per set at the same weight — aim for 4×9 from 36kg × 4×8.",
+              "plan": "36kg*4*9"
+            },
+            "isNew": false
+          },
+          {
+            "name": "Low Pulley Bar Curl",
+            "best": "",
+            "target": {
+              "status": "new",
+              "text": "Not yet attempted",
+              "note": "No logged sessions yet — pick a comfortable starting weight/reps."
+            },
+            "isNew": true
+          },
+          {
+            "name": "Half Curl",
+            "best": "18kg each × 4×5",
+            "target": {
+              "status": "progress",
+              "text": "+1 rep (aim 4×6)",
+              "note": "Add 1 rep per set at the same weight — aim for 4×6 from 18kg each × 4×5.",
+              "plan": "18kg each*4*6"
+            },
+            "isNew": false
+          }
+        ],
+        "optional": false,
+        "best": "12.5kg each + bar × 3×7",
+        "best1RM": 43.2,
+        "iso": false,
+        "target": {
+          "status": "progress",
+          "text": "+1 rep (aim 3×8)",
+          "note": "Add 1 rep per set at the same weight — aim for 3×8 from 12.5kg each + bar × 3×7.",
+          "plan": "12.5kg each + bar*3*8"
+        }
+      },
+      {
+        "name": "Hammer Curl",
+        "region": "Brachialis / forearms",
+        "alternatives": [
+          {
+            "name": "Forearm Twists",
+            "best": "18kg each × 4×8",
+            "target": {
+              "status": "progress",
+              "text": "+1 rep (aim 4×9)",
+              "note": "Add 1 rep per set at the same weight — aim for 4×9 from 18kg each × 4×8.",
+              "plan": "18kg each*4*9"
+            },
+            "isNew": false
+          }
+        ],
+        "optional": true,
+        "best": "20kg × 4×10",
+        "best1RM": 26.7,
+        "iso": false,
+        "target": {
+          "status": "progress",
+          "text": "+1 rep (aim 4×11)",
+          "note": "Add 1 rep per set at the same weight — aim for 4×11 from 20kg × 4×10.",
+          "plan": "20kg*4*11"
+        }
+      },
+      {
+        "name": "Prone Y-Raise",
+        "region": "Lower / mid traps",
+        "alternatives": [],
+        "optional": false,
+        "best": "",
+        "best1RM": 0,
+        "iso": false,
+        "isNew": true,
+        "target": {
+          "status": "new",
+          "text": "Not yet attempted",
+          "note": "No logged sessions yet — pick a comfortable starting weight/reps."
+        }
+      },
+      {
+        "name": "Dumbbell Pullover",
+        "region": "Lats — stretch (pullover)",
+        "alternatives": [],
+        "optional": true,
+        "best": "22.5kg × 4×11",
+        "best1RM": 30.8,
+        "iso": false,
+        "target": {
+          "status": "progress",
+          "text": "+1 rep (aim 4×12)",
+          "note": "Add 1 rep per set at the same weight — aim for 4×12 from 22.5kg × 4×11.",
+          "plan": "22.5kg*4*12"
+        }
+      },
+      {
+        "name": "Cable External Rotation",
+        "region": "Rotator cuff (external rotation)",
+        "alternatives": [],
+        "optional": true,
+        "best": "",
+        "best1RM": 0,
+        "iso": false,
+        "isNew": true,
+        "target": {
+          "status": "new",
+          "text": "Not yet attempted",
+          "note": "No logged sessions yet — pick a comfortable starting weight/reps."
+        }
+      },
+      {
+        "name": "Shoulder Shrugs",
+        "region": "Upper traps",
+        "alternatives": [],
+        "optional": true,
+        "best": "26kg each × 3×11",
+        "best1RM": 71.1,
+        "iso": false,
+        "target": {
+          "status": "progress",
+          "text": "+1 rep (aim 3×12)",
+          "note": "Add 1 rep per set at the same weight — aim for 3×12 from 26kg each × 3×11.",
+          "plan": "26kg each*3*12"
+        }
+      },
+      {
+        "name": "Dead Hang",
+        "region": "Grip",
+        "alternatives": [
+          {
+            "name": "Farmer's Hold",
+            "best": "24kg each × 4×40s",
+            "target": {
+              "status": "progress",
+              "text": "+5s (aim 4×45s)",
+              "note": "Add 5s per set from your best (24kg each × 4×40s) — aim for 4×45s.",
+              "plan": "24kg each*4*45s"
+            },
+            "isNew": false
+          }
+        ],
+        "optional": true,
+        "best": "35s + 30s + 25s",
+        "best1RM": 0,
+        "iso": true,
+        "target": {
+          "status": "progress",
+          "text": "+5s each (aim 40s + 35s + 30s)",
+          "note": "Add 5s to each set from your best (35s + 30s + 25s) — aim for 40s + 35s + 30s.",
+          "plan": "BW*40s+35s+30s"
+        }
+      },
+      {
+        "name": "Quality run (after lifting)",
+        "region": "Run — Base phase · 10K in 60-65 min (~6:00-6:30/km) by end of Feb 2027",
+        "alternatives": [],
+        "best": "",
+        "best1RM": 0,
+        "iso": false,
+        "run": "quality",
         "target": {
           "status": "run",
-          "text": "BASELINE: as far as you can continuously up to 6 km at ~7:00/km (stop at 6 km) — log distance, time, and where you first needed to walk",
-          "plan": "?km*?min continuous"
+          "text": "Run/walk 6-8 × (2 min run / 1 min walk)",
+          "plan": "?km*run/walk 6-8×(2/1)"
         }
       },
       {
@@ -13443,42 +13781,48 @@
       }
     ],
     "guidance": [
-      "Long-run day of the 4-day week (10K plan)."
+      "Lift first, then run (or run later in the day). Lifting sessions are trimmed to 6 core regions + 1 core exercise to leave room for the run; optional rows only if fresh.",
+      "Each row is one muscle region; the listed exercise is this week's rotation pick — alternatives rotate in on later sessions. Optional rows fill the session if time allows."
     ],
     "ranked": [
       {
         "section": "Cardio",
         "fatigue": 0,
         "readyInHours": 0,
-        "daysSince": 7.7
+        "daysSince": 8
       },
       {
         "section": "Pull",
         "fatigue": 5,
         "readyInHours": 0,
-        "daysSince": 5.6
+        "daysSince": 5.9
       },
       {
         "section": "Legs",
-        "fatigue": 10,
+        "fatigue": 9,
         "readyInHours": 0,
-        "daysSince": 3.6
+        "daysSince": 3.9
       },
       {
         "section": "Push",
-        "fatigue": 30,
+        "fatigue": 26,
         "readyInHours": 0,
-        "daysSince": 1.7
+        "daysSince": 1.9
       }
     ],
-    "suggestedCount": 2,
-    "totalAvailable": 2,
-    "typicalSessionSize": 1,
+    "suggestedCount": 8,
+    "totalAvailable": 14,
+    "typicalSessionSize": 6,
     "aerobicLast7": 1,
     "aerobicTarget": 3,
-    "daysSinceAerobic": 5.6
+    "daysSinceAerobic": 5.9
   },
   "alerts": [
+    {
+      "level": "low",
+      "title": "Load dropped off",
+      "detail": "Load ratio 0.76 (<0.8). A normal training week will bring this back up."
+    },
     {
       "level": "ok",
       "title": "No major red flags",
@@ -13505,7 +13849,7 @@
       21,
       24
     ],
-    "daysSinceLast": 1.7,
+    "daysSinceLast": 1.9,
     "total": 103
   },
   "relstrength": {
@@ -13572,7 +13916,7 @@
       "Z5": 0
     },
     "maxHr": 190,
-    "daysSinceLast": 5.6,
+    "daysSinceLast": 5.9,
     "recent": [
       {
         "t": 1795852800000,
@@ -14153,7 +14497,7 @@
       "hours": 6,
       "note": "6.0h, below target."
     },
-    "avg7": 6.9,
+    "avg7": 6.7,
     "status": "good",
     "history": [
       {

@@ -181,6 +181,8 @@ const EXERCISE_LIBRARY = {
   "Biceps Curl Machine":    { kind: "strength", muscles: { biceps: 1.0 } },
   "Half Curl":              { kind: "strength", muscles: { biceps: 1.0 } },
   "Cable Curl":             { kind: "strength", muscles: { biceps: 1.0 } }, // hotel-gym substitute for Biceps Curl Machine
+  "Pull-Ups (Bodyweight)":  { kind: "strength", muscles: { back: 1.0, biceps: 0.4, forearms: 0.2 } }, // added 2026-12-04; vertical pull, lat-dominant
+  "Low Pulley Bar Curl":    { kind: "strength", muscles: { biceps: 1.0, forearms: 0.1 } }, // added 2026-12-04; straight-bar attachment on the low pulley
   "Low Pulley Biceps Curl": { kind: "strength", muscles: { biceps: 1.0 } }, // distinct low-pulley cable curl station, not the Biceps Curl Machine
   "Forearm Twists":         { kind: "strength", muscles: { forearms: 1.0 } },
 
@@ -297,6 +299,7 @@ const PROGRAM = {
   name: "Push / Pull / Legs + Cardio",
   adopted: "2026-11-12",
   sessionsPerWeek: 4,
+  override: { day: "Pull", until: "2026-12-04" }, // per user 2026-12-04: quads still fatigued after flights -> Pull today, Cardio tomorrow
   targetExercises: 6, // trimmed 8 -> 6 on 2026-11-27 (per user) to make room for the 10K plan runs; 1 core + the run on Push/Pull
   coreRotation: [["Plank"], ["Hanging Knee Raise"], ["Pallof Press"], ["VKR"], ["Cable Crunch"], ["Side Plank"], ["VKR to Sides"], ["Dead Bug"]], // 1 per session since 2026-11-27 (10K plan)
   days: {
@@ -312,12 +315,12 @@ const PROGRAM = {
       { region: "Front delts (isolation)", options: ["Front Raises", "Cable Front Raise"], optional: true },
     ] },
     Pull: { run: "quality", slots: [
-      { region: "Lats — width (vertical pull)", options: ["Lat Pulldown (Wide Grip)", "Lat Pulldown (Triangle)"] },
+      { region: "Lats — width (vertical pull)", options: ["Lat Pulldown (Wide Grip)", "Lat Pulldown (Triangle)", "Pull-Ups (Bodyweight)"] },
       { region: "Mid back — thickness (horizontal row)", options: ["Diverging Seated Row", "Low Row", "Row Machine"] },
       { region: "Upper back — chest-supported row", options: ["Reverse Incline DB Row"], optional: true },
       { region: "Rear delts", options: ["Rear Delt Machine", "Cable Face Pull"] },
       { region: "Biceps — long head (stretched)", options: ["Incline DB Curl", "Incline Hammer Curl"] },
-      { region: "Biceps — short head", options: ["Preacher Curl", "EZ Bar Curl", "Biceps Curl Machine", "Cable Curl", "Low Pulley Biceps Curl", "Half Curl"] },
+      { region: "Biceps — short head", options: ["Preacher Curl", "EZ Bar Curl", "Biceps Curl Machine", "Cable Curl", "Low Pulley Biceps Curl", "Low Pulley Bar Curl", "Half Curl"] },
       { region: "Brachialis / forearms", options: ["Hammer Curl", "Forearm Twists"], optional: true },
       { region: "Lower / mid traps", options: ["Prone Y-Raise"] },
       { region: "Lats — stretch (pullover)", options: ["Dumbbell Pullover"], optional: true },
