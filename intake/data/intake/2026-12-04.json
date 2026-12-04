@@ -15,7 +15,7 @@
     "zinc_mg": 5.3,
     "selenium_mcg": 40,
     "folate_mcg_dfe": 210,
-    "omega3_epa_dha_mg": 0,
+    "omega3_epa_dha_mg": 1000,
     "vitamin_c_mg": 45,
     "vitamin_d_iu": 80,
     "vitamin_e_mg": 2.2,
@@ -143,10 +143,44 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "15:30",
+      "name": "Danone PRO yogurt",
+      "category": "food",
+      "qty": "1 cup",
+      "kcal": 112,
+      "protein_g": 20,
+      "carbs_g": 6,
+      "fat_g": 0.5,
+      "fiber_g": 0
+    },
+    {
+      "time": "15:30",
+      "name": "Homemade roll cookie",
+      "category": "food",
+      "qty": "20 g",
+      "kcal": 90,
+      "protein_g": 1.5,
+      "carbs_g": 12,
+      "fat_g": 4,
+      "fiber_g": 0.3
+    },
+    {
+      "time": "15:30",
+      "name": "Omega-3 fish oil (EPA/DHA)",
+      "category": "supplement",
+      "qty": "1 serving",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ],
   "assumptions": [
     "Chocolate chip cookie 15g estimated at ~5kcal/g (generic).",
-    "Guacamole 2 spoons ~40g (avocado + light mayo); eggs fried with ~3g oil assumed."
+    "Guacamole 2 spoons ~40g (avocado + light mayo); eggs fried with ~3g oil assumed.",
+    "Homemade roll cookie 20g estimated at ~4.5kcal/g."
   ]
 }
