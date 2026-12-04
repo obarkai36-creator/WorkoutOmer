@@ -2,18 +2,17 @@
   "_note": "Training sessions (manually mirrored from ../data.js) + a live report_snapshot computed by sync_training_snapshot.mjs from ../data.js + ../engine.js — run that script after editing data.js so this stays correlated with the workout dashboard.",
   "report_snapshot": {
     "report_date": "2026-12-04",
-    "latest_session": "Push day — hotel (06:10), no run. Chest Press Machine 77kg×4×7 (new PR). Machine Incline Press 55kg×4×10 (first logged). Machine Shoulder Press 56kg×3×6 (first logged). Cable Lateral Raise level 3/16×5×6 each arm (levels, not kg). Cable Bar Pushdown (mini bar) level 7/16×4×12 (first logged). Core: Hanging Knee Raise BW×4×8 (new PR). 2 new PRs + 3 new exercises.",
-    "sessions_logged": 103,
-    "sessions_per_week": 3.3,
+    "latest_session": "Pull day (08:00) — swapped in for Cardio (quads fatigued after flights). Pull-Ups (Bodyweight) BW×3×4 (first logged). Low Row 85.5kg×4×5 (heavier, fewer reps). Reverse Incline DB Row 28kg each×4×8 (as suggested). Cable Face Pull 41kg×4×9 (new PR). Incline Hammer Curl 16kg each×3×9 (new PR). EZ Bar Curl 11.25kg each side + bar×3×8 (as suggested). Forearm Twists 18kg each×4×9 (new PR). Core: VKR BW×4×8, Pallof Press 18kg×4×8 each side. Walk 10 min / 0.66 km instead of the quality run. 3 new PRs + 1 new exercise.",
+    "sessions_logged": 104,
+    "sessions_per_week": 3.5,
     "typical_time": "afternoon",
-    "aerobic_28d_km": 18.3,
-    "aerobic_sessions_28d": 5,
-    "avg_pace": "10:12/km",
+    "aerobic_28d_km": 19,
+    "aerobic_sessions_28d": 6,
+    "avg_pace": "10:19/km",
     "avg_hr": 142,
-    "acwr": 0.76,
-    "recommended_next": "Pull day",
+    "acwr": 1.14,
+    "recommended_next": "Cardio day",
     "alerts": [
-      "Load ratio 0.76 (<0.8). A normal training week will bring this back up.",
       "Nothing acutely concerning. The notes below are housekeeping, not warnings."
     ]
   },
@@ -720,6 +719,14 @@
       "duration_min": 60,
       "intensity": "moderate",
       "notes": "Push day — hotel (06:10), no run. Chest Press Machine 77kg×4×7 (new PR). Machine Incline Press 55kg×4×10 (first logged). Machine Shoulder Press 56kg×3×6 (first logged). Cable Lateral Raise level 3/16×5×6 each arm (levels, not kg). Cable Bar Pushdown (mini bar) level 7/16×4×12 (first logged). Core: Hanging Knee Raise BW×4×8 (new PR). 2 new PRs + 3 new exercises.",
+      "_source": "manual log"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "Strength — Pull (PPL)",
+      "duration_min": 70,
+      "intensity": "moderate",
+      "notes": "Pull day (08:00), swapped in for Cardio. 3 new PRs (Face Pull, Incline Hammer Curl, Forearm Twists) + first Pull-Ups. 10-min walk instead of quality run.",
       "_source": "manual log"
     }
   ]
