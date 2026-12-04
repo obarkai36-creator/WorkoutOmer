@@ -10,16 +10,16 @@
     "notes": "6.0h (night of 2026-12-03) — below the 7-9h target band."
   },
   "workout_today": true,
-  "caffeine_shots": 2,
+  "caffeine_shots": 4,
   "micros_sperm_priority": {
-    "zinc_mg": 2.8,
-    "selenium_mcg": 0,
-    "folate_mcg_dfe": 100,
+    "zinc_mg": 5.3,
+    "selenium_mcg": 40,
+    "folate_mcg_dfe": 210,
     "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 0,
-    "vitamin_d_iu": 0,
-    "vitamin_e_mg": 0,
-    "lycopene_mg": 0
+    "vitamin_c_mg": 45,
+    "vitamin_d_iu": 80,
+    "vitamin_e_mg": 2.2,
+    "lycopene_mg": 11
   },
   "status_note": "In progress. Slept 6.0h.",
   "items": [
@@ -66,9 +66,87 @@
       "carbs_g": 9.5,
       "fat_g": 3.8,
       "fiber_g": 0.3
+    },
+    {
+      "time": "11:00",
+      "name": "Lunch — Angel PRO Pita",
+      "category": "food",
+      "qty": "2 units (125 g)",
+      "kcal": 251.2,
+      "protein_g": 25.8,
+      "carbs_g": 28.4,
+      "fat_g": 2.4,
+      "fiber_g": 7.4
+    },
+    {
+      "time": "11:00",
+      "name": "Lunch — Simfonia cheese spread",
+      "category": "food",
+      "qty": "30 g",
+      "kcal": 32.4,
+      "protein_g": 2.9,
+      "carbs_g": 1.4,
+      "fat_g": 1.5,
+      "fiber_g": 0
+    },
+    {
+      "time": "11:00",
+      "name": "Lunch — Homemade guacamole (avocado + light mayo)",
+      "category": "food",
+      "qty": "2 spoons (~40 g)",
+      "kcal": 75,
+      "protein_g": 1,
+      "carbs_g": 3,
+      "fat_g": 7,
+      "fiber_g": 2
+    },
+    {
+      "time": "11:00",
+      "name": "Lunch — Cherry tomatoes",
+      "category": "food",
+      "qty": "25 pieces",
+      "kcal": 66,
+      "protein_g": 3.4,
+      "carbs_g": 14.7,
+      "fat_g": 0.75,
+      "fiber_g": 4.5
+    },
+    {
+      "time": "11:00",
+      "name": "Lunch — Cucumbers",
+      "category": "food",
+      "qty": "2 (~300 g)",
+      "kcal": 45,
+      "protein_g": 2,
+      "carbs_g": 10.8,
+      "fat_g": 0.3,
+      "fiber_g": 1.5
+    },
+    {
+      "time": "11:00",
+      "name": "Lunch — Eggs, sunny side up",
+      "category": "food",
+      "qty": "2 eggs (~3 g oil)",
+      "kcal": 170,
+      "protein_g": 12.6,
+      "carbs_g": 0.8,
+      "fat_g": 13,
+      "fiber_g": 0
+    },
+    {
+      "time": "12:30",
+      "name": "Double espresso",
+      "category": "drink",
+      "qty": "2 shots",
+      "kcal": 5,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ],
   "assumptions": [
-    "Chocolate chip cookie 15g estimated at ~5kcal/g (generic)."
+    "Chocolate chip cookie 15g estimated at ~5kcal/g (generic).",
+    "Guacamole 2 spoons ~40g (avocado + light mayo); eggs fried with ~3g oil assumed."
   ]
 }
