@@ -1,5 +1,5 @@
 {
-  "now": 1796462915608,
+  "now": 1796468162285,
   "workouts": [
     {
       "datetime": "2026-12-04T08:00",
@@ -11777,7 +11777,7 @@
       "key": "back",
       "label": "Back",
       "section": "Back",
-      "pct": 29,
+      "pct": 28,
       "readyInHours": 0,
       "ready": true
     },
@@ -11785,7 +11785,7 @@
       "key": "shoulders",
       "label": "Shoulders",
       "section": "Shoulders",
-      "pct": 18,
+      "pct": 17,
       "readyInHours": 0,
       "ready": true
     },
@@ -11793,8 +11793,8 @@
       "key": "biceps",
       "label": "Biceps",
       "section": "Arms",
-      "pct": 37,
-      "readyInHours": 8,
+      "pct": 35,
+      "readyInHours": 6.6,
       "ready": false
     },
     "triceps": {
@@ -11817,7 +11817,7 @@
       "key": "quads",
       "label": "Quads",
       "section": "Legs",
-      "pct": 10,
+      "pct": 9,
       "readyInHours": 0,
       "ready": true
     },
@@ -11833,7 +11833,7 @@
       "key": "glutes",
       "label": "Glutes",
       "section": "Legs",
-      "pct": 12,
+      "pct": 11,
       "readyInHours": 0,
       "ready": true
     },
@@ -11888,14 +11888,14 @@
     },
     "Back": {
       "section": "Back",
-      "pct": 29,
+      "pct": 28,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "back",
           "label": "Back",
           "section": "Back",
-          "pct": 29,
+          "pct": 28,
           "readyInHours": 0,
           "ready": true
         }
@@ -11903,14 +11903,14 @@
     },
     "Shoulders": {
       "section": "Shoulders",
-      "pct": 18,
+      "pct": 17,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
-          "pct": 18,
+          "pct": 17,
           "readyInHours": 0,
           "ready": true
         }
@@ -11919,14 +11919,14 @@
     "Arms": {
       "section": "Arms",
       "pct": 15,
-      "readyInHours": 8,
+      "readyInHours": 6.6,
       "muscles": [
         {
           "key": "biceps",
           "label": "Biceps",
           "section": "Arms",
-          "pct": 37,
-          "readyInHours": 8,
+          "pct": 35,
+          "readyInHours": 6.6,
           "ready": false
         },
         {
@@ -11956,7 +11956,7 @@
           "key": "glutes",
           "label": "Glutes",
           "section": "Legs",
-          "pct": 12,
+          "pct": 11,
           "readyInHours": 0,
           "ready": true
         },
@@ -11964,7 +11964,7 @@
           "key": "quads",
           "label": "Quads",
           "section": "Legs",
-          "pct": 10,
+          "pct": 9,
           "readyInHours": 0,
           "ready": true
         },
@@ -13670,14 +13670,14 @@
       },
       {
         "label": "-2w",
-        "stress": 594,
-        "sessions": 3,
+        "stress": 833,
+        "sessions": 4,
         "acwr": 1.58
       },
       {
         "label": "-1w",
-        "stress": 705,
-        "sessions": 4,
+        "stress": 467,
+        "sessions": 3,
         "acwr": 1.25
       },
       {
@@ -13699,7 +13699,7 @@
     "fatigue": 0,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-05T09:28:35.608Z",
+    "readyAt": "2026-12-05T10:56:02.285Z",
     "neverLogged": false,
     "daysSince": 9.2,
     "suggestedExercises": [
@@ -13750,17 +13750,17 @@
         "section": "Legs",
         "fatigue": 5,
         "readyInHours": 0,
-        "daysSince": 5.1
+        "daysSince": 5.2
       },
       {
         "section": "Push",
         "fatigue": 16,
         "readyInHours": 0,
-        "daysSince": 3.1
+        "daysSince": 3.2
       },
       {
         "section": "Pull",
-        "fatigue": 29,
+        "fatigue": 28,
         "readyInHours": 0,
         "daysSince": 1.1
       }

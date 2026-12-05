@@ -12,14 +12,14 @@
   "workout_today": false,
   "caffeine_shots": 2,
   "micros_sperm_priority": {
-    "zinc_mg": 2.8,
-    "selenium_mcg": 36,
-    "folate_mcg_dfe": 140,
-    "omega3_epa_dha_mg": 3300,
-    "vitamin_c_mg": 0,
-    "vitamin_d_iu": 600,
+    "zinc_mg": 5.3,
+    "selenium_mcg": 111,
+    "folate_mcg_dfe": 235,
+    "omega3_epa_dha_mg": 4400,
+    "vitamin_c_mg": 30,
+    "vitamin_d_iu": 700,
     "vitamin_e_mg": 5,
-    "lycopene_mg": 0
+    "lycopene_mg": 8.8
   },
   "status_note": "In progress. Slept 10.4h.",
   "items": [
@@ -56,7 +56,67 @@
       "fat_g": 20,
       "fiber_g": 0,
       "note": "farmed raw salmon ~208kcal/100g; ~3,300mg EPA+DHA, ~600 IU vit D, ~36mcg selenium."
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Cherry tomatoes",
+      "category": "food",
+      "qty": "20 pieces",
+      "kcal": 53,
+      "protein_g": 2.74,
+      "carbs_g": 11.74,
+      "fat_g": 0.6,
+      "fiber_g": 3.6
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Burrata",
+      "category": "food",
+      "qty": "50 g",
+      "kcal": 125,
+      "protein_g": 6,
+      "carbs_g": 1,
+      "fat_g": 11,
+      "fiber_g": 0
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Balsamic vinegar",
+      "category": "food",
+      "qty": "~1 tbsp",
+      "kcal": 14,
+      "protein_g": 0,
+      "carbs_g": 2.7,
+      "fat_g": 0,
+      "fiber_g": 0,
+      "note": "balsamic only, no oil assumed"
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Sea bream",
+      "category": "food",
+      "qty": "180 g cooked + 3 g butter",
+      "kcal": 292,
+      "protein_g": 43,
+      "carbs_g": 0,
+      "fat_g": 13.4,
+      "fiber_g": 0,
+      "note": "cooked weight assumed; ~1,100mg EPA+DHA, ~70mcg selenium."
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Spinach & pasta cheese pashtida (library) with mushrooms",
+      "category": "food",
+      "qty": "200 g",
+      "kcal": 151,
+      "protein_g": 13.1,
+      "carbs_g": 12.1,
+      "fat_g": 6.1,
+      "fiber_g": 1.7,
+      "note": "library recipe cheese_pashtida_spinach_pasta_logged; this batch had 300 g mushrooms added — batch ~1,850 g, ~1,396 kcal."
     }
   ],
-  "assumptions": []
+  "assumptions": [
+    "Pashtida batch with +300 g mushrooms estimated at ~1,850 g total, so 200 g = ~11% of the batch."
+  ]
 }
