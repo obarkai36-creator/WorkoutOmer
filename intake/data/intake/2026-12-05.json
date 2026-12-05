@@ -12,13 +12,13 @@
   "workout_today": false,
   "caffeine_shots": 4,
   "micros_sperm_priority": {
-    "zinc_mg": 25.3,
-    "selenium_mcg": 211,
-    "folate_mcg_dfe": 235,
+    "zinc_mg": 28.8,
+    "selenium_mcg": 223,
+    "folate_mcg_dfe": 295,
     "omega3_epa_dha_mg": 4400,
-    "vitamin_c_mg": 1030,
+    "vitamin_c_mg": 1055,
     "vitamin_d_iu": 2700,
-    "vitamin_e_mg": 139,
+    "vitamin_e_mg": 141,
     "lycopene_mg": 8.8
   },
   "status_note": "In progress. Slept 10.4h.",
@@ -158,9 +158,92 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Potato latke (fried)",
+      "category": "food",
+      "qty": "1 (~60 g)",
+      "kcal": 150,
+      "protein_g": 2,
+      "carbs_g": 15,
+      "fat_g": 9,
+      "fiber_g": 1.5,
+      "note": "estimated."
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Quinoa latkes (baked)",
+      "category": "food",
+      "qty": "5 small (~175 g)",
+      "kcal": 330,
+      "protein_g": 14,
+      "carbs_g": 38,
+      "fat_g": 13,
+      "fiber_g": 4,
+      "note": "estimated ~35 g each."
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Zucchini latkes (baked)",
+      "category": "food",
+      "qty": "3 (~120 g)",
+      "kcal": 170,
+      "protein_g": 8,
+      "carbs_g": 14,
+      "fat_g": 9,
+      "fiber_g": 2,
+      "note": "estimated ~40 g each."
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Burgul, pomegranate & Bulgarian cheese salad",
+      "category": "food",
+      "qty": "2 spoons (~60 g)",
+      "kcal": 80.2,
+      "protein_g": 3.74,
+      "carbs_g": 8.54,
+      "fat_g": 3.86,
+      "fiber_g": 1.94,
+      "note": "same generic reference as before (burgul_pomegranate_bulgarian_cheese_salad_generic), low-confidence."
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Pecan salad (lettuce, green apple, red onion, balsamic)",
+      "category": "food",
+      "qty": "2 spoons (~60 g, ~10 g pecans)",
+      "kcal": 95,
+      "protein_g": 1.3,
+      "carbs_g": 7,
+      "fat_g": 7.2,
+      "fiber_g": 1.8,
+      "note": "balsamic vinegar only, no oil assumed."
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Yellow cheese 9%",
+      "category": "food",
+      "qty": "2 slices",
+      "kcal": 100,
+      "protein_g": 15,
+      "carbs_g": 0,
+      "fat_g": 4.5,
+      "fiber_g": 0
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Cottage cheese",
+      "category": "food",
+      "qty": "100 g",
+      "kcal": 98,
+      "protein_g": 11,
+      "carbs_g": 3.4,
+      "fat_g": 4.3,
+      "fiber_g": 0
     }
   ],
   "assumptions": [
-    "Pashtida batch with +300 g mushrooms estimated at ~1,850 g total, so 200 g = ~11% of the batch."
+    "Pashtida batch with +300 g mushrooms estimated at ~1,850 g total, so 200 g = ~11% of the batch.",
+    "Dinner latke sizes estimated (potato ~60 g fried; quinoa ~35 g and zucchini ~40 g each, baked). Dinner time approximate."
   ]
 }
