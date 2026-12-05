@@ -1,7 +1,7 @@
 {
   "date": "2026-12-05",
   "day_number": 161,
-  "in_progress": true,
+  "in_progress": false,
   "sleep": {
     "sleep_start": "22:45",
     "sleep_end": "09:10",
@@ -240,10 +240,23 @@
       "carbs_g": 3.4,
       "fat_g": 4.3,
       "fiber_g": 0
+    },
+    {
+      "time": "22:00",
+      "name": "Creatine monohydrate",
+      "category": "supplement",
+      "qty": "5 g",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ],
   "assumptions": [
     "Pashtida batch with +300 g mushrooms estimated at ~1,850 g total, so 200 g = ~11% of the batch.",
     "Dinner latke sizes estimated (potato ~60 g fried; quinoa ~35 g and zucchini ~40 g each, baked). Dinner time approximate."
-  ]
+  ],
+  "steps": 3000,
+  "steps_note": "3k excluding the 3 km treadmill run (per user)"
 }
