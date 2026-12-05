@@ -454,6 +454,13 @@ const SNAPSHOT = [
  * log real timestamps. Today's session time is set to this morning.
  */
 const WORKOUTS = [
+  // 5 Dec — Long-run baseline (treadmill, night)
+  {
+    datetime: "2026-12-05T21:30", note: "10K-plan LONG-RUN BASELINE (night treadmill, weather). 3.0 km in 21:00 (7:00/km) continuous, then stopped — right shin pain (and dislikes the treadmill). Target was up to 6 km at ~7:00/km.",
+    exercises: [
+      { name: "Treadmill Run", distanceKm: 3.0, durationMin: 21 },
+    ],
+  },
   // 4 Dec — Pull (08:00), quads still fatigued after flights -> Pull instead of Cardio
   {
     datetime: "2026-12-04T08:00", note: "Pull day (08:00) — swapped in for Cardio (quads fatigued after flights). Pull-Ups (Bodyweight) BW×3×4 (first logged). Low Row 85.5kg×4×5 (heavier, fewer reps). Reverse Incline DB Row 28kg each×4×8 (as suggested). Cable Face Pull 41kg×4×9 (new PR). Incline Hammer Curl 16kg each×3×9 (new PR). EZ Bar Curl 11.25kg each side + bar×3×8 (as suggested). Forearm Twists 18kg each×4×9 (new PR). Core: VKR BW×4×8, Pallof Press 18kg×4×8 each side. Walk 10 min / 0.66 km instead of the quality run. 3 new PRs + 1 new exercise.",
