@@ -12,13 +12,13 @@
   "workout_today": false,
   "caffeine_shots": 5,
   "micros_sperm_priority": {
-    "zinc_mg": 7.1,
-    "selenium_mcg": 34,
-    "folate_mcg_dfe": 261,
+    "zinc_mg": 21.1,
+    "selenium_mcg": 89,
+    "folate_mcg_dfe": 311,
     "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 70,
+    "vitamin_c_mg": 85,
     "vitamin_d_iu": 0,
-    "vitamin_e_mg": 2.3,
+    "vitamin_e_mg": 5.3,
     "lycopene_mg": 24.2
   },
   "status_note": "In progress. Slept 5.0h.",
@@ -200,7 +200,93 @@
       "fat_g": 3.5,
       "fiber_g": 0.3,
       "note": "standard jam sufganiya ~300 kcal whole; quarter estimated."
+    },
+    {
+      "time": "20:00",
+      "name": "Dinner (restaurant, shared) — Duck breast, red-wine sauce + onion jam",
+      "category": "food",
+      "qty": "1/2 dish (~100 g duck), mash not eaten",
+      "kcal": 260,
+      "protein_g": 19,
+      "carbs_g": 12,
+      "fat_g": 14,
+      "fiber_g": 0.5,
+      "note": "estimated from photo; looks like seared duck breast."
+    },
+    {
+      "time": "20:00",
+      "name": "Dinner (restaurant, shared) — Beef carpaccio with parmesan, arugula, balsamic",
+      "category": "food",
+      "qty": "1/2 plate (~60 g beef)",
+      "kcal": 165,
+      "protein_g": 16,
+      "carbs_g": 2,
+      "fat_g": 11,
+      "fiber_g": 0.3,
+      "note": "estimated from photo; olive oil drizzle assumed."
+    },
+    {
+      "time": "20:00",
+      "name": "Dinner (restaurant, shared) — Steak tartare with aioli",
+      "category": "food",
+      "qty": "1/2 portion (~75 g beef)",
+      "kcal": 190,
+      "protein_g": 15,
+      "carbs_g": 1.5,
+      "fat_g": 13.5,
+      "fiber_g": 0.2,
+      "note": "estimated from photo."
+    },
+    {
+      "time": "20:00",
+      "name": "Dinner (restaurant) — French fry",
+      "category": "food",
+      "qty": "1 fry",
+      "kcal": 30,
+      "protein_g": 0.4,
+      "carbs_g": 4,
+      "fat_g": 1.5,
+      "fiber_g": 0.3,
+      "note": "user had a single fry."
+    },
+    {
+      "time": "20:00",
+      "name": "Dinner (restaurant, shared) — Sliced steak in pan sauce",
+      "category": "food",
+      "qty": "1/2 plate (~90 g beef)",
+      "kcal": 210,
+      "protein_g": 22.5,
+      "carbs_g": 2,
+      "fat_g": 12,
+      "fiber_g": 0,
+      "note": "estimated from photo; looks like flank/hanger steak."
+    },
+    {
+      "time": "20:00",
+      "name": "Dinner (restaurant, shared) — Glazed fried chicken wings",
+      "category": "food",
+      "qty": "1/2 plate (~3.5 wings)",
+      "kcal": 375,
+      "protein_g": 22.5,
+      "carbs_g": 15,
+      "fat_g": 25,
+      "fiber_g": 0.5,
+      "note": "estimated from photo; battered/fried with creamy chili glaze."
+    },
+    {
+      "time": "20:00",
+      "name": "Dinner (restaurant, shared) — Beef salad with peanuts, greens, herbs",
+      "category": "food",
+      "qty": "1/2 bowl",
+      "kcal": 225,
+      "protein_g": 15,
+      "carbs_g": 7.5,
+      "fat_g": 15,
+      "fiber_g": 2.5,
+      "note": "estimated from photo; dressing assumed."
     }
   ],
-  "assumptions": []
+  "assumptions": [
+    "Restaurant dinner: user ate half of each shared dish (mash and fries excluded, 1 fry eaten). All portions estimated from photos — low confidence. Bread basket not counted (not mentioned)."
+  ]
 }
