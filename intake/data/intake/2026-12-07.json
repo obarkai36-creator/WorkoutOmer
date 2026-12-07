@@ -12,13 +12,13 @@
   "workout_today": false,
   "caffeine_shots": 2,
   "micros_sperm_priority": {
-    "zinc_mg": 3.8,
-    "selenium_mcg": 0,
-    "folate_mcg_dfe": 110,
-    "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 0,
-    "vitamin_d_iu": 0,
-    "vitamin_e_mg": 0,
+    "zinc_mg": 11.8,
+    "selenium_mcg": 75,
+    "folate_mcg_dfe": 190,
+    "omega3_epa_dha_mg": 3000,
+    "vitamin_c_mg": 40,
+    "vitamin_d_iu": 500,
+    "vitamin_e_mg": 4,
     "lycopene_mg": 0
   },
   "status_note": "In progress. Slept 8.1h.",
@@ -77,9 +77,58 @@
       "carbs_g": 7.8,
       "fat_g": 2.8,
       "fiber_g": 5
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch (catered event) — Bao bun, braised beef cheek, onion & portobello, Asian slaw",
+      "category": "food",
+      "qty": "1 bun",
+      "kcal": 260,
+      "protein_g": 12,
+      "carbs_g": 28,
+      "fat_g": 11,
+      "fiber_g": 1.5,
+      "note": "estimated from photo + menu card."
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch (catered event) — Greek gyros mini laffa (chicken thigh, tzatziki, sumac onion)",
+      "category": "food",
+      "qty": "4 small wraps",
+      "kcal": 800,
+      "protein_g": 44,
+      "carbs_g": 80,
+      "fat_g": 32,
+      "fiber_g": 4,
+      "note": "estimated ~200 kcal each from photo + menu card."
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch (catered event) — Baked salmon with green beans, mustard dressing",
+      "category": "food",
+      "qty": "2 small plates (~80 g salmon each)",
+      "kcal": 470,
+      "protein_g": 38,
+      "carbs_g": 12,
+      "fat_g": 29,
+      "fiber_g": 5,
+      "note": "estimated from photo; ~3,000mg EPA+DHA, ~500 IU vit D."
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch (catered event) — Butter chicken with roasted vegetables (no rice)",
+      "category": "food",
+      "qty": "1 plate",
+      "kcal": 330,
+      "protein_g": 25,
+      "carbs_g": 15,
+      "fat_g": 19,
+      "fiber_g": 3,
+      "note": "estimated from photo; rice not eaten."
     }
   ],
   "assumptions": [
-    "Catalina handful assumed ~20 g; cookie 20 g estimated at ~5 kcal/g."
+    "Catalina handful assumed ~20 g; cookie 20 g estimated at ~5 kcal/g.",
+    "Catered lunch: all portions estimated from photos + menu cards — low confidence. Time approximate."
   ]
 }
