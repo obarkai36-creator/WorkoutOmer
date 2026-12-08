@@ -1,5 +1,5 @@
 {
-  "now": 1796707061179,
+  "now": 1796726790562,
   "workouts": [
     {
       "datetime": "2026-12-05T21:30",
@@ -11804,7 +11804,7 @@
       "key": "back",
       "label": "Back",
       "section": "Back",
-      "pct": 9,
+      "pct": 8,
       "readyInHours": 0,
       "ready": true
     },
@@ -11820,7 +11820,7 @@
       "key": "biceps",
       "label": "Biceps",
       "section": "Arms",
-      "pct": 7,
+      "pct": 6,
       "readyInHours": 0,
       "ready": true
     },
@@ -11860,7 +11860,7 @@
       "key": "glutes",
       "label": "Glutes",
       "section": "Legs",
-      "pct": 4,
+      "pct": 3,
       "readyInHours": 0,
       "ready": true
     },
@@ -11915,14 +11915,14 @@
     },
     "Back": {
       "section": "Back",
-      "pct": 9,
+      "pct": 8,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "back",
           "label": "Back",
           "section": "Back",
-          "pct": 9,
+          "pct": 8,
           "readyInHours": 0,
           "ready": true
         }
@@ -11945,14 +11945,14 @@
     },
     "Arms": {
       "section": "Arms",
-      "pct": 3,
+      "pct": 2,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "biceps",
           "label": "Biceps",
           "section": "Arms",
-          "pct": 7,
+          "pct": 6,
           "readyInHours": 0,
           "ready": true
         },
@@ -11976,20 +11976,20 @@
     },
     "Legs": {
       "section": "Legs",
-      "pct": 2,
+      "pct": 1,
       "readyInHours": 0,
       "muscles": [
         {
-          "key": "glutes",
-          "label": "Glutes",
+          "key": "quads",
+          "label": "Quads",
           "section": "Legs",
-          "pct": 4,
+          "pct": 3,
           "readyInHours": 0,
           "ready": true
         },
         {
-          "key": "quads",
-          "label": "Quads",
+          "key": "glutes",
+          "label": "Glutes",
           "section": "Legs",
           "pct": 3,
           "readyInHours": 0,
@@ -13679,14 +13679,14 @@
     "weeks": [
       {
         "label": "-5w",
-        "stress": 723,
+        "stress": 609,
         "sessions": 4,
         "acwr": 1.17
       },
       {
         "label": "-4w",
-        "stress": 122,
-        "sessions": 2,
+        "stress": 76,
+        "sessions": 1,
         "acwr": 1.05
       },
       {
@@ -13723,12 +13723,12 @@
   "recommendation": {
     "section": "Legs",
     "program": "Push / Pull / Legs + Cardio",
-    "fatigue": 2,
+    "fatigue": 1,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-08T05:17:41.179Z",
+    "readyAt": "2026-12-08T10:46:30.562Z",
     "neverLogged": false,
-    "daysSince": 7.9,
+    "daysSince": 8.2,
     "suggestedExercises": [
       {
         "name": "Leg Press",
@@ -13970,27 +13970,27 @@
     "ranked": [
       {
         "section": "Legs",
-        "fatigue": 2,
+        "fatigue": 1,
         "readyInHours": 0,
-        "daysSince": 7.9
+        "daysSince": 8.2
       },
       {
         "section": "Push",
         "fatigue": 5,
         "readyInHours": 0,
-        "daysSince": 6
+        "daysSince": 6.2
       },
       {
         "section": "Pull",
-        "fatigue": 9,
+        "fatigue": 8,
         "readyInHours": 0,
-        "daysSince": 3.9
+        "daysSince": 4.1
       },
       {
         "section": "Cardio",
         "fatigue": 0,
         "readyInHours": 0,
-        "daysSince": 2.3
+        "daysSince": 2.6
       }
     ],
     "suggestedCount": 7,
@@ -13998,7 +13998,7 @@
     "typicalSessionSize": 6,
     "aerobicLast7": 2,
     "aerobicTarget": 3,
-    "daysSinceAerobic": 2.3
+    "daysSinceAerobic": 2.6
   },
   "alerts": [
     {
@@ -14032,7 +14032,7 @@
       22,
       25
     ],
-    "daysSinceLast": 2.3,
+    "daysSinceLast": 2.6,
     "total": 105
   },
   "relstrength": {
@@ -14099,7 +14099,7 @@
       "Z5": 0
     },
     "maxHr": 190,
-    "daysSinceLast": 2.3,
+    "daysSinceLast": 2.6,
     "recent": [
       {
         "t": 1796506200000,

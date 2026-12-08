@@ -12,13 +12,13 @@
   "workout_today": false,
   "caffeine_shots": 2,
   "micros_sperm_priority": {
-    "zinc_mg": 3.4,
-    "selenium_mcg": 14,
-    "folate_mcg_dfe": 130,
+    "zinc_mg": 10.4,
+    "selenium_mcg": 74,
+    "folate_mcg_dfe": 160,
     "omega3_epa_dha_mg": 0,
     "vitamin_c_mg": 15,
-    "vitamin_d_iu": 0,
-    "vitamin_e_mg": 0,
+    "vitamin_d_iu": 40,
+    "vitamin_e_mg": 2,
     "lycopene_mg": 6.6
   },
   "status_note": "In progress. Slept 7.5h.",
@@ -77,7 +77,57 @@
       "carbs_g": 2.5,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch (restaurant) — Grilled chicken thigh skewers (pargit)",
+      "category": "food",
+      "qty": "2 skewers (~300 g cooked)",
+      "kcal": 640,
+      "protein_g": 72,
+      "carbs_g": 0,
+      "fat_g": 38,
+      "fiber_g": 0,
+      "note": "estimated from photo; ~213 kcal/100g grilled thigh."
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch (restaurant) — Flatbread",
+      "category": "food",
+      "qty": "1 small piece (~30 g)",
+      "kcal": 80,
+      "protein_g": 2.5,
+      "carbs_g": 15,
+      "fat_g": 1.5,
+      "fiber_g": 0.6,
+      "note": "estimated."
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch (restaurant) — Egg salad",
+      "category": "food",
+      "qty": "1 small bowl (~60 g)",
+      "kcal": 130,
+      "protein_g": 6,
+      "carbs_g": 1,
+      "fat_g": 11,
+      "fiber_g": 0,
+      "note": "mayo-based, estimated."
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch (restaurant) — Tzatziki",
+      "category": "food",
+      "qty": "1 small bowl (~60 g)",
+      "kcal": 70,
+      "protein_g": 3,
+      "carbs_g": 3,
+      "fat_g": 5.5,
+      "fiber_g": 0.2,
+      "note": "estimated."
     }
   ],
-  "assumptions": []
+  "assumptions": [
+    "Restaurant lunch estimated from photo; green salsa / tahini cups and onion not counted (not mentioned). Time approximate."
+  ]
 }
