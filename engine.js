@@ -779,6 +779,13 @@ function programRecommendation(data, workouts, sectionFat, now, bal, trends) {
   // Manual day override (PROGRAM.override = { day, until: "YYYY-MM-DD" }).
   if (P.override && P.days[P.override.day] && new Date(now).toISOString().slice(0, 10) <= P.override.until)
     pick = ranked.find((r) => r.section === P.override.day) || pick;
+  // Per-date schedule (PROGRAM.schedule = { "YYYY-MM-DD": day }), Israel local date.
+  // Before a scheduled date, show the next scheduled day.
+  if (P.schedule) {
+    const today = new Date(now).toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
+    const next = Object.keys(P.schedule).sort().find((d) => d >= today);
+    if (next && P.days[P.schedule[next]]) pick = ranked.find((r) => r.section === P.schedule[next]) || pick;
+  }
   const day = P.days[pick.section];
   const holdLoad = !!(trends && trends.acwrZone === "danger");
   const snap = Object.fromEntries(data.SNAPSHOT.map((e) => [e.name, e]));

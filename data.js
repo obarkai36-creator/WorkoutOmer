@@ -279,7 +279,7 @@ const RUN_PLAN = {
     { name: "Base", until: "2026-12-21",
       easy: { text: "Easy run 25-30 min, conversational (~7:00-7:30/km); walk breaks OK", plan: "?km*25-30min easy" },
       quality: { text: "Run/walk 6-8 × (2 min run / 1 min walk)", plan: "?km*run/walk 6-8×(2/1)" },
-      long: { text: "Long run building to 5 km continuous (~7:00/km)", plan: "5km*~35min" } },
+      long: { text: "Run/walk long run outdoors: 6 × (4 min run / 1 min walk), easy ~7:00-7:15/km (~4.5 km); add 1 round/week toward 5 km continuous. Stop if the right shin hurts (>3/10)", plan: "~4.5km*6×(4/1)" } }, // changed 2026-12-08 after 3 km baseline + shin pain
     { name: "Build", until: "2027-01-18",
       easy: { text: "Easy run 30-35 min continuous", plan: "?km*30-35min easy" },
       quality: { text: "Intervals: 5 × 3 min at ~6:00/km, 2 min easy jog between", plan: "?km*5×3min@6:00" },
@@ -299,6 +299,7 @@ const PROGRAM = {
   name: "Push / Pull / Legs + Cardio",
   adopted: "2026-11-12",
   sessionsPerWeek: 4,
+  schedule: { "2026-12-10": "Push", "2026-12-11": "Cardio", "2026-12-12": "Legs" }, // per user 2026-12-08: this week's order
   targetExercises: 6, // trimmed 8 -> 6 on 2026-11-27 (per user) to make room for the 10K plan runs; 1 core + the run on Push/Pull
   coreRotation: [["Plank"], ["Hanging Knee Raise"], ["Pallof Press"], ["VKR"], ["Cable Crunch"], ["Side Plank"], ["VKR to Sides"], ["Dead Bug"]], // 1 per session since 2026-11-27 (10K plan)
   days: {
