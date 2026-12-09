@@ -12,14 +12,14 @@
   "workout_today": false,
   "caffeine_shots": 3,
   "micros_sperm_priority": {
-    "zinc_mg": 9.9,
-    "selenium_mcg": 73,
-    "folate_mcg_dfe": 195,
+    "zinc_mg": 34.4,
+    "selenium_mcg": 208,
+    "folate_mcg_dfe": 240,
     "omega3_epa_dha_mg": 1000,
-    "vitamin_c_mg": 77,
-    "vitamin_d_iu": 0,
-    "vitamin_e_mg": 1.5,
-    "lycopene_mg": 33.5
+    "vitamin_c_mg": 1097,
+    "vitamin_d_iu": 2000,
+    "vitamin_e_mg": 136.5,
+    "lycopene_mg": 35.5
   },
   "status_note": "In progress. Slept 6.0h.",
   "items": [
@@ -184,6 +184,93 @@
       "carbs_g": 11.74,
       "fat_g": 0.6,
       "fiber_g": 3.6
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Chicken soup with thighs",
+      "category": "food",
+      "qty": "2 bowls (~350 g each, ~80 g thigh meat each)",
+      "kcal": 400,
+      "protein_g": 36,
+      "carbs_g": 16,
+      "fat_g": 20,
+      "fiber_g": 3,
+      "note": "estimated.",
+      "time_approx": true
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Mushroom & chicken soup",
+      "category": "food",
+      "qty": "3 spoons (~45 g)",
+      "kcal": 40,
+      "protein_g": 2,
+      "carbs_g": 2.5,
+      "fat_g": 2.5,
+      "fiber_g": 0.3,
+      "note": "estimated.",
+      "time_approx": true
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Baked chicken wings",
+      "category": "food",
+      "qty": "2 wings",
+      "kcal": 200,
+      "protein_g": 18,
+      "carbs_g": 0,
+      "fat_g": 14,
+      "fiber_g": 0,
+      "note": "estimated.",
+      "time_approx": true
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Classic chopped vegetable salad",
+      "category": "food",
+      "qty": "3 spoons (~90 g)",
+      "kcal": 45,
+      "protein_g": 0.8,
+      "carbs_g": 3.5,
+      "fat_g": 3.2,
+      "fiber_g": 1,
+      "note": "~3 g oil assumed.",
+      "time_approx": true
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Burgul, pomegranate & Bulgarian cheese salad",
+      "category": "food",
+      "qty": "4 spoons (~120 g)",
+      "kcal": 160.4,
+      "protein_g": 7.48,
+      "carbs_g": 17.08,
+      "fat_g": 7.72,
+      "fiber_g": 3.88,
+      "note": "same generic reference (burgul_pomegranate_bulgarian_cheese_salad_generic), low-confidence.",
+      "time_approx": true
+    },
+    {
+      "time": "21:00",
+      "name": "Advance Physician Formulas Vitamin C+D3+E+Zinc+Selenium",
+      "category": "supplement",
+      "qty": "2 capsules",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "21:00",
+      "name": "Creatine monohydrate",
+      "category": "supplement",
+      "qty": "5 g",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ],
   "assumptions": [
