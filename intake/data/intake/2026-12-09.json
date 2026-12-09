@@ -12,14 +12,14 @@
   "workout_today": false,
   "caffeine_shots": 1,
   "micros_sperm_priority": {
-    "zinc_mg": 4.4,
-    "selenium_mcg": 16,
-    "folate_mcg_dfe": 135,
+    "zinc_mg": 7.4,
+    "selenium_mcg": 61,
+    "folate_mcg_dfe": 175,
     "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 22,
+    "vitamin_c_mg": 57,
     "vitamin_d_iu": 0,
-    "vitamin_e_mg": 0,
-    "lycopene_mg": 9.7
+    "vitamin_e_mg": 1.5,
+    "lycopene_mg": 24.7
   },
   "status_note": "In progress. Slept 6.0h.",
   "items": [
@@ -91,6 +91,43 @@
       "carbs_g": 1.17,
       "fat_g": 0.06,
       "fiber_g": 0.36,
+      "time_approx": true
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Butter chicken (no butter)",
+      "category": "food",
+      "qty": "300 g",
+      "kcal": 390,
+      "protein_g": 45,
+      "carbs_g": 12,
+      "fat_g": 17,
+      "fiber_g": 2,
+      "time_approx": true,
+      "note": "estimated ~130 kcal/100g: chicken in tomato-yogurt/cream sauce, no butter."
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — White rice, cooked",
+      "category": "food",
+      "qty": "100 g",
+      "kcal": 130,
+      "protein_g": 2.7,
+      "carbs_g": 28,
+      "fat_g": 0.3,
+      "fiber_g": 0.4,
+      "time_approx": true
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Cherry tomatoes",
+      "category": "food",
+      "qty": "25 pieces",
+      "kcal": 66,
+      "protein_g": 3.4,
+      "carbs_g": 14.7,
+      "fat_g": 0.75,
+      "fiber_g": 4.5,
       "time_approx": true
     }
   ],
