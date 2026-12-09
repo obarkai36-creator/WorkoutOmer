@@ -12,14 +12,14 @@
   "workout_today": false,
   "caffeine_shots": 1,
   "micros_sperm_priority": {
-    "zinc_mg": 2.8,
-    "selenium_mcg": 0,
-    "folate_mcg_dfe": 100,
+    "zinc_mg": 4.4,
+    "selenium_mcg": 16,
+    "folate_mcg_dfe": 135,
     "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 0,
+    "vitamin_c_mg": 22,
     "vitamin_d_iu": 0,
     "vitamin_e_mg": 0,
-    "lycopene_mg": 0
+    "lycopene_mg": 9.7
   },
   "status_note": "In progress. Slept 6.0h.",
   "items": [
@@ -44,7 +44,57 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "09:00",
+      "name": "Cottage cheese",
+      "category": "food",
+      "qty": "150 g",
+      "kcal": 147,
+      "protein_g": 16.5,
+      "carbs_g": 5.1,
+      "fat_g": 6.45,
+      "fiber_g": 0,
+      "time_approx": true
+    },
+    {
+      "time": "09:00",
+      "name": "Cherry tomatoes",
+      "category": "food",
+      "qty": "20 pieces",
+      "kcal": 53,
+      "protein_g": 2.74,
+      "carbs_g": 11.74,
+      "fat_g": 0.6,
+      "fiber_g": 3.6,
+      "time_approx": true
+    },
+    {
+      "time": "10:30",
+      "name": "Yellow cheese 9%",
+      "category": "food",
+      "qty": "1 slice",
+      "kcal": 50,
+      "protein_g": 7.5,
+      "carbs_g": 0,
+      "fat_g": 2.25,
+      "fiber_g": 0,
+      "time_approx": true
+    },
+    {
+      "time": "10:30",
+      "name": "Cherry tomatoes",
+      "category": "food",
+      "qty": "2 pieces",
+      "kcal": 5.3,
+      "protein_g": 0.27,
+      "carbs_g": 1.17,
+      "fat_g": 0.06,
+      "fiber_g": 0.36,
+      "time_approx": true
     }
   ],
-  "assumptions": []
+  "assumptions": [
+    "Breakfast (~09:00) and snack (~10:30) times approximate — not given."
+  ]
 }
