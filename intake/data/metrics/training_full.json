@@ -1,5 +1,5 @@
 {
-  "now": 1796898434376,
+  "now": 1796906965033,
   "workouts": [
     {
       "datetime": "2026-12-05T21:30",
@@ -11860,7 +11860,7 @@
       "key": "glutes",
       "label": "Glutes",
       "section": "Legs",
-      "pct": 2,
+      "pct": 1,
       "readyInHours": 0,
       "ready": true
     },
@@ -11976,20 +11976,20 @@
     },
     "Legs": {
       "section": "Legs",
-      "pct": 1,
+      "pct": 0,
       "readyInHours": 0,
       "muscles": [
         {
-          "key": "glutes",
-          "label": "Glutes",
+          "key": "quads",
+          "label": "Quads",
           "section": "Legs",
-          "pct": 2,
+          "pct": 1,
           "readyInHours": 0,
           "ready": true
         },
         {
-          "key": "quads",
-          "label": "Quads",
+          "key": "glutes",
+          "label": "Glutes",
           "section": "Legs",
           "pct": 1,
           "readyInHours": 0,
@@ -13726,9 +13726,9 @@
     "fatigue": 2,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-10T10:27:14.376Z",
+    "readyAt": "2026-12-10T12:49:25.033Z",
     "neverLogged": false,
-    "daysSince": 8.2,
+    "daysSince": 8.3,
     "suggestedExercises": [
       {
         "name": "Incline Dumbbell Bench Press",
@@ -14165,27 +14165,27 @@
     "ranked": [
       {
         "section": "Legs",
-        "fatigue": 1,
+        "fatigue": 0,
         "readyInHours": 0,
-        "daysSince": 10.2
+        "daysSince": 10.3
       },
       {
         "section": "Push",
         "fatigue": 2,
         "readyInHours": 0,
-        "daysSince": 8.2
+        "daysSince": 8.3
       },
       {
         "section": "Pull",
         "fatigue": 4,
         "readyInHours": 0,
-        "daysSince": 6.1
+        "daysSince": 6.2
       },
       {
         "section": "Cardio",
         "fatigue": 0,
         "readyInHours": 0,
-        "daysSince": 4.5
+        "daysSince": 4.6
       }
     ],
     "suggestedCount": 8,
@@ -14193,7 +14193,7 @@
     "typicalSessionSize": 6,
     "aerobicLast7": 2,
     "aerobicTarget": 3,
-    "daysSinceAerobic": 4.5
+    "daysSinceAerobic": 4.6
   },
   "alerts": [
     {
@@ -14227,7 +14227,7 @@
       22,
       25
     ],
-    "daysSinceLast": 4.5,
+    "daysSinceLast": 4.6,
     "total": 105
   },
   "relstrength": {
@@ -14294,7 +14294,7 @@
       "Z5": 0
     },
     "maxHr": 190,
-    "daysSinceLast": 4.5,
+    "daysSinceLast": 4.6,
     "recent": [
       {
         "t": 1796506200000,
