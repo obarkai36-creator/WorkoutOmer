@@ -783,7 +783,9 @@ function programRecommendation(data, workouts, sectionFat, now, bal, trends) {
   // Before a scheduled date, show the next scheduled day.
   if (P.schedule) {
     const today = new Date(now).toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
-    const next = Object.keys(P.schedule).sort().find((d) => d >= today);
+    const ilDate = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
+    // Skip a scheduled date whose session is already logged that day.
+    const next = Object.keys(P.schedule).sort().find((d) => d >= today && !(lastDone[P.schedule[d]] != null && ilDate(lastDone[P.schedule[d]]) === d));
     if (next && P.days[P.schedule[next]]) pick = ranked.find((r) => r.section === P.schedule[next]) || pick;
   }
   const day = P.days[pick.section];

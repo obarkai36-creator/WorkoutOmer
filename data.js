@@ -360,7 +360,7 @@ const SNAPSHOT = [
   { name: "Narrow Push-Ups",     section: "Chest", latest: { sets: 4, reps: 10, weight: 81.00, text: "BW × 4×10" }, best: { sets: 4, reps: 10, weight: 81.00, text: "BW × 4×10" } },
   { name: "Dumbbell Pec Fly",    section: "Chest", latest: { sets: 4, reps: 7, weight: 36, text: "18kg each × 4×7" }, best: { sets: 4, reps: 8, weight: 32, text: "16kg each × 4×8" } },
   { name: "Pec Fly Machine",     section: "Chest", latest: { sets: 3, reps: 6, weight: 73, text: "73kg × 3×6 (deload)" }, best: { sets: 3, reps: 8, weight: 84, text: "84kg × 3×8" } },
-  { name: "Chest Press Machine", section: "Chest", latest: { sets: 4, reps: 7, weight: 77, text: "77kg × 4×7 (new PR, hotel machine)" }, best: { sets: 4, reps: 7, weight: 77, text: "77kg × 4×7" } },
+  { name: "Chest Press Machine", section: "Chest", latest: { sets: 4, reps: 8, weight: 77, text: "77kg × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 77, text: "77kg × 4×8" } },
 
   // ---- Back ----
   { name: "Diverging Seated Row",    section: "Back", latest: { sets: 4, reps: 8, weight: 100, text: "100kg × 4×8 (repeat; not a PR by est. 1RM)" }, best: { sets: 4, reps: 12, weight: 97, text: "97kg × 4×12" } },
@@ -374,7 +374,7 @@ const SNAPSHOT = [
   { name: "Dead Hang",               section: "Back", iso: true, latest: { scheme: [ { sets: 1, seconds: 30, weight: 81.00 }, { sets: 1, seconds: 30, weight: 81.00 }, { sets: 1, seconds: 30, weight: 81.00 } ], text: "30s + 30s + 30s (ties best total hold time, more even distribution)" }, best: { scheme: [ { sets: 1, seconds: 35, weight: 81.00 }, { sets: 1, seconds: 30, weight: 81.00 }, { sets: 1, seconds: 25, weight: 81.00 } ], text: "35s + 30s + 25s" } },
 
   // ---- Shoulders ----
-  { name: "Converging Shoulder Press", section: "Shoulders", latest: { sets: 4, reps: 8, weight: 79, text: "79kg × 4×8 (as suggested, ties best)" }, best: { sets: 4, reps: 8, weight: 79, text: "79kg × 4×8" } },
+  { name: "Converging Shoulder Press", section: "Shoulders", latest: { sets: 3, reps: 9, weight: 79, text: "79kg × 3×9 (new PR)" }, best: { sets: 3, reps: 9, weight: 79, text: "79kg × 3×9" } },
   { name: "Dumbbell Shoulder Press",   section: "Shoulders", latest: { sets: 3, reps: 12, weight: 40, text: "20kg each × 3×12 (new PR, as suggested)" }, best: { sets: 3, reps: 12, weight: 40, text: "20kg each × 3×12" } },
   { name: "Lateral Raises",            section: "Shoulders", latest: { sets: 4, reps: 10, weight: 32, text: "16kg each × 4×10 (new PR, as suggested)" }, best: { sets: 4, reps: 10, weight: 32, text: "16kg each × 4×10" } },
   { name: "Seated Lateral Raises",     section: "Shoulders", latest: { sets: 4, reps: 10, weight: 24, text: "12kg each × 4×10" }, best: { sets: 4, reps: 7, weight: 28, text: "14kg each × 4×7" } },
@@ -386,10 +386,10 @@ const SNAPSHOT = [
 
   // ---- Arms: Triceps ----
   { name: "Flat DB Triceps Extension",        section: "Arms", latest: { sets: 4, reps: 6, weight: 35, text: "17.5kg each × 4×6" }, best: { sets: 4, reps: 6, weight: 35, text: "17.5kg each × 4×6" } },
-  { name: "Overhead DB Triceps Extension",    section: "Arms", latest: { sets: 4, reps: 12, weight: 20, text: "20kg × 4×12 (new PR, as suggested)" }, best: { sets: 4, reps: 12, weight: 20, text: "20kg × 4×12" } },
-  { name: "Seated Dips",                      section: "Arms", latest: { sets: 3, reps: 9, weight: 94, text: "94kg × 3×9 (new PR, as suggested)" }, best: { sets: 3, reps: 9, weight: 94, text: "94kg × 3×9" } },
+  { name: "Overhead DB Triceps Extension", section: "Arms", latest: { sets: 4, reps: 8, weight: 22, text: "22kg × 4×8 (heavier, fewer reps)" }, best: { sets: 4, reps: 12, weight: 20, text: "20kg × 4×12" } },
+  { name: "Seated Dips", section: "Arms", latest: { sets: 3, reps: 7, weight: 104, text: "104kg × 3×7 (new PR)" }, best: { sets: 3, reps: 7, weight: 104, text: "104kg × 3×7" } },
   { name: "Triceps Extension Machine",        section: "Arms", latest: { sets: 2, reps: 7, weight: 41, text: "41kg × 2×7 (to failure, end of session)" }, best: { sets: 3, reps: 8, weight: 41, text: "41kg × 3×8" } },
-  { name: "Rope Cable Extension",             section: "Arms", latest: { sets: 4, reps: 8, weight: 25, text: "25kg × 4×8 (hotel cable stack — not comparable to home)" }, best: { sets: 4, reps: 8, weight: 75, text: "75kg × 4×8" } },
+  { name: "Rope Cable Extension", section: "Arms", latest: { sets: 3, reps: 6, weight: 77, text: "77kg × 3×6 (heavier, fewer reps)" }, best: { sets: 4, reps: 8, weight: 75, text: "75kg × 4×8" } },
   { name: "Single-Hand DB Triceps Extension", section: "Arms", latest: { sets: 4, reps: 9, weight: 12, text: "12kg each × 4×9" }, best: { sets: 4, reps: 9, weight: 12, text: "12kg each × 4×9" } },
 
   // ---- Arms: Biceps / Forearms ----
@@ -431,14 +431,14 @@ const SNAPSHOT = [
   { name: "VKR", section: "Core", latest: { sets: 4, reps: 8, weight: 80.25, text: "BW × 4×8" }, best: { sets: 4, reps: 12, weight: 80.25, text: "BW × 4×12" } },
   { name: "Pallof Press", section: "Core", latest: { sets: 4, reps: 8, weight: 18, text: "18kg × 4×8 each side (ties best)" }, best: { sets: 4, reps: 8, weight: 18, text: "18kg × 4×8" } },
   { name: "Back Extension (45°)", section: "Legs", latest: { sets: 4, reps: 8, weight: 80.45, text: "BW × 4×8 (first logged)" }, best: { sets: 4, reps: 8, weight: 80.45, text: "BW × 4×8" } },
-  { name: "Side Plank", section: "Core", iso: true, latest: { sets: 2, seconds: 25, weight: 80.25, text: "BW × 2×25s each side (new PR, as suggested)" }, best: { sets: 2, seconds: 25, weight: 80.25, text: "BW × 2×25s each side" } },
+  { name: "Side Plank", section: "Core", iso: true, latest: { sets: 2, seconds: 30, weight: 80.25, text: "BW × 2×30s each side (new PR)" }, best: { sets: 2, seconds: 30, weight: 80.25, text: "BW × 2×30s each side" } },
   { name: "Hanging Knee Raise", section: "Core", latest: { sets: 4, reps: 8, weight: 80.25, text: "BW × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 80.25, text: "BW × 4×8" } },
-  { name: "Low-to-High Cable Press", section: "Chest", latest: { sets: 4, reps: 8, weight: 25, text: "12.5kg each side × 4×8 (first logged, hotel)" }, best: { sets: 4, reps: 8, weight: 25, text: "12.5kg each side × 4×8" } },
-  { name: "Mid Cable Fly", section: "Chest", latest: { sets: 4, reps: 12, weight: 15, text: "7.5kg each side × 4×12 (first logged, hotel)" }, best: { sets: 4, reps: 12, weight: 15, text: "7.5kg each side × 4×12" } },
+  { name: "Low-to-High Cable Press", section: "Chest", latest: { sets: 4, reps: 9, weight: 22, text: "11kg each side × 4×9 (home stack)" }, best: { sets: 4, reps: 8, weight: 25, text: "12.5kg each side × 4×8" } },
+  { name: "Mid Cable Fly", section: "Chest", latest: { sets: 4, reps: 8, weight: 36, text: "18kg each side × 4×8 (new PR, home stack)" }, best: { sets: 4, reps: 8, weight: 36, text: "18kg each side × 4×8" } },
   { name: "Cable Shoulder Press", section: "Shoulders", latest: { sets: 4, reps: 8, weight: 25, text: "12.5kg each side × 4×8 (first logged, hotel)" }, best: { sets: 4, reps: 8, weight: 25, text: "12.5kg each side × 4×8" } },
-  { name: "Cable Lateral Raise", section: "Shoulders", latest: { sets: 5, reps: 6, weight: 5, text: "level 3/16 × 5×6 each arm (hotel stack, levels not kg — best kept)" }, best: { sets: 4, reps: 8, weight: 5, text: "5kg each arm × 4×8" } },
+  { name: "Cable Lateral Raise", section: "Shoulders", latest: { sets: 4, reps: 10, weight: 7, text: "7kg each arm × 4×10 (new PR)" }, best: { sets: 4, reps: 10, weight: 7, text: "7kg each arm × 4×10" } },
   { name: "Overhead Cable Triceps Extension", section: "Arms", latest: { sets: 4, reps: 12, weight: 10, text: "10kg × 4×12 (first logged, hotel)" }, best: { sets: 4, reps: 12, weight: 10, text: "10kg × 4×12" } },
-  { name: "Cable Front Raise", section: "Shoulders", latest: { sets: 4, reps: 8, weight: 12.5, text: "12.5kg × 4×8 (first logged, hotel)" }, best: { sets: 4, reps: 8, weight: 12.5, text: "12.5kg × 4×8" } },
+  { name: "Cable Front Raise", section: "Shoulders", latest: { sets: 4, reps: 8, weight: 16, text: "16kg × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 16, text: "16kg × 4×8" } },
   { name: "Machine Incline Press", section: "Chest", latest: { sets: 4, reps: 10, weight: 55, text: "55kg × 4×10 (first logged, hotel)" }, best: { sets: 4, reps: 10, weight: 55, text: "55kg × 4×10" } },
   { name: "Machine Shoulder Press", section: "Shoulders", latest: { sets: 3, reps: 6, weight: 56, text: "56kg × 3×6 (first logged, hotel)" }, best: { sets: 3, reps: 6, weight: 56, text: "56kg × 3×6" } },
   { name: "Cable Bar Pushdown", section: "Arms", latest: { sets: 4, reps: 12, weight: 7, text: "level 7/16 × 4×12 (first logged, hotel; cable levels not kg)" }, best: { sets: 4, reps: 12, weight: 7, text: "level 7/16 × 4×12" } },
@@ -455,6 +455,22 @@ const SNAPSHOT = [
  * log real timestamps. Today's session time is set to this morning.
  */
 const WORKOUTS = [
+  // 10 Dec — Push (20:45), run skipped (long run tomorrow)
+  {
+    datetime: "2026-12-10T20:45", note: "Push day (20:45), run skipped — long run tomorrow. Low-to-High Cable Press 11kg each side×4×9. Chest Press Machine 77kg×4×8 (new PR). Mid Cable Fly 18kg each side×4×8 (new PR). Converging Shoulder Press 79kg×3×9 (new PR). Cable Lateral Raise 7kg each arm×4×10 (new PR). Overhead DB Triceps Extension 22kg×4×8. Rope Cable Extension 77kg×3×6. Seated Dips 104kg×3×7 (new PR). Cable Front Raise 16kg×4×8 (new PR). Core: Side Plank BW×2×30s each side (new PR). 7 new PRs.",
+    exercises: [
+      { name: "Low-to-High Cable Press", sets: [ { reps: 9, weight: 22 }, { reps: 9, weight: 22 }, { reps: 9, weight: 22 }, { reps: 9, weight: 22 } ] },
+      { name: "Chest Press Machine", sets: [ { reps: 8, weight: 77 }, { reps: 8, weight: 77 }, { reps: 8, weight: 77 }, { reps: 8, weight: 77 } ] },
+      { name: "Mid Cable Fly", sets: [ { reps: 8, weight: 36 }, { reps: 8, weight: 36 }, { reps: 8, weight: 36 }, { reps: 8, weight: 36 } ] },
+      { name: "Converging Shoulder Press", sets: [ { reps: 9, weight: 79 }, { reps: 9, weight: 79 }, { reps: 9, weight: 79 } ] },
+      { name: "Cable Lateral Raise", sets: [ { reps: 10, weight: 7 }, { reps: 10, weight: 7 }, { reps: 10, weight: 7 }, { reps: 10, weight: 7 } ] },
+      { name: "Overhead DB Triceps Extension", sets: [ { reps: 8, weight: 22 }, { reps: 8, weight: 22 }, { reps: 8, weight: 22 }, { reps: 8, weight: 22 } ] },
+      { name: "Rope Cable Extension", sets: [ { reps: 6, weight: 77 }, { reps: 6, weight: 77 }, { reps: 6, weight: 77 } ] },
+      { name: "Seated Dips", sets: [ { reps: 7, weight: 104 }, { reps: 7, weight: 104 }, { reps: 7, weight: 104 } ] },
+      { name: "Cable Front Raise", sets: [ { reps: 8, weight: 16 }, { reps: 8, weight: 16 }, { reps: 8, weight: 16 }, { reps: 8, weight: 16 } ] },
+      { name: "Side Plank", sets: [ { seconds: 30 }, { seconds: 30 } ] },
+    ],
+  },
   // 5 Dec — Long-run baseline (treadmill, night)
   {
     datetime: "2026-12-05T21:30", note: "10K-plan LONG-RUN BASELINE (night treadmill, weather). 3.0 km in 21:00 (7:00/km) continuous, then stopped — right shin pain (and dislikes the treadmill). Target was up to 6 km at ~7:00/km.",
