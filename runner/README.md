@@ -13,6 +13,29 @@ finished session into the main workout dashboard automatically — no manual ent
    and `intake/data/metrics/workouts.json`, refreshes the training snapshot, and commits.
    The dashboards pick it up on next build — fatigue, aerobic panel, ACWR, all of it.
 
+## Calories
+`runner/calories.js` — ACSM metabolic equations using **speed, distance, elevation
+gain (incline) and your body weight**. Weight = latest weigh-in on/before the run
+date from `data.js` BODYWEIGHT or `intake/data/metrics/weight.json` (the app shows a
+live estimate using the latest weigh-in, or a weight set in Settings). Logged as
+`kcal` on the exercise, with gross + net kcal in the note and in workouts.json.
+Elevation uses a 3 m hysteresis filter so GPS altitude noise doesn't inflate it.
+
+## Native Android app (recommended — tracks with screen off)
+`runner/native/` wraps the same app in Capacitor with a background-GPS foreground
+service (persistent "Omer Runner is tracking" notification), so tracking continues
+with the screen locked or the app in the background.
+`.github/workflows/runner_android.yml` builds it on every app change and publishes:
+**https://github.com/obarkai36-creator/WorkoutOmer/releases/download/runner-android-latest/omer-runner.apk**
+Install: open that link on the phone → allow "install unknown apps" for your browser
+once → open the APK. New builds install over the old one (stable signing key in
+`runner/native/debug.keystore` — a personal sideload key, not a Play Store key).
+Cost: $0. (Play Store listing would be a one-time $25; not needed.)
+iPhone: needs an Apple Developer account ($99/yr) + signing; not set up.
+
+Set in phone settings → Apps → Omer Runner: Location = **Allow all the time** /
+precise, Battery = **Unrestricted** (stops Android from killing the tracker).
+
 ## Permissions
 - **Location** — requested on first Start (needs HTTPS, provided by GitHub Pages).
 - **Internet** — for syncing; the app shell itself works offline.
@@ -26,7 +49,6 @@ finished session into the main workout dashboard automatically — no manual ent
 ## Privacy
 The repo is public, so **only the summary is uploaded — never the GPS route.**
 
-## Limitation
-Browsers pause GPS when the screen is locked or the app is backgrounded (especially iOS).
-Keep the app open on screen during the session (Wake Lock keeps it on). True background
-tracking needs a native app wrapper (e.g. Capacitor) — a possible phase 2.
+## Web version limitation
+The browser version pauses GPS when the screen locks — use it only as a fallback;
+the native app above doesn't have this problem.
