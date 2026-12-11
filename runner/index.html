@@ -32,6 +32,9 @@
   .pill { display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; background:#2a2f3a; }
   .pill.ok { background:#123d2a; color:var(--ok); } .pill.q { background:#3d3112; color:var(--warn); }
   ul { list-style:none; padding:0; margin:0; } li { background:var(--card); border-radius:12px; padding:12px; margin-bottom:8px; display:flex; justify-content:space-between; gap:8px; }
+  .goal { background:linear-gradient(135deg,#2a1a12,#1a1d24); border:1px solid #4a2a1a; border-radius:16px; padding:14px; margin-bottom:12px; }
+  .goal b { color:var(--acc); } .goal ul { margin:6px 0 0; padding-left:18px; list-style:disc; } .goal li { display:list-item; background:none; padding:0; margin:2px 0; color:var(--mut); font-size:13px; }
+  .bar { height:8px; background:#2a2f3a; border-radius:99px; margin:10px 0 4px; overflow:hidden; } .bar div { height:100%; width:0; background:var(--acc); transition:width .5s; }
   .hidden { display:none !important; }
   label { display:block; margin:12px 0 4px; color:var(--mut); font-size:13px; }
   input { width:100%; padding:12px; border-radius:10px; border:1px solid #333a46; background:#11141a; color:var(--fg); font:inherit; }
@@ -43,7 +46,9 @@
 
 <section id="viewMain">
   <div class="seg" id="typeSeg"><button data-t="run" class="on">Run</button><button data-t="walk">Walk</button></div>
-  <div class="big"><div class="v" id="dist">0.00</div><div class="lbl">km</div></div>
+  <div class="goal" id="goal"><div class="lbl">Next run goal</div><div id="goalMain">Loading from your workout log…</div></div>
+  <div class="big"><div class="v" id="dist">0.00</div><div class="lbl">km</div>
+    <div class="bar"><div id="goalBar"></div></div><div class="lbl" id="goalLive"></div></div>
   <div class="grid">
     <div class="big"><div class="v" id="time">0:00</div><div class="lbl">moving time</div></div>
     <div class="big"><div class="v" id="pace">–:––</div><div class="lbl">avg pace /km</div></div>
@@ -58,8 +63,10 @@
     <button id="finish" class="hidden">Finish</button>
   </div>
   <div class="status" id="sync"></div>
-  <h3>Recent</h3>
+  <h3>This phone</h3>
   <ul id="history"></ul>
+  <h3>Workout log <span class="lbl" id="logStats"></span></h3>
+  <ul id="logHist"></ul>
 </section>
 
 <section id="viewSettings" class="hidden">

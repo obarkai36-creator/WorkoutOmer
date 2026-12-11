@@ -85,6 +85,7 @@
     $("elev").textContent = Math.round(s.gainM);
     const kg = weightKg(), cal = kg && km > 0.05 ? estimateCalories({ distanceKm: km, durationMin: ms / 60000, elevationGainM: s.gainM, weightKg: kg }) : null;
     $("kcal").textContent = cal ? cal.kcal : 0;
+    renderGoal(km, rd > 20 ? (30 / 60) / (rd / 1000) : null);
   }
   async function lock() { try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {} }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && state === "running") lock(); });
@@ -119,7 +120,7 @@
   }
   $("start").onclick = () => {
     if (!startWatch()) return;
-    s = newSession(); state = "running"; lock();
+    s = newSession(); state = "running"; goalHit = false; lock();
     tick = setInterval(render, 1000); setButtons(); render();
   };
   $("pause").onclick = () => {
@@ -153,6 +154,7 @@
     const q = load(LS.q, []); q.push(run); save(LS.q, q);
     const h = load(LS.hist, []); h.unshift({ ...run, synced: false }); save(LS.hist, h.slice(0, 30));
     renderHist(); sync();
+    setTimeout(refreshPlan, 120000); // ingest + replan run in CI, then pull the new goal
   };
   document.querySelectorAll("#typeSeg button").forEach((b) => b.onclick = () => {
     type = b.dataset.t; document.querySelectorAll("#typeSeg button").forEach((x) => x.classList.toggle("on", x === b));
@@ -190,6 +192,37 @@
   window.addEventListener("online", sync);
   setInterval(sync, 60000);
 
+  /* ---------- link to the main workout log: next-run goal + logged history ---------- */
+  const goal = () => load("runner.plan", null)?.nextRun || null;
+  async function refreshPlan() {
+    try {
+      const c = cfg(), r = await fetch(`https://raw.githubusercontent.com/${c.repo}/${c.branch}/runner/plan.json?t=${Date.now()}`, { cache: "no-store" });
+      if (r.ok) save("runner.plan", await r.json());
+    } catch {}
+    renderPlan();
+  }
+  function renderPlan() {
+    const p = load("runner.plan", null);
+    if (!p) { $("goalMain").textContent = "Goal unavailable offline — connect once to load it."; return; }
+    const g = p.nextRun, nb = g.notBefore ? `<br><span class="lbl">Legs recovered after ${new Date(g.notBefore).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" })}</span>` : "";
+    $("goalMain").innerHTML = `<b>${g.type}</b> · ${g.distanceKm} km @ ${g.targetPace}<br>
+      <span class="lbl">pace ${g.paceRangeText} · HR ≤ ${g.hrCap} · next lift: ${g.liftingNext}</span>${nb}
+      <ul>${g.why.map((w) => `<li>${w}</li>`).join("")}</ul>`;
+    const st = p.stats;
+    $("logStats").textContent = `· ${st.km28} km / 28 d · ${st.runsThisWeek}/${st.weeklyTarget} this week`;
+    $("logHist").innerHTML = p.recent.map((r) => `<li><div><b>${/Walk/.test(r.name) ? "🚶" : "🏃"} ${r.name}</b> ${r.km} km · ${r.pace}<br>
+      <span class="lbl">${r.date} · ${fmtT(r.min * 60000)}${r.kcal ? ` · ${r.kcal} kcal` : ""}${r.hr ? ` · ${r.hr} bpm` : ""}</span></div></li>`).join("");
+  }
+  let goalHit = false;
+  function renderGoal(km, paceNow) {
+    const g = goal(); if (!g || type !== "run") { $("goalLive").textContent = ""; $("goalBar").style.width = "0"; return; }
+    $("goalBar").style.width = Math.min(100, (km / g.distanceKm) * 100) + "%";
+    let msg = `${Math.max(0, g.distanceKm - km).toFixed(2)} km to goal`;
+    if (paceNow) msg += paceNow < g.paceRange[0] ? " · ease off ⬇" : paceNow > g.paceRange[1] ? " · pick it up ⬆" : " · on pace ✓";
+    if (km >= g.distanceKm) { msg = "🎯 Goal reached!"; if (!goalHit) { goalHit = true; navigator.vibrate?.([300, 150, 300]); } }
+    $("goalLive").textContent = msg;
+  }
+
   function renderHist() {
     $("history").innerHTML = load(LS.hist, []).map((r) =>
       `<li><div><b>${r.activity === "walk" ? "🚶 Walk" : "🏃 Run"}</b> ${r.distanceKm} km · ${fmtP(r.avgPaceMinKm)}/km<br>
@@ -211,7 +244,7 @@
   };
 
   /* ---------- boot ---------- */
-  refreshWeight();
+  refreshWeight(); renderPlan(); refreshPlan();
   if (!isNative && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
   const live = load(LS.live, null);
   if (live && confirm("An unfinished session was found (app was closed). Resume it?")) {

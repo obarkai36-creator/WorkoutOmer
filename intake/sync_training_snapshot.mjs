@@ -57,6 +57,6 @@ const snapshot = {
 
 const wPath = path.join(REPO, "intake/data/metrics/workouts.json");
 const w = JSON.parse(fs.readFileSync(wPath, "utf-8"));
-w.report_snapshot = snapshot;
+w.report_snapshot = { ...snapshot, ...(w.report_snapshot?.next_run ? { next_run: w.report_snapshot.next_run } : {}) }; // next_run comes from runner/plan.mjs
 fs.writeFileSync(wPath, JSON.stringify(w, null, 2) + "\n");
 console.log("Synced report_snapshot:", JSON.stringify(snapshot, null, 2));

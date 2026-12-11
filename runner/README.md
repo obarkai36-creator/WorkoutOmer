@@ -52,3 +52,12 @@ The repo is public, so **only the summary is uploaded — never the GPS route.**
 ## Web version limitation
 The browser version pauses GPS when the screen locks — use it only as a fallback;
 the native app above doesn't have this problem.
+
+## Next-run goal + workout-log history
+`runner/plan.mjs` → `runner/plan.json` (regenerated after every run, every `data.js`
+change, and daily). It runs the dashboard engine and picks the next run — Return /
+Recovery / Long / Tempo / Easy — from gap since last run, leg fatigue from lifting,
+recent distance + pace, the +15% distance cap, load ratio, and the weekly aerobic
+target. The app shows the goal, a live progress bar with pace cues (vibrates at the
+goal distance), and your last 12 logged runs/walks. The unified daily dashboard
+shows the same "Next run goal" line.
