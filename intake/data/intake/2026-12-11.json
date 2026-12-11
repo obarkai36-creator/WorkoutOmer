@@ -197,9 +197,23 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — untracked (placeholder per user)",
+      "category": "food",
+      "qty": "1 meal",
+      "kcal": 630,
+      "protein_g": 40,
+      "carbs_g": 30,
+      "fat_g": 38,
+      "fiber_g": 17,
+      "time_approx": true,
+      "note": "User couldn't track dinner; asked to log solid values that bring the day up to targets without exceeding them — low carbs, high protein, high fiber, considerable fat. Fills protein/fat/fiber to target, carbs kept low (~30 g)."
     }
   ],
   "assumptions": [
-    "Lunch time (~13:00) approximate — not given."
+    "Lunch time (~13:00) approximate — not given.",
+    "Dinner is a user-directed placeholder estimate (not itemized): fills remaining protein/fat/fiber to target with low carbs."
   ]
 }
