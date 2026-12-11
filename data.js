@@ -455,6 +455,14 @@ const SNAPSHOT = [
  * log real timestamps. Today's session time is set to this morning.
  */
 const WORKOUTS = [
+  // 11 Dec — Long run outdoors (11:15)
+  {
+    datetime: "2026-12-11T11:15", note: "Long run outdoors (11:15), off-plan: 5.00 km in 33:12 (6:38/km avg, best 5:39/km), essentially continuous (3 brief pace dips ~1.9/2.9/4.4 km — likely crossings). Rolling route 33-48 m (34 m gain). Warm-up walk 0.38 km in 4:02, cool-down walk 0.37 km in 4:21. Longest continuous run of the 10K plan so far (vs 3 km treadmill 12-05).",
+    exercises: [
+      { name: "Outdoor Run", distanceKm: 5.0, durationMin: 33.2, elevationGainM: 34 },
+      { name: "Outdoor Walk", distanceKm: 0.75, durationMin: 8.38 },
+    ],
+  },
   // 10 Dec — Push (20:45), run skipped (long run tomorrow)
   {
     datetime: "2026-12-10T20:45", note: "Push day (20:45), run skipped — long run tomorrow. Low-to-High Cable Press 11kg each side×4×9. Chest Press Machine 77kg×4×8 (new PR). Mid Cable Fly 18kg each side×4×8 (new PR). Converging Shoulder Press 79kg×3×9 (new PR). Cable Lateral Raise 7kg each arm×4×10 (new PR). Overhead DB Triceps Extension 22kg×4×8. Rope Cable Extension 77kg×3×6. Seated Dips 104kg×3×7 (new PR). Cable Front Raise 16kg×4×8 (new PR). Core: Side Plank BW×2×30s each side (new PR). 7 new PRs.",
