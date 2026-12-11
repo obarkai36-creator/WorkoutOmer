@@ -12,14 +12,14 @@
   "workout_today": true,
   "caffeine_shots": 2,
   "micros_sperm_priority": {
-    "zinc_mg": 2.8,
-    "selenium_mcg": 0,
-    "folate_mcg_dfe": 100,
+    "zinc_mg": 7.8,
+    "selenium_mcg": 40,
+    "folate_mcg_dfe": 160,
     "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 0,
+    "vitamin_c_mg": 30,
     "vitamin_d_iu": 0,
-    "vitamin_e_mg": 0,
-    "lycopene_mg": 0
+    "vitamin_e_mg": 1,
+    "lycopene_mg": 13.2
   },
   "status_note": "In progress. Slept 6.6h.",
   "items": [
@@ -67,7 +67,95 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Angel PRO Pita",
+      "category": "food",
+      "qty": "2 units (125 g)",
+      "kcal": 251.2,
+      "protein_g": 25.8,
+      "carbs_g": 28.4,
+      "fat_g": 2.4,
+      "fiber_g": 7.4,
+      "time_approx": true
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Yellow cheese 5%",
+      "category": "food",
+      "qty": "4 slices",
+      "kcal": 168,
+      "protein_g": 30,
+      "carbs_g": 0.8,
+      "fat_g": 5,
+      "fiber_g": 0,
+      "time_approx": true,
+      "note": "light 5% yellow cheese, ~42 kcal/slice estimated."
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Simfonia cheese spread",
+      "category": "food",
+      "qty": "30 g",
+      "kcal": 32.4,
+      "protein_g": 2.9,
+      "carbs_g": 1.4,
+      "fat_g": 1.5,
+      "fiber_g": 0,
+      "time_approx": true
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Bulgarian cheese 5%",
+      "category": "food",
+      "qty": "50 g",
+      "kcal": 55,
+      "protein_g": 8,
+      "carbs_g": 0.5,
+      "fat_g": 2.5,
+      "fiber_g": 0,
+      "time_approx": true
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Olive oil spray",
+      "category": "food",
+      "qty": "3 sprays (~1.5 g)",
+      "kcal": 13.5,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 1.5,
+      "fiber_g": 0,
+      "time_approx": true
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Cherry tomatoes",
+      "category": "food",
+      "qty": "30 pieces",
+      "kcal": 79.5,
+      "protein_g": 4.1,
+      "carbs_g": 17.6,
+      "fat_g": 0.9,
+      "fiber_g": 5.4,
+      "time_approx": true
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Mushroom & chicken salad (light mayo)",
+      "category": "food",
+      "qty": "100 g",
+      "kcal": 120,
+      "protein_g": 12,
+      "carbs_g": 3,
+      "fat_g": 6.5,
+      "fiber_g": 1,
+      "time_approx": true,
+      "note": "~40 g chicken, ~50 g mushrooms, ~10 g light mayo estimated."
     }
   ],
-  "assumptions": []
+  "assumptions": [
+    "Lunch time (~13:00) approximate — not given."
+  ]
 }
