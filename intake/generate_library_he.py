@@ -728,7 +728,7 @@ def load_adopted():
     out = []
     for f in sorted(glob.glob(os.path.join(RECIPES_DIR, "*.json"))):
         r = json.load(open(f, encoding="utf-8"))
-        if r.get("adopted") and r["id"] in HE:
+        if r.get("adopted") and (r["id"] in HE or r.get("he")):
             out.append(r)
     return out
 
@@ -751,8 +751,14 @@ def macro_tiles(ps, factor):
     return "<div class='macros'>" + "".join(t) + "</div>"
 
 
+def he_for(r):
+    """Hebrew strings: hand-written HE entry wins; else the recipe's own `he` block
+    (written by the Cowork inbox flow — see intake/inbox/README.md)."""
+    return HE.get(r["id"]) or r["he"]
+
+
 def card(r):
-    he = HE[r["id"]]
+    he = he_for(r)
     ps = r.get("per_serving", {})
     sg = r.get("serving_g") or 100
     factor = 100.0 / sg
@@ -788,7 +794,7 @@ def build_body(recipes):
     toc = ["<div class='toc'>"]
     for m in ordered:
         links = " · ".join(
-            f"<a href='#{r['id']}'>{HE[r['id']]['name']}</a>" for r in groups[m])
+            f"<a href='#{r['id']}'>{he_for(r)['name']}</a>" for r in groups[m])
         toc.append(f"<div class='grp'><b>{MEAL_HE[m]}:</b> {links}</div>")
     toc.append("</div>")
     body = ["".join(toc)]
