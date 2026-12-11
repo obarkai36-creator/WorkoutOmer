@@ -250,6 +250,17 @@
 
   /* ---------- boot ---------- */
   refreshWeight(); renderPlan(); refreshPlan();
+  // Native app: check for a newer build and offer a one-tap update.
+  async function checkUpdate() {
+    if (!isNative || !window.RUNNER_BUILD) return;
+    try {
+      const r = await fetch(`https://api.github.com/repos/${cfg().repo}/releases/tags/runner-android-latest`, { cache: "no-store" });
+      const n = +((/build (\d+)/.exec((await r.json()).name || "") || [])[1] || 0);
+      if (n > window.RUNNER_BUILD) { $("update").textContent = `⬆ Update available (build ${n}, you have ${window.RUNNER_BUILD}) — tap to install`; $("update").classList.remove("hidden"); }
+    } catch {}
+  }
+  checkUpdate();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && state === "idle") { checkUpdate(); refreshPlan(); } });
   if (!isNative && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
   const live = load(LS.live, null);
   if (live && confirm("An unfinished session was found (app was closed). Resume it?")) {
