@@ -17,6 +17,14 @@
   let watchId = null, wakeLock = null, tick = null;
   let s = null; // live session
 
+  // Body weight for live calories: Settings override, else latest weigh-in from the repo's data.js.
+  const weightKg = () => +(load(LS.cfg, {}).weightKg) || +localStorage.getItem("runner.repoWeight") || null;
+  async function refreshWeight() {
+    try {
+      const c = cfg(), r = await fetch(`https://raw.githubusercontent.com/${c.repo}/${c.branch}/data.js`, { cache: "no-store" });
+      const m = /bodyweightKg:\s*([\d.]+)/.exec(await r.text()); if (m) localStorage.setItem("runner.repoWeight", m[1]);
+    } catch {}
+  }
   const cfg = () => ({ ...window.RUNNER_CONFIG, ...load(LS.cfg, {}) });
 
   /* ---------- math ---------- */
@@ -39,8 +47,12 @@
     return { type, startedAt: Date.now(), segStart: Date.now(), movingMs: 0, distM: 0, gainM: 0,
              last: null, lastAlt: null, recent: [], splits: [], splitStartMs: 0 };
   }
+  const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  const BG = isNative ? window.Capacitor.Plugins.BackgroundGeolocation : null;
+  let bgWatcher = null;
+
   function onPos(p) {
-    const { latitude: lat, longitude: lon, accuracy, altitude } = p.coords;
+    const { latitude: lat, longitude: lon, accuracy, altitude, altitudeAccuracy } = p.coords;
     $("gps").textContent = `GPS ±${Math.round(accuracy)} m`;
     if (state !== "running" || accuracy > MAX_ACC_M) return;
     const pt = { lat, lon, t: p.timestamp };
@@ -50,12 +62,15 @@
       if (dt > 0 && d / dt > MAX_SPEED_MS) { s.last = pt; return; }
       s.distM += d;
       s.recent.push({ d, t: pt.t }); s.recent = s.recent.filter((r) => pt.t - r.t < 30000);
-      if (altitude != null && s.lastAlt != null && altitude - s.lastAlt > 1) s.gainM += altitude - s.lastAlt;
+      // Elevation gain with a 3 m hysteresis so GPS altitude noise doesn't add phantom climbing.
+      if (altitude != null && (altitudeAccuracy == null || altitudeAccuracy <= 20)) {
+        if (s.lastAlt == null || altitude < s.lastAlt) s.lastAlt = altitude;
+        else if (altitude - s.lastAlt >= 3) { s.gainM += altitude - s.lastAlt; s.lastAlt = altitude; }
+      }
       // km splits
       const km = Math.floor(s.distM / 1000);
       if (km > s.splits.length) { const now = movingMs(); s.splits.push(+((now - s.splitStartMs) / 60000).toFixed(2)); s.splitStartMs = now; }
     }
-    if (altitude != null) s.lastAlt = altitude;
     s.last = pt;
     save(LS.live, { ...s, type, state });
   }
@@ -68,16 +83,32 @@
     const rd = s.recent.reduce((a, r) => a + r.d, 0);
     $("cur").textContent = rd > 20 ? fmtP((30 / 60) / (rd / 1000)) : "–:––";
     $("elev").textContent = Math.round(s.gainM);
+    const kg = weightKg(), cal = kg && km > 0.05 ? estimateCalories({ distanceKm: km, durationMin: ms / 60000, elevationGainM: s.gainM, weightKg: kg }) : null;
+    $("kcal").textContent = cal ? cal.kcal : 0;
   }
   async function lock() { try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {} }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && state === "running") lock(); });
 
   function startWatch() {
+    if (BG) {   // native app
+      window.Capacitor.Plugins.LocalNotifications?.requestPermissions?.().catch(() => {}); // Android 13+: show the tracking notification: foreground service keeps GPS alive with the screen off / app in background
+      BG.addWatcher({ backgroundTitle: "Omer Runner is tracking", backgroundMessage: "Recording your " + type + ". Tap to open.",
+                      requestPermissions: true, stale: false, distanceFilter: 2 },
+        (loc, err) => {
+          if (err) { $("gps").textContent = err.code === "NOT_AUTHORIZED" ? "Location permission denied — allow it in phone Settings" : "GPS error: " + err.message; return; }
+          if (loc) onPos({ coords: { latitude: loc.latitude, longitude: loc.longitude, accuracy: loc.accuracy, altitude: loc.altitude, altitudeAccuracy: loc.altitudeAccuracy }, timestamp: loc.time || Date.now() });
+        }).then((id) => (bgWatcher = id));
+      return true;
+    }
     if (!("geolocation" in navigator)) { alert("This browser has no GPS access."); return false; }
     watchId = navigator.geolocation.watchPosition(onPos,
       (e) => { $("gps").textContent = e.code === 1 ? "Location permission denied — enable it in Settings" : "GPS error: " + e.message; },
       { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
     return true;
+  }
+  function stopWatch() {
+    if (BG && bgWatcher) { BG.removeWatcher({ id: bgWatcher }); bgWatcher = null; }
+    if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
   }
   function setButtons() {
     $("start").classList.toggle("hidden", state !== "idle");
@@ -100,7 +131,7 @@
     if (!confirm("Finish and sync this " + type + "?")) return;
     if (state === "running") s.movingMs += Date.now() - s.segStart;
     state = "idle";
-    navigator.geolocation.clearWatch(watchId); clearInterval(tick); wakeLock?.release?.(); wakeLock = null;
+    stopWatch(); clearInterval(tick); wakeLock?.release?.(); wakeLock = null;
     localStorage.removeItem(LS.live);
     const km = s.distM / 1000;
     if (km < 0.1) { alert("Under 100 m recorded — not saved."); s = null; setButtons(); return; }
@@ -116,7 +147,7 @@
       avgPaceMinKm: +(mov / km).toFixed(2),
       elevationGainM: Math.round(s.gainM),
       splitsMin: s.splits,
-      source: "omer-runner",
+      source: isNative ? "omer-runner-native" : "omer-runner",
     };
     s = null; setButtons();
     const q = load(LS.q, []); q.push(run); save(LS.q, q);
@@ -168,10 +199,10 @@
   }
 
   /* ---------- settings ---------- */
-  $("btnSettings").onclick = () => { const c = cfg(); $("token").value = c.token || ""; $("repo").value = c.repo; $("branch").value = c.branch;
+  $("btnSettings").onclick = () => { const c = cfg(); $("token").value = c.token || ""; $("repo").value = c.repo; $("branch").value = c.branch; $("weight").value = load(LS.cfg, {}).weightKg || "";
     $("viewMain").classList.add("hidden"); $("viewSettings").classList.remove("hidden"); };
   $("back").onclick = () => { $("viewSettings").classList.add("hidden"); $("viewMain").classList.remove("hidden"); };
-  $("save").onclick = () => { save(LS.cfg, { token: $("token").value.trim(), repo: $("repo").value.trim(), branch: $("branch").value.trim() }); $("back").onclick(); sync(); };
+  $("save").onclick = () => { save(LS.cfg, { token: $("token").value.trim(), repo: $("repo").value.trim(), branch: $("branch").value.trim(), weightKg: $("weight").value.trim() }); $("back").onclick(); sync(); };
   $("test").onclick = async () => {
     const c = { ...cfg(), token: $("token").value.trim(), repo: $("repo").value.trim() };
     try { const r = await fetch(`https://api.github.com/repos/${c.repo}`, { headers: { Authorization: "Bearer " + c.token } });
@@ -180,12 +211,13 @@
   };
 
   /* ---------- boot ---------- */
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  refreshWeight();
+  if (!isNative && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
   const live = load(LS.live, null);
   if (live && confirm("An unfinished session was found (app was closed). Resume it?")) {
     s = live; type = live.type; s.segStart = Date.now(); s.last = null; state = "paused";
     startWatch(); tick = setInterval(render, 1000); setButtons(); render();
   } else localStorage.removeItem(LS.live);
-  navigator.permissions?.query({ name: "geolocation" }).then((p) => { if (p.state === "denied") $("gps").textContent = "Location permission denied — enable it in Settings"; });
+  if (!isNative) navigator.permissions?.query({ name: "geolocation" }).then((p) => { if (p.state === "denied") $("gps").textContent = "Location permission denied — enable it in Settings"; });
   renderHist(); sync();
 })();

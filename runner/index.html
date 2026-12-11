@@ -49,6 +49,7 @@
     <div class="big"><div class="v" id="pace">–:––</div><div class="lbl">avg pace /km</div></div>
     <div class="big"><div class="v" id="cur">–:––</div><div class="lbl">current pace /km</div></div>
     <div class="big"><div class="v" id="elev">0</div><div class="lbl">elev gain m</div></div>
+    <div class="big" style="grid-column:span 2"><div class="v" id="kcal">0</div><div class="lbl">kcal (ACSM · weight + speed + incline)</div></div>
   </div>
   <div class="status" id="gps">GPS idle</div>
   <div class="ctl">
@@ -68,6 +69,7 @@
   <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
   <label>Repository</label><input id="repo">
   <label>Branch</label><input id="branch">
+  <label>Body weight kg (blank = latest weigh-in from your workout log)</label><input id="weight" inputmode="decimal">
   <p class="note">The token stays only on this phone (local storage). Only run summaries are uploaded — never the GPS
   track — because the repo is public and a route would reveal where you live.</p>
   <div class="ctl"><button id="save" style="background:var(--acc)">Save</button><button id="back" style="background:#3a4150">Back</button></div>
@@ -75,6 +77,7 @@
 </section>
 
 <script src="config.js"></script>
+<script src="calories.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

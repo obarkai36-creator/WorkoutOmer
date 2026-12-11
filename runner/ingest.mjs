@@ -9,6 +9,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -19,6 +20,21 @@ const DATA = p("data.js"), METRICS = p("intake/data/metrics/workouts.json");
 const ledger = JSON.parse(fs.readFileSync(LEDGER, "utf-8"));
 let dataJs = fs.readFileSync(DATA, "utf-8");
 const metrics = JSON.parse(fs.readFileSync(METRICS, "utf-8"));
+
+// Calorie model (shared with the app) + weight history from both logs.
+const calCtx = {}; vm.createContext(calCtx);
+vm.runInContext(fs.readFileSync(p("runner/calories.js"), "utf-8"), calCtx);
+const weights = [];
+try { const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(dataJs, ctx);
+  for (const b of ctx.window.GYM_DATA.BODYWEIGHT || []) weights.push({ d: b.datetime.slice(0, 10), kg: b.kg }); } catch {}
+try { for (const w of JSON.parse(fs.readFileSync(p("intake/data/metrics/weight.json"), "utf-8")).entries || [])
+  if (w.weight_kg && !w.sample) weights.push({ d: w.date, kg: w.weight_kg }); } catch {}
+weights.sort((a, b) => a.d.localeCompare(b.d));
+function weightOn(date) {           // latest weigh-in on/before the run, else the earliest one
+  let kg = weights.length ? weights[0].kg : null;
+  for (const w of weights) if (w.d <= date) kg = w.kg;
+  return kg;
+}
 
 const pace = (m) => { const a = Math.floor(m), s = Math.round((m - a) * 60); return `${a}:${String(s).padStart(2, "0")}`; };
 const exerciseName = (r) => r.activity === "walk" ? "Outdoor Walk" : r.distanceKm >= 8 ? "Long Run" : "Outdoor Run";
@@ -42,8 +58,11 @@ for (const f of files) {
   const name = exerciseName(r);
   const ex = { name, distanceKm: +r.distanceKm.toFixed(2), durationMin: +r.durationMin.toFixed(2) };
   if (r.elevationGainM > 0) ex.elevationGainM = Math.round(r.elevationGainM);
+  const kg = weightOn(r.datetime.slice(0, 10));
+  const cal = kg ? calCtx.estimateCalories({ distanceKm: r.distanceKm, durationMin: r.durationMin, elevationGainM: r.elevationGainM, weightKg: kg }) : null;
+  if (cal) ex.kcal = cal.kcal;
   const splits = Array.isArray(r.splitsMin) && r.splitsMin.length ? ` · splits ${r.splitsMin.map(pace).join(", ")}` : "";
-  const note = `${r.activity === "walk" ? "Walk" : "Run"} — ${ex.distanceKm} km @ ${pace(r.avgPaceMinKm)}/km (Omer Runner, auto-logged)${splits}`;
+  const note = `${r.activity === "walk" ? "Walk" : "Run"} — ${ex.distanceKm} km @ ${pace(r.avgPaceMinKm)}/km (Omer Runner, auto-logged)${cal ? ` · ~${cal.kcal} kcal (net ${cal.netKcal}; ACSM ${cal.gait}, ${cal.grade}% grade, ${kg} kg)` : ""}${splits}`;
   const exStr = "{ " + Object.entries(ex).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join(", ") + " }";
   const block =
     `  // ${r.datetime.slice(0, 10)} — ${name} auto-logged by Omer Runner\n` +
@@ -71,6 +90,7 @@ for (const f of files) {
     date: r.datetime.slice(0, 10), type: name, duration_min: Math.round(r.durationMin),
     intensity: r.activity === "walk" ? "easy" : "moderate",
     notes: `${ex.distanceKm} km · ${pace(r.avgPaceMinKm)}/km${ex.elevationGainM ? ` · +${ex.elevationGainM} m` : ""}`,
+    ...(cal ? { kcal: cal.kcal, net_kcal: cal.netKcal, weight_kg_used: kg } : {}),
     _source: "omer-runner", run_id: r.id,
   });
   ledger.ingested.push(r.id);
