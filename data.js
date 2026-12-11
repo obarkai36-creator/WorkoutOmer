@@ -279,7 +279,7 @@ const RUN_PLAN = {
     { name: "Base", until: "2026-12-21",
       easy: { text: "Easy run 25-30 min, conversational (~7:00-7:30/km); walk breaks OK", plan: "?km*25-30min easy" },
       quality: { text: "Run/walk 6-8 × (2 min run / 1 min walk)", plan: "?km*run/walk 6-8×(2/1)" },
-      long: { text: "Run/walk long run outdoors: 6 × (4 min run / 1 min walk), easy ~7:00-7:15/km (~4.5 km); add 1 round/week toward 5 km continuous. Stop if the right shin hurts (>3/10)", plan: "~4.5km*6×(4/1)" } }, // changed 2026-12-08 after 3 km baseline + shin pain
+      long: { text: "Long run outdoors, easy 6:40-7:00/km: 5.5 km next, +0.5 km/week (5 km continuous done 12-11). Walk breaks OK; stop if the right shin hurts (>3/10)", plan: "5.5km*6:40-7:00/km" } }, // updated 2026-12-11 after 5 km in 33:12
     { name: "Build", until: "2027-01-18",
       easy: { text: "Easy run 30-35 min continuous", plan: "?km*30-35min easy" },
       quality: { text: "Intervals: 5 × 3 min at ~6:00/km, 2 min easy jog between", plan: "?km*5×3min@6:00" },
