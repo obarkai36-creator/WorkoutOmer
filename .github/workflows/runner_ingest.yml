@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: claude/session-continuity-test-nez2sf   # the live workout-log branch
 
       - uses: actions/setup-node@v4
         with:

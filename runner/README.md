@@ -55,9 +55,10 @@ the native app above doesn't have this problem.
 
 ## Next-run goal + workout-log history
 `runner/plan.mjs` → `runner/plan.json` (regenerated after every run, every `data.js`
-change, and daily). It runs the dashboard engine and picks the next run — Return /
-Recovery / Long / Tempo / Easy — from gap since last run, leg fatigue from lifting,
-recent distance + pace, the +15% distance cap, load ratio, and the weekly aerobic
-target. The app shows the goal, a live progress bar with pace cues (vibrates at the
+change, and daily). It follows data.js RUN_PLAN (the 10K plan): current phase, baseline-vs-phase
+target per run type (same rule as engine.js), and the next run-bearing day after
+the engine's recommended session (easy=Push, quality=Pull, long=Cardio). Safety
+overrides on top: long gap since last run, leg fatigue, high load ratio.
+Everything works on branch claude/session-continuity-test-nez2sf (the live log). The app shows the goal, a live progress bar with pace cues (vibrates at the
 goal distance), and your last 12 logged runs/walks. The unified daily dashboard
 shows the same "Next run goal" line.

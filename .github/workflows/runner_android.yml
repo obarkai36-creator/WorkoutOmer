@@ -53,7 +53,7 @@ jobs:
         with: { name: omer-runner-apk, path: runner/native/omer-runner.apk }
 
       - name: Publish to fixed download link
-        if: github.ref_name == github.event.repository.default_branch
+        if: github.ref_name == 'claude/session-continuity-test-nez2sf' || github.ref_name == github.event.repository.default_branch
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh release delete runner-android-latest --yes --cleanup-tag || true
