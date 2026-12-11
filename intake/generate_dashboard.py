@@ -269,6 +269,15 @@ def build_training_panels(train):
             + "</li>"
             for e in rec.get("suggestedExercises", [])) or "<li class='muted'>—</li>"
 
+    # next-run goal from the Omer Runner planner (runner/plan.json)
+    run_goal_line = ""
+    try:
+        with open(os.path.join(ROOT, "..", "runner", "plan.json")) as fh:
+            nr = json.load(fh)["nextRun"]
+        run_goal_line = (f"<div class='tr-line'>Next run goal: <b>{nr['type']} · {nr['distanceKm']} km @ {nr['targetPace']}</b>"
+                         f" <span class='muted'>({nr['paceRangeText']}, HR ≤{nr['hrCap']})</span></div>")
+    except Exception:
+        pass
     trends = train.get("trends", {}) or {}
     weeks = [w for w in trends.get("weeks", []) if w.get("acwr") is not None]
     if weeks:
@@ -315,6 +324,7 @@ def build_training_panels(train):
     <div class="panel">
       <h2>Recommended Next Session</h2>
       {rec_line}
+      {run_goal_line}
       <div class="tr-cols">
         <div><div class="ls-h">Suggested lifts</div><ul class="ev-ul">{lifts_html}</ul></div>
         <div><div class="ls-h">Guidance</div>{guidance_html}</div>
@@ -810,6 +820,7 @@ def build(target_date, unified=False):
       <h2>Training · from exercise dashboard (report {snap.get('report_date','–')})</h2>
       <div class="chips four">{tr_stats}</div>
       <div class="tr-line">Latest: <b>{snap.get('latest_session','–')}</b> · Recommended next: <b>{snap.get('recommended_next','–')}</b></div>
+      {f"<div class='tr-line'>Next run goal: <b>{snap['next_run']}</b></div>" if snap.get('next_run') else ''}
       <div class="ls-h">Load &amp; balance alerts</div>{alerts_html}
     </div>"""
     else:
