@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+/* ingest.mjs — move finished Omer Runner sessions (runner/runs/*.json) into the
+ * main workout data:
+ *   - data.js WORKOUTS (newest first, same shape as hand-logged runs)
+ *   - intake/data/metrics/workouts.json entries (nutrition dashboard mirror)
+ * Idempotent: ingested ids are recorded in runner/ingested.json, and data.js is
+ * also checked for the runId, so re-running never duplicates a session.
+ * Run by .github/workflows/runner_ingest.yml; safe to run by hand:  node runner/ingest.mjs
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const p = (...x) => path.join(REPO, ...x);
+const RUNS = p("runner/runs"), LEDGER = p("runner/ingested.json");
+const DATA = p("data.js"), METRICS = p("intake/data/metrics/workouts.json");
+
+const ledger = JSON.parse(fs.readFileSync(LEDGER, "utf-8"));
+let dataJs = fs.readFileSync(DATA, "utf-8");
+const metrics = JSON.parse(fs.readFileSync(METRICS, "utf-8"));
+
+const pace = (m) => { const a = Math.floor(m), s = Math.round((m - a) * 60); return `${a}:${String(s).padStart(2, "0")}`; };
+const exerciseName = (r) => r.activity === "walk" ? "Outdoor Walk" : r.distanceKm >= 8 ? "Long Run" : "Outdoor Run";
+
+function valid(r) {
+  return r && typeof r.id === "string" && /^run-[\w-]+$/.test(r.id) && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(r.datetime) &&
+    ["run", "walk"].includes(r.activity) && r.distanceKm > 0 && r.distanceKm < 100 && r.durationMin > 0 && r.durationMin < 600;
+}
+
+const anchor = "const WORKOUTS = [\n";
+if (!dataJs.includes(anchor)) throw new Error("WORKOUTS anchor not found in data.js");
+
+const added = [];
+const files = fs.existsSync(RUNS) ? fs.readdirSync(RUNS).filter((f) => f.endsWith(".json")).sort() : [];
+for (const f of files) {
+  let r;
+  try { r = JSON.parse(fs.readFileSync(path.join(RUNS, f), "utf-8")); } catch { console.warn("skip (bad JSON):", f); continue; }
+  if (!valid(r)) { console.warn("skip (invalid):", f); continue; }
+  if (ledger.ingested.includes(r.id) || dataJs.includes(`runId: "${r.id}"`)) continue;
+
+  const name = exerciseName(r);
+  const ex = { name, distanceKm: +r.distanceKm.toFixed(2), durationMin: +r.durationMin.toFixed(2) };
+  if (r.elevationGainM > 0) ex.elevationGainM = Math.round(r.elevationGainM);
+  const splits = Array.isArray(r.splitsMin) && r.splitsMin.length ? ` · splits ${r.splitsMin.map(pace).join(", ")}` : "";
+  const note = `${r.activity === "walk" ? "Walk" : "Run"} — ${ex.distanceKm} km @ ${pace(r.avgPaceMinKm)}/km (Omer Runner, auto-logged)${splits}`;
+  const exStr = "{ " + Object.entries(ex).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join(", ") + " }";
+  const block =
+    `  // ${r.datetime.slice(0, 10)} — ${name} auto-logged by Omer Runner\n` +
+    `  {\n    datetime: "${r.datetime}", runId: "${r.id}", note: ${JSON.stringify(note)},\n` +
+    `    exercises: [\n      ${exStr},\n    ],\n  },\n\n`;
+
+  // Insert before the first existing entry that is older (WORKOUTS is newest first).
+  // An entry starts at its "  {" line, or at the comment lines directly above it.
+  const start = dataJs.indexOf(anchor) + anchor.length;
+  const end = dataJs.indexOf("\n];", start);
+  const lines = dataJs.slice(start, end).split("\n");
+  let off = start, pos = end + 1, cmtStart = null;
+  for (const ln of lines) {
+    if (/^  \/\//.test(ln)) { if (cmtStart == null) cmtStart = off; }
+    else if (/^  \{/.test(ln)) {
+      const dm = /datetime: "([^"]+)"/.exec(dataJs.slice(off, off + 300));
+      if (dm && dm[1] < r.datetime) { pos = cmtStart ?? off; break; }
+      cmtStart = null;
+    } else if (ln.trim() === "") cmtStart = null;
+    off += ln.length + 1;
+  }
+  dataJs = dataJs.slice(0, pos) + block + dataJs.slice(pos);
+
+  metrics.entries.push({
+    date: r.datetime.slice(0, 10), type: name, duration_min: Math.round(r.durationMin),
+    intensity: r.activity === "walk" ? "easy" : "moderate",
+    notes: `${ex.distanceKm} km · ${pace(r.avgPaceMinKm)}/km${ex.elevationGainM ? ` · +${ex.elevationGainM} m` : ""}`,
+    _source: "omer-runner", run_id: r.id,
+  });
+  ledger.ingested.push(r.id);
+  added.push(`${name} ${ex.distanceKm} km (${r.datetime})`);
+}
+
+if (!added.length) { console.log("No new runner sessions."); process.exit(0); }
+metrics.entries.sort((a, b) => a.date.localeCompare(b.date));
+fs.writeFileSync(DATA, dataJs);
+fs.writeFileSync(METRICS, JSON.stringify(metrics, null, 2) + "\n");
+fs.writeFileSync(LEDGER, JSON.stringify(ledger, null, 2) + "\n");
+console.log("Ingested:\n  " + added.join("\n  "));
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `summary=${added.join("; ")}\n`);
