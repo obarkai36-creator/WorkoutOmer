@@ -25,6 +25,7 @@
       const m = /bodyweightKg:\s*([\d.]+)/.exec(await r.text()); if (m) localStorage.setItem("runner.repoWeight", m[1]);
     } catch {}
   }
+  { const c = load(LS.cfg, {}); if (c.branch === "claude/epic-bardeen-4l8r4c") { c.branch = window.RUNNER_CONFIG.branch; save(LS.cfg, c); } } // moved to the live log branch
   const cfg = () => ({ ...window.RUNNER_CONFIG, ...load(LS.cfg, {}) });
 
   /* ---------- math ---------- */
@@ -85,7 +86,7 @@
     $("elev").textContent = Math.round(s.gainM);
     const kg = weightKg(), cal = kg && km > 0.05 ? estimateCalories({ distanceKm: km, durationMin: ms / 60000, elevationGainM: s.gainM, weightKg: kg }) : null;
     $("kcal").textContent = cal ? cal.kcal : 0;
-    renderGoal(km, rd > 20 ? (30 / 60) / (rd / 1000) : null);
+    renderGoal(km, rd > 20 ? (30 / 60) / (rd / 1000) : null, ms);
   }
   async function lock() { try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {} }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && state === "running") lock(); });
@@ -205,21 +206,25 @@
     const p = load("runner.plan", null);
     if (!p) { $("goalMain").textContent = "Goal unavailable offline — connect once to load it."; return; }
     const g = p.nextRun, nb = g.notBefore ? `<br><span class="lbl">Legs recovered after ${new Date(g.notBefore).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" })}</span>` : "";
-    $("goalMain").innerHTML = `<b>${g.type}</b> · ${g.distanceKm} km @ ${g.targetPace}<br>
+    const up = (p.upcoming || []).filter((u) => u.kind !== g.kind).map((u) => `<li><b style="color:var(--fg)">${u.label}</b> (${u.day} day): ${u.text}</li>`).join("");
+    $("goalMain").innerHTML = `<b>${g.type}</b> · ${g.goalText || g.distanceKm + " km @ " + g.targetPace}<br>
       <span class="lbl">pace ${g.paceRangeText} · HR ≤ ${g.hrCap} · next lift: ${g.liftingNext}</span>${nb}
-      <ul>${g.why.map((w) => `<li>${w}</li>`).join("")}</ul>`;
+      ${g.planText ? `<div style="margin-top:6px;font-size:14px">${g.planText}</div>` : ""}
+      <ul>${g.why.map((w) => `<li>${w}</li>`).join("")}</ul>
+      ${up ? `<div class="lbl" style="margin-top:8px">Other runs this phase</div><ul>${up}</ul>` : ""}`;
     const st = p.stats;
     $("logStats").textContent = `· ${st.km28} km / 28 d · ${st.runsThisWeek}/${st.weeklyTarget} this week`;
     $("logHist").innerHTML = p.recent.map((r) => `<li><div><b>${/Walk/.test(r.name) ? "🚶" : "🏃"} ${r.name}</b> ${r.km} km · ${r.pace}<br>
       <span class="lbl">${r.date} · ${fmtT(r.min * 60000)}${r.kcal ? ` · ${r.kcal} kcal` : ""}${r.hr ? ` · ${r.hr} bpm` : ""}</span></div></li>`).join("");
   }
   let goalHit = false;
-  function renderGoal(km, paceNow) {
+  function renderGoal(km, paceNow, ms) {
     const g = goal(); if (!g || type !== "run") { $("goalLive").textContent = ""; $("goalBar").style.width = "0"; return; }
-    $("goalBar").style.width = Math.min(100, (km / g.distanceKm) * 100) + "%";
-    let msg = `${Math.max(0, g.distanceKm - km).toFixed(2)} km to goal`;
+    const byTime = !!g.durationGoalMin, done = byTime ? ms / 60000 / g.durationGoalMin : km / g.distanceKm;
+    $("goalBar").style.width = Math.min(100, done * 100) + "%";
+    let msg = byTime ? `${Math.max(0, Math.ceil(g.durationGoalMin - ms / 60000))} min to goal` : `${Math.max(0, g.distanceKm - km).toFixed(2)} km to goal`;
     if (paceNow) msg += paceNow < g.paceRange[0] ? " · ease off ⬇" : paceNow > g.paceRange[1] ? " · pick it up ⬆" : " · on pace ✓";
-    if (km >= g.distanceKm) { msg = "🎯 Goal reached!"; if (!goalHit) { goalHit = true; navigator.vibrate?.([300, 150, 300]); } }
+    if (done >= 1) { msg = "🎯 Goal reached!"; if (!goalHit) { goalHit = true; navigator.vibrate?.([300, 150, 300]); } }
     $("goalLive").textContent = msg;
   }
 

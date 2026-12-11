@@ -24,7 +24,7 @@ function kcalFor(dt, ex) {           // estimate for sessions logged without kca
   const c = kg && ex.durationMin ? sb.window.estimateCalories({ distanceKm: ex.distanceKm, durationMin: ex.durationMin, elevationGainM: ex.elevationGainM || 0, weightKg: kg }) : null;
   return c ? c.kcal : null;
 }
-const RUNS = new Set(["Outdoor Run", "Long Run", "Rehabilitation Run"]);
+const RUNS = new Set(["Outdoor Run", "Long Run", "Rehabilitation Run", "Treadmill Run"]);
 const sessions = [];
 for (const w of a.workouts) for (const ex of w.exercises)
   if (ex.kind === "aerobic" && ex.distanceKm > 0)
@@ -36,50 +36,77 @@ const runs = sessions.filter((s) => s.run);
 const r1 = (x) => Math.round(x * 10) / 10;
 const median = (xs) => { const v = [...xs].sort((p, q) => p - q); return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : null; };
 const fmt = (m) => { const a = Math.floor(m), s = Math.round((m - a) * 60); return `${a}:${String(s).padStart(2, "0")}`; };
+const toMin = (t) => { const [m, s] = t.split(":").map(Number); return m + s / 60; };
 
 const last5 = runs.slice(0, 5);
 const typical = median(last5.map((r) => r.km)) || 2.5;
 const pace = median(last5.map((r) => r.pace)) || 7;
 const gap = runs.length ? (now - runs[0].t) / DAY : 999;
-const runs28 = runs.filter((r) => now - r.t <= 28 * DAY);
 const runs7 = runs.filter((r) => now - r.t <= 7 * DAY);
-const longest28 = Math.max(0, ...runs28.map((r) => r.km));
-const longRecent = runs.some((r) => now - r.t <= 14 * DAY && r.km >= typical * 1.3);
 const legs = Object.values(a.fatigue).filter((m) => m.section === "Legs");
 const legPct = Math.max(0, ...legs.map((m) => m.pct));
 const legReadyH = Math.max(0, ...legs.map((m) => m.readyInHours || 0));
-const hrCap = Math.round((220 - (data.ATHLETE.age || 30)) * 0.78);   // top of easy/aerobic effort
+const hrCap = Math.round((220 - (data.ATHLETE.age || 30)) * 0.78);
 const target = data.ATHLETE.weeklyTarget?.aerobicSessions || 2;
 const why = [];
 
-let type, km, p, lo, hi;
-if (gap > 21) {
-  type = "Return run"; km = Math.max(1.5, typical * 0.8); p = pace + 0.5;
-  why.push(`${Math.round(gap)} days since your last run — rebuild at ~80% of your usual ${r1(typical)} km, easy effort.`);
-} else if (legPct >= 60) {
-  type = "Recovery run"; km = Math.max(1.5, typical * 0.7); p = pace + 0.7;
-  why.push(`Legs are ${Math.round(legPct)}% fatigued from lifting — keep it short and easy (or walk).`);
-} else if (!longRecent && runs7.length >= 1) {
-  type = "Long run"; km = Math.min(Math.max(longest28, typical) * 1.1 + 0.5, typical * 1.6); p = pace + 0.4;
-  why.push("No long run in the last 2 weeks — extend distance at an easy, conversational pace.");
-} else if (runs.length && runs[0].pace > pace) {
-  type = "Tempo run"; km = typical; p = pace - 0.2;
-  why.push(`Last run was easy — a controlled tempo: 10 min easy warm-up, then hold ~${fmt(pace - 0.2)}/km.`);
-} else {
-  type = "Easy run"; km = typical * 1.05; p = pace + 0.4;
-  why.push("Build aerobic base: slightly longer than usual, relaxed pace.");
+/* ---- 10K plan (data.js RUN_PLAN) — the main workout's own run programme ---- */
+const RP = data.RUN_PLAN, P = data.PROGRAM;
+const today = new Date(now).toISOString().slice(0, 10);
+const phase = RP ? (RP.phases.find((p) => today <= p.until) || RP.phases[RP.phases.length - 1]) : null;
+const exDay = {};
+if (P) for (const [d, def] of Object.entries(P.days)) for (const sl of def.slots || []) for (const o of sl.options) exDay[o] = d;
+function baselineDone(kind) {          // same rule as engine.js recommendSession
+  const start = Date.parse((RP.start || "2026-01-01") + "T00:00:00");
+  return a.workouts.some((w) => {
+    if (w.t < start || !w.isAerobic) return false;
+    const days = new Set(w.exercises.filter((x) => x.kind === "strength").map((x) => exDay[x.name]).filter(Boolean));
+    return kind === "long" ? days.size === 0 : days.has(kind === "easy" ? "Push" : "Pull");
+  });
 }
-if (longest28 > 0 && gap <= 21 && km > longest28 * 1.15 + 0.5) { km = longest28 * 1.15 + 0.5; why.push("Capped to +15% of your longest recent run (injury-risk rule)."); }
+function parsePlan(r) {                // "5.5km*6:40-7:00/km", "?km*25-30min easy", "5km*@6:15"
+  const km = /(?:^|[^\d.])(\d+(?:\.\d+)?)(?:-\d+(?:\.\d+)?)?km/.exec(r.plan); const mins = /(\d+)(?:-(\d+))?\s*min/.exec(r.plan);
+  const pr = /(\d:\d\d)-(\d:\d\d)\/km/.exec(r.text + " " + r.plan); const at = /@\s*~?(\d:\d\d)/.exec(r.plan) || /~(\d:\d\d)\/km/.exec(r.text);
+  let lo = pr ? toMin(pr[1]) : at ? toMin(at[1]) - 0.1 : null, hi = pr ? toMin(pr[2]) : at ? toMin(at[1]) + 0.1 : null;
+  return { km: km && !/^\?/.test(r.plan) ? +km[1] : null, min: mins ? (mins[2] ? +mins[2] : +mins[1]) : null, lo, hi };
+}
+const LABEL = { easy: "Easy run", quality: "Quality run", long: "Long run" };
+const DAY_OF = { easy: "Push", quality: "Pull", long: "Cardio" };
+const planFor = (kind) => { const base = RP.baseline?.[kind] && !baselineDone(kind); const r = base ? RP.baseline[kind] : phase[kind];
+  return { kind, label: (base ? "Baseline · " : "") + LABEL[kind], day: DAY_OF[kind], text: r.text, plan: r.plan, ...parsePlan(r) }; };
+
+let type, km, p, lo, hi, minGoal = null, kind = null, planText = null, upcoming = [];
+if (RP && P) {
+  upcoming = ["easy", "quality", "long"].map(planFor);
+  const order = Object.keys(P.days), recSec = a.recommendation.deload ? null : a.recommendation.section;
+  let i = Math.max(0, order.indexOf(recSec));
+  for (let k = 0; k < order.length; k++, i = (i + 1) % order.length) if (P.days[order[i]].run) { kind = P.days[order[i]].run; break; }
+  const g = upcoming.find((u) => u.kind === kind);
+  type = g.label; planText = g.text;
+  lo = g.lo ?? pace + 0.3; hi = g.hi ?? pace + 0.7; p = (lo + hi) / 2;
+  km = g.km; if (!km && g.min) { minGoal = g.min; km = g.min / p; }
+  if (!km) km = typical;
+  why.push(`10K plan · ${phase.name} phase (until ${phase.until}) · goal ${RP.goal}.`);
+  why.push(recSec && recSec !== g.day ? `Next lift is ${recSec} (no run); this run is for your ${g.day} day.` : `Scheduled with your ${g.day} day.`);
+} else {
+  type = "Easy run"; km = typical * 1.05; p = pace + 0.4; lo = p - 0.15; hi = p + 0.25;
+}
+// Safety checks on top of the plan
+if (gap > 21) { km = Math.min(km, Math.max(1.5, typical * 0.8)); minGoal = null; why.push(`${Math.round(gap)} days since your last run — capped at ~80% of your usual ${r1(typical)} km.`); }
+if (legPct >= 60) why.push(`Legs ${Math.round(legPct)}% fatigued from lifting — run at the slow end of the range, or wait until recovered.`);
 if (a.trends.acwr && a.trends.acwr > 1.5) { km *= 0.85; why.push(`Training load ratio ${a.trends.acwr} is high — distance trimmed 15%.`); }
-km = r1(km); lo = p - 0.15; hi = p + 0.25;
-why.push(`${runs7.length}/${target} aerobic sessions this week.`);
+km = r1(km);
+why.push(`${runs7.length} runs in the last 7 days (weekly aerobic target ${target}); last run ${runs[0] ? `${runs[0].km} km @ ${fmt(runs[0].pace)}/km on ${runs[0].date}` : "—"}.`);
 const notBefore = legPct >= 60 && legReadyH > 0 ? new Date(now + legReadyH * 3600e3).toISOString() : null;
+const goalText = minGoal ? `${minGoal} min (~${km} km) @ ${fmt(p)}/km` : `${km} km @ ${fmt(p)}/km`;
 
 const plan = {
   generatedAt: new Date(now).toISOString(),
-  nextRun: { type, distanceKm: km, targetPaceMinKm: +p.toFixed(2), paceRange: [+lo.toFixed(2), +hi.toFixed(2)],
+  nextRun: { type, kind, planText, goalText, durationGoalMin: minGoal, distanceKm: km, targetPaceMinKm: +p.toFixed(2), paceRange: [+lo.toFixed(2), +hi.toFixed(2)],
              targetPace: `${fmt(p)}/km`, paceRangeText: `${fmt(lo)}–${fmt(hi)}/km`, hrCap, notBefore, why,
              liftingNext: a.recommendation.deload ? "Full Body (Deload)" : a.recommendation.section },
+  upcoming: upcoming.map(({ kind, label, day, text, plan }) => ({ kind, label, day, text, plan })),
+  phase: phase ? { name: phase.name, until: phase.until, goal: RP.goal } : null,
   stats: { typicalRunKm: r1(typical), medianPace: `${fmt(pace)}/km`, daysSinceLastRun: Math.round(gap),
            runsThisWeek: runs7.length, weeklyTarget: target, km7: a.aerobic.km7, km28: a.aerobic.km28, longest: a.aerobic.longest },
   recent: sessions.slice(0, 12).map((s) => ({ date: s.date, name: s.name, km: s.km, min: s.min, pace: `${fmt(s.pace)}/km`, kcal: s.kcal, hr: s.hr })),
@@ -88,6 +115,6 @@ fs.writeFileSync(path.join(REPO, "runner/plan.json"), JSON.stringify(plan, null,
 
 const wPath = path.join(REPO, "intake/data/metrics/workouts.json");
 const w = JSON.parse(fs.readFileSync(wPath, "utf-8"));
-w.report_snapshot = { ...(w.report_snapshot || {}), next_run: `${type} ${km} km @ ${fmt(p)}/km` };
+w.report_snapshot = { ...(w.report_snapshot || {}), next_run: `${type} ${goalText}` };
 fs.writeFileSync(wPath, JSON.stringify(w, null, 2) + "\n");
 console.log(JSON.stringify(plan.nextRun, null, 2));
