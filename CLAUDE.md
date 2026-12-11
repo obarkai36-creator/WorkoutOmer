@@ -53,6 +53,17 @@
     "for easy reference." (Do this every recipe add, right after the trunk merge
     + artifact republish.)
 
+  - **Cowork inbox (added 2026-12-11):** recipes can also arrive automatically via
+    `intake/inbox/<id>.json` — a Cowork task (desktop, built-in browser, local clone)
+    analyzes an IG post and, on "push", commits the JSON there; the
+    `recipe_inbox.yml` Action validates it (`intake/ingest_inbox.py`), moves it into
+    `intake/recipes/`, regenerates both libraries and commits to trunk. Adopted
+    inbox recipes carry their own Hebrew `he` block (the Hebrew generator reads it).
+    The Action can't republish the artifacts or fire the daily trigger — when the
+    user says "sync", pull trunk, republish both artifacts and fire the trigger for
+    whatever `intake/inbox/last_ingest.json` lists. Prompt + contract:
+    `intake/inbox/README.md`.
+
 - If an upcoming action risks hitting a platform/tool limit (e.g. request size
   caps like the ~32MB upload limit, rate limits, context limits), flag it to
   the user *before* it causes a failure — don't let them discover it via an
