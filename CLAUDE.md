@@ -951,3 +951,12 @@
   target, not to take the softgel for its own sake. Those days show ✅
   "target met via food (Xmg) — supplement skipped" instead of a ⚠️ warning.
   All other supplement/medication rows are unaffected.
+
+- Omer Runner app (added 2026-12-11, `runner/`): runs/walks recorded in the
+  phone app are AUTO-LOGGED into data.js WORKOUTS by
+  `.github/workflows/runner_ingest.yml` (entries carry `runId:` and a note
+  "Omer Runner, auto-logged"). Pull before editing data.js, and **don't
+  re-log a run the app already logged** — add only extra detail (HR, shin
+  feedback) to that entry. `runner/plan.mjs` → `runner/plan.json` turns
+  RUN_PLAN + the engine's recommendation into the app's "next run goal";
+  it reruns on every data.js push, so updating RUN_PLAN updates the app.

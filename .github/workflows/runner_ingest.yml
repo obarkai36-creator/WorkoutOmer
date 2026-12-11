@@ -1,0 +1,50 @@
+name: Runner → workout log
+
+# Fires when the Omer Runner app commits a finished run/walk to runner/runs/,
+# and whenever data.js changes (so the next-run goal tracks lifting fatigue).
+# Writes it into data.js WORKOUTS + intake/data/metrics/workouts.json, refreshes
+# the training snapshot, and commits back. (Pushes made with GITHUB_TOKEN don't
+# re-trigger workflows, so there's no loop.)
+on:
+  push:
+    paths: ["runner/runs/*.json", "data.js", "engine.js", "runner/plan.mjs"]
+  schedule:
+    - cron: "17 3 * * *"   # daily refresh: days-since-run + leg recovery change over time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: runner-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/session-continuity-test-nez2sf   # the live workout-log branch
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Ingest new runs
+        id: ingest
+        run: node runner/ingest.mjs
+
+      - name: Refresh training snapshot + next-run goal
+        run: |
+          node intake/sync_training_snapshot.mjs > /dev/null
+          node runner/plan.mjs
+
+      - name: Commit
+        run: |
+          git add data.js intake/data/metrics/workouts.json runner/ingested.json runner/plan.json
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git config user.name "omer-runner-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Runner: ${{ steps.ingest.outputs.summary && format('auto-log {0}', steps.ingest.outputs.summary) || 'refresh next-run goal' }}"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

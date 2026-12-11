@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Omer Runner</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  :root { --bg:#0f1115; --card:#1a1d24; --mut:#8b93a3; --fg:#f3f5f8; --acc:#ff6b35; --ok:#3ecf8e; --warn:#f5b942; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;
+         padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 16px); }
+  header { display:flex; justify-content:space-between; align-items:center; padding:14px 0; }
+  h1 { font-size:20px; margin:0; } button { font:inherit; }
+  .ghost { background:none; border:1px solid #333a46; color:var(--fg); border-radius:10px; padding:6px 12px; }
+  .seg { display:flex; background:var(--card); border-radius:12px; padding:4px; margin-bottom:14px; }
+  .seg button { flex:1; border:0; background:none; color:var(--mut); padding:10px; border-radius:9px; }
+  .seg button.on { background:var(--acc); color:#fff; font-weight:600; }
+  .big { text-align:center; background:var(--card); border-radius:16px; padding:18px; margin-bottom:12px; }
+  .big .v { font-size:56px; font-weight:700; font-variant-numeric:tabular-nums; } .lbl { color:var(--mut); font-size:13px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+  .grid .big .v { font-size:30px; }
+  .ctl { display:flex; gap:12px; margin:16px 0; }
+  .ctl button { flex:1; border:0; border-radius:16px; padding:20px; font-size:20px; font-weight:700; color:#fff; }
+  #start { background:var(--acc); } #pause { background:#3a4150; } #finish { background:var(--ok); color:#06210f; }
+  .status { font-size:13px; color:var(--mut); text-align:center; min-height:18px; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; background:#2a2f3a; }
+  .pill.ok { background:#123d2a; color:var(--ok); } .pill.q { background:#3d3112; color:var(--warn); }
+  ul { list-style:none; padding:0; margin:0; } li { background:var(--card); border-radius:12px; padding:12px; margin-bottom:8px; display:flex; justify-content:space-between; gap:8px; }
+  .goal { background:linear-gradient(135deg,#2a1a12,#1a1d24); border:1px solid #4a2a1a; border-radius:16px; padding:14px; margin-bottom:12px; }
+  .goal b { color:var(--acc); } .goal ul { margin:6px 0 0; padding-left:18px; list-style:disc; } .goal li { display:list-item; background:none; padding:0; margin:2px 0; color:var(--mut); font-size:13px; }
+  .bar { height:8px; background:#2a2f3a; border-radius:99px; margin:10px 0 4px; overflow:hidden; } .bar div { height:100%; width:0; background:var(--acc); transition:width .5s; }
+  .hidden { display:none !important; }
+  label { display:block; margin:12px 0 4px; color:var(--mut); font-size:13px; }
+  input { width:100%; padding:12px; border-radius:10px; border:1px solid #333a46; background:#11141a; color:var(--fg); font:inherit; }
+  .note { color:var(--mut); font-size:13px; }
+</style>
+</head>
+<body>
+<header><h1>🏃 Omer Runner</h1><button class="ghost" id="btnSettings">Settings</button></header>
+
+<a id="update" class="hidden" href="https://github.com/obarkai36-creator/WorkoutOmer/releases/download/runner-android-latest/omer-runner.apk"
+   style="display:block;background:var(--acc);color:#fff;text-decoration:none;border-radius:12px;padding:12px;margin-bottom:12px;font-weight:600;text-align:center"></a>
+<section id="viewMain">
+  <div class="seg" id="typeSeg"><button data-t="run" class="on">Run</button><button data-t="walk">Walk</button></div>
+  <div class="goal" id="goal"><div class="lbl">Next run goal</div><div id="goalMain">Loading from your workout log…</div></div>
+  <div class="big"><div class="v" id="dist">0.00</div><div class="lbl">km</div>
+    <div class="bar"><div id="goalBar"></div></div><div class="lbl" id="goalLive"></div></div>
+  <div class="grid">
+    <div class="big"><div class="v" id="time">0:00</div><div class="lbl">moving time</div></div>
+    <div class="big"><div class="v" id="pace">–:––</div><div class="lbl">avg pace /km</div></div>
+    <div class="big"><div class="v" id="cur">–:––</div><div class="lbl">current pace /km</div></div>
+    <div class="big"><div class="v" id="elev">0</div><div class="lbl">elev gain m</div></div>
+    <div class="big" style="grid-column:span 2"><div class="v" id="kcal">0</div><div class="lbl">kcal (ACSM · weight + speed + incline)</div></div>
+  </div>
+  <div class="status" id="gps">GPS idle</div>
+  <div class="ctl">
+    <button id="start">Start</button>
+    <button id="pause" class="hidden">Pause</button>
+    <button id="finish" class="hidden">Finish</button>
+  </div>
+  <div class="status" id="sync"></div>
+  <h3>This phone</h3>
+  <ul id="history"></ul>
+  <h3>Workout log <span class="lbl" id="logStats"></span></h3>
+  <ul id="logHist"></ul>
+</section>
+
+<section id="viewSettings" class="hidden">
+  <p class="note">Finished runs are committed to the repo as <code>runner/runs/&lt;id&gt;.json</code>. A GitHub Action
+  then logs them into the workout dashboard (<code>data.js</code>) and the intake training metrics automatically.</p>
+  <label>GitHub token (fine-grained, this repo only, <b>Contents: Read and write</b>)</label>
+  <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
+  <label>Repository</label><input id="repo">
+  <label>Branch</label><input id="branch">
+  <label>Body weight kg (blank = latest weigh-in from your workout log)</label><input id="weight" inputmode="decimal">
+  <p class="note">The token stays only on this phone (local storage). Only run summaries are uploaded — never the GPS
+  track — because the repo is public and a route would reveal where you live.</p>
+  <div class="ctl"><button id="save" style="background:var(--acc)">Save</button><button id="back" style="background:#3a4150">Back</button></div>
+  <button class="ghost" id="test">Test connection</button> <span class="status" id="testOut"></span>
+</section>
+
+<script src="config.js"></script>
+<script src="build.js" onerror="window.RUNNER_BUILD=0"></script>
+<script src="calories.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

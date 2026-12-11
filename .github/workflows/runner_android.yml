@@ -1,0 +1,63 @@
+name: Build Omer Runner Android app
+
+# Builds the native Android app (background GPS) and publishes the APK at a
+# fixed download link:
+#   https://github.com/obarkai36-creator/WorkoutOmer/releases/download/runner-android-latest/omer-runner.apk
+# Rebuilds whenever the runner app code changes.
+on:
+  push:
+    paths:
+      - "runner/*.js"
+      - "runner/*.html"
+      - "runner/native/**"
+      - ".github/workflows/runner_android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: runner-android
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: runner/native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+
+      - name: Generate native project
+        run: |
+          npm install --no-audit --no-fund
+          RUNNER_BUILD=${{ github.run_number }} node prepare-www.mjs
+          npx cap add android
+          npx cap sync android
+          # monotonically increasing version so each build installs as an update
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
+
+      - name: Build APK (stable signing key so updates install over the old app)
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
+          cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../omer-runner.apk
+
+      - uses: actions/upload-artifact@v4
+        with: { name: omer-runner-apk, path: runner/native/omer-runner.apk }
+
+      - name: Publish to fixed download link
+        if: github.ref_name == 'claude/session-continuity-test-nez2sf' || github.ref_name == github.event.repository.default_branch
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete runner-android-latest --yes --cleanup-tag || true
+          gh release create runner-android-latest omer-runner.apk \
+            --title "Omer Runner (Android) — build ${{ github.run_number }}" \
+            --notes "Install on your phone: open this page on Android, tap omer-runner.apk. Built from ${{ github.sha }}." \
+            --target "${{ github.sha }}"
