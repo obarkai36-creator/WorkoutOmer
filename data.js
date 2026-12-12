@@ -196,6 +196,7 @@ const EXERCISE_LIBRARY = {
   "Angled Leg Press":       { kind: "strength", muscles: { quads: 1.0, glutes: 0.5 } },
   "Hack Squat":             { kind: "strength", muscles: { quads: 1.0, glutes: 0.4 } },
   "Leg Extensions":         { kind: "strength", muscles: { quads: 1.0 } },
+  "Heels-Elevated Goblet Squat": { kind: "strength", muscles: { quads: 1.0, glutes: 0.3, core: 0.2 } }, // added 2026-12-12: DB quad-biased sub for Leg Extensions (heels on plate/wedge, upright torso, knees forward)
   "Single-Leg Extensions":  { kind: "strength", muscles: { quads: 1.0 } },
   "Leg Curls":              { kind: "strength", muscles: { hamstrings: 1.0 } },
   "Outer Thigh":            { kind: "strength", muscles: { glutes: 0.8, quads: 0.2 } },
@@ -331,7 +332,7 @@ const PROGRAM = {
     Legs: { slots: [
       { region: "Quads — compound", options: ["Hack Squat", "Leg Press", "Angled Leg Press"] },
       { region: "Hamstrings — hip hinge", options: ["Dumbbell RDL"] },
-      { region: "Quads — rectus femoris (extension)", options: ["Leg Extensions"] }, // Single-Leg Extensions dropped 2026-11-21 (uncomfortable, per user),
+      { region: "Quads — rectus femoris (extension)", options: ["Leg Extensions", "Heels-Elevated Goblet Squat"] }, // Single-Leg Extensions dropped 2026-11-21 (uncomfortable, per user),
       { region: "Hamstrings — knee flexion", options: ["Leg Curls"] },
       { region: "Glutes — max", options: ["Hip Thrust", "Glute Extension", "Glute Bridge"] },
       { region: "Calves — gastrocnemius", options: ["Dumbbell Calf Raise", "Standing Calf Raises (Frame)"] },

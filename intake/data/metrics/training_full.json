@@ -1,5 +1,5 @@
 {
-  "now": 1797054139589,
+  "now": 1797058948039,
   "workouts": [
     {
       "datetime": "2026-12-11T11:15",
@@ -12118,8 +12118,8 @@
       "key": "chest",
       "label": "Chest",
       "section": "Chest",
-      "pct": 39,
-      "readyInHours": 15.8,
+      "pct": 38,
+      "readyInHours": 14.4,
       "ready": false
     },
     "back": {
@@ -12134,7 +12134,7 @@
       "key": "shoulders",
       "label": "Shoulders",
       "section": "Shoulders",
-      "pct": 26,
+      "pct": 25,
       "readyInHours": 0,
       "ready": true
     },
@@ -12150,8 +12150,8 @@
       "key": "triceps",
       "label": "Triceps",
       "section": "Arms",
-      "pct": 44,
-      "readyInHours": 15.1,
+      "pct": 42,
+      "readyInHours": 13.8,
       "ready": false
     },
     "forearms": {
@@ -12214,7 +12214,7 @@
       "key": "cardio",
       "label": "Cardio",
       "section": "Cardio",
-      "pct": 26,
+      "pct": 25,
       "readyInHours": 0,
       "ready": true
     }
@@ -12222,15 +12222,15 @@
   "sections": {
     "Chest": {
       "section": "Chest",
-      "pct": 39,
-      "readyInHours": 15.8,
+      "pct": 38,
+      "readyInHours": 14.4,
       "muscles": [
         {
           "key": "chest",
           "label": "Chest",
           "section": "Chest",
-          "pct": 39,
-          "readyInHours": 15.8,
+          "pct": 38,
+          "readyInHours": 14.4,
           "ready": false
         }
       ]
@@ -12252,14 +12252,14 @@
     },
     "Shoulders": {
       "section": "Shoulders",
-      "pct": 26,
+      "pct": 25,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
-          "pct": 26,
+          "pct": 25,
           "readyInHours": 0,
           "ready": true
         }
@@ -12267,15 +12267,15 @@
     },
     "Arms": {
       "section": "Arms",
-      "pct": 15,
-      "readyInHours": 15.1,
+      "pct": 14,
+      "readyInHours": 13.8,
       "muscles": [
         {
           "key": "triceps",
           "label": "Triceps",
           "section": "Arms",
-          "pct": 44,
-          "readyInHours": 15.1,
+          "pct": 42,
+          "readyInHours": 13.8,
           "ready": false
         },
         {
@@ -12360,14 +12360,14 @@
     },
     "Cardio": {
       "section": "Cardio",
-      "pct": 26,
+      "pct": 25,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "cardio",
           "label": "Cardio",
           "section": "Cardio",
-          "pct": 26,
+          "pct": 25,
           "readyInHours": 0,
           "ready": true
         }
@@ -14048,7 +14048,7 @@
     "fatigue": 1,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-12T05:42:19.589Z",
+    "readyAt": "2026-12-12T07:02:28.039Z",
     "neverLogged": false,
     "daysSince": 12,
     "suggestedExercises": [
@@ -14106,18 +14106,30 @@
         }
       },
       {
-        "name": "Leg Extensions",
+        "name": "Heels-Elevated Goblet Squat",
         "region": "Quads — rectus femoris (extension)",
-        "alternatives": [],
+        "alternatives": [
+          {
+            "name": "Leg Extensions",
+            "best": "111kg × 4×12",
+            "target": {
+              "status": "progress",
+              "text": "+5kg (reset to 4×8)",
+              "note": "You're at 12 reps on 111kg × 4×12 — step the weight up ~5kg and reset to 4×8.",
+              "plan": "116kg*4*8"
+            },
+            "isNew": false
+          }
+        ],
         "optional": false,
-        "best": "111kg × 4×12",
-        "best1RM": 155.4,
+        "best": "",
+        "best1RM": 0,
         "iso": false,
+        "isNew": true,
         "target": {
-          "status": "progress",
-          "text": "+5kg (reset to 4×8)",
-          "note": "You're at 12 reps on 111kg × 4×12 — step the weight up ~5kg and reset to 4×8.",
-          "plan": "116kg*4*8"
+          "status": "new",
+          "text": "Not yet attempted",
+          "note": "No logged sessions yet — pick a comfortable starting weight/reps."
         }
       },
       {
@@ -14300,7 +14312,7 @@
         "section": "Pull",
         "fatigue": 2,
         "readyInHours": 0,
-        "daysSince": 7.9
+        "daysSince": 8
       },
       {
         "section": "Cardio",
@@ -14310,8 +14322,8 @@
       },
       {
         "section": "Push",
-        "fatigue": 39,
-        "readyInHours": 15.8,
+        "fatigue": 38,
+        "readyInHours": 14.4,
         "daysSince": 1.4
       }
     ],
