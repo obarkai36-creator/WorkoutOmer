@@ -10,11 +10,11 @@
     "notes": "8.25h (night of 2026-12-11) — within the 7-9h target band."
   },
   "workout_today": true,
-  "caffeine_shots": 2,
+  "caffeine_shots": 3,
   "micros_sperm_priority": {
-    "zinc_mg": 0,
+    "zinc_mg": 2.8,
     "selenium_mcg": 0,
-    "folate_mcg_dfe": 0,
+    "folate_mcg_dfe": 100,
     "omega3_epa_dha_mg": 0,
     "vitamin_c_mg": 0,
     "vitamin_d_iu": 0,
@@ -55,9 +55,34 @@
       "carbs_g": 7.8,
       "fat_g": 2.8,
       "fiber_g": 5
+    },
+    {
+      "time": "10:15",
+      "name": "Mayven Full Volume Gummies",
+      "category": "supplement",
+      "qty": "2 gummies",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "13:30",
+      "name": "Black coffee",
+      "category": "drink",
+      "qty": "1 cup",
+      "kcal": 2,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0,
+      "note": "counted as 1 shot of caffeine."
     }
   ],
   "assumptions": [
     "Catalina handful assumed ~20 g."
-  ]
+  ],
+  "exclude_from_monthly_macros": true,
+  "exclude_reason": "Food tracking skipped for the day per user (2026-12-12). 08:30 breakfast (logged before the request) stays on record; supplements, caffeine, workouts, sleep, lifestyle still logged."
 }
