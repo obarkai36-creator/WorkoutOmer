@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
   "day_number": 168,
-  "in_progress": true,
+  "in_progress": false,
   "sleep": {
     "sleep_start": "22:45",
     "sleep_end": "07:00",
@@ -12,13 +12,13 @@
   "workout_today": true,
   "caffeine_shots": 3,
   "micros_sperm_priority": {
-    "zinc_mg": 2.8,
-    "selenium_mcg": 0,
+    "zinc_mg": 22.8,
+    "selenium_mcg": 100,
     "folate_mcg_dfe": 100,
-    "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 0,
-    "vitamin_d_iu": 0,
-    "vitamin_e_mg": 0,
+    "omega3_epa_dha_mg": 1000,
+    "vitamin_c_mg": 1000,
+    "vitamin_d_iu": 2000,
+    "vitamin_e_mg": 134,
     "lycopene_mg": 0
   },
   "status_note": "In progress. Slept 8.25h.",
@@ -78,11 +78,45 @@
       "fat_g": 0,
       "fiber_g": 0,
       "note": "counted as 1 shot of caffeine."
+    },
+    {
+      "time": "19:00",
+      "name": "Omega-3 fish oil (EPA/DHA)",
+      "category": "supplement",
+      "qty": "1 serving",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "19:00",
+      "name": "Advance Physician Formulas Vitamin C+D3+E+Zinc+Selenium",
+      "category": "supplement",
+      "qty": "2 capsules",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "21:00",
+      "name": "Creatine monohydrate",
+      "category": "supplement",
+      "qty": "5 g",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ],
   "assumptions": [
     "Catalina handful assumed ~20 g."
   ],
   "exclude_from_monthly_macros": true,
-  "exclude_reason": "Food tracking skipped for the day per user (2026-12-12). 08:30 breakfast (logged before the request) stays on record; supplements, caffeine, workouts, sleep, lifestyle still logged."
+  "exclude_reason": "Food tracking skipped for the day per user (2026-12-12). 08:30 breakfast (logged before the request) stays on record; supplements, caffeine, workouts, sleep, lifestyle still logged.",
+  "steps": 3500
 }
