@@ -1,7 +1,7 @@
 {
   "date": "2026-12-11",
   "day_number": 167,
-  "in_progress": true,
+  "in_progress": false,
   "sleep": {
     "sleep_start": "00:15",
     "sleep_end": "06:50",
@@ -215,5 +215,6 @@
   "assumptions": [
     "Lunch time (~13:00) approximate — not given.",
     "Dinner is a user-directed placeholder estimate (not itemized): fills remaining protein/fat/fiber to target with low carbs."
-  ]
+  ],
+  "steps": 9500
 }
