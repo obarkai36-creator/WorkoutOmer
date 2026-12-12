@@ -406,10 +406,12 @@ const SNAPSHOT = [
   { name: "Forearm Twists", section: "Arms", latest: { sets: 4, reps: 9, weight: 36, text: "18kg each × 4×9 (new PR)" }, best: { sets: 4, reps: 9, weight: 36, text: "18kg each × 4×9" } },
 
   // ---- Legs (incl. calves) ----
-  { name: "Calf Raises Machine",          section: "Legs", latest: { sets: 4, reps: 11, weight: 81, text: "81kg × 4×11 (inc. frame; new PR)" }, best: { sets: 4, reps: 11, weight: 81, text: "81kg × 4×11 (inc. frame)" } },
+  { name: "Calf Raises Machine", section: "Legs", latest: { sets: 4, reps: 8, weight: 86, text: "86kg × 4×8 (inc. frame; heavier, fewer reps)" }, best: { sets: 4, reps: 11, weight: 81, text: "81kg × 4×11 (inc. frame)" } },
   { name: "Standing Calf Raises (Frame)", section: "Legs", latest: { sets: 4, reps: 11, weight: 73.5, text: "73.5kg × 4×11" }, best: { sets: 4, reps: 11, weight: 73.5, text: "73.5kg × 4×11" } },
-  { name: "Dumbbell Calf Raise",          section: "Legs", latest: { sets: 4, reps: 8, weight: 52, text: "26kg each × 4×8 (repeat)" }, best: { sets: 4, reps: 12, weight: 48, text: "24kg each × 4×12" } },
-  { name: "Leg Press",                    section: "Legs", latest: { sets: 4, reps: 8, weight: 137, text: "137kg × 4×8 (heavier; not a PR by est. 1RM)" }, best: { sets: 4, reps: 12, weight: 132, text: "132kg × 4×12" } },
+  { name: "Dumbbell Calf Raise", section: "Legs", latest: { sets: 4, reps: 8, weight: 52, text: "26kg each × 4×8 (heavier, fewer reps)" }, best: { sets: 4, reps: 12, weight: 48, text: "24kg each × 4×12" } },
+  { name: "Heels-Elevated Goblet Squat", section: "Legs", latest: { sets: 3, reps: 8, weight: 20, text: "20kg × 3×8 (first logged)" }, best: { sets: 3, reps: 8, weight: 20, text: "20kg × 3×8" } },
+  { name: "Dead Bug", section: "Core", latest: { sets: 4, reps: 6, weight: 82.1, text: "BW × 4×6 each side (first logged)" }, best: { sets: 4, reps: 6, weight: 82.1, text: "BW × 4×6 each side" } },
+  { name: "Leg Press", section: "Legs", latest: { sets: 4, reps: 12, weight: 132, text: "132kg × 4×12 (ties best, rebuilt)" }, best: { sets: 4, reps: 12, weight: 132, text: "132kg × 4×12" } },
   // NOTE: 11 Jul (202kg) is the first entry counting the full setup total
   // (plates each side x2 + sled/frame weight). Earlier entries (e.g. 131kg)
   // likely under-counted this (confirmed by user) — treat pre-11-Jul figures
@@ -422,8 +424,8 @@ const SNAPSHOT = [
   { name: "Inner Thigh",                  section: "Legs", latest: { sets: 3, reps: 9, weight: 79, text: "79kg × 3×9" }, best: { sets: 3, reps: 9, weight: 79, text: "79kg × 3×9" } },
   { name: "Glute Extension",              section: "Legs", latest: { sets: 2, reps: 6, weight: 59, text: "59kg × 2×6 each (new PR)" }, best: { sets: 2, reps: 6, weight: 59, text: "59kg × 2×6 each" } },
   { name: "Dumbbell RDL",                 section: "Legs", latest: { sets: 4, reps: 8, weight: 44, text: "22kg each × 4×8 (new PR, as suggested reps)" }, best: { sets: 4, reps: 8, weight: 44, text: "22kg each × 4×8 (44kg total)" } },
-  { name: "Dumbbell Sumo Squat",          section: "Legs", latest: { sets: 4, reps: 9, weight: 26, text: "26kg × 4×9 (new PR)" }, best: { sets: 4, reps: 9, weight: 26, text: "26kg × 4×9" } },
-  { name: "Hip Thrust",                   section: "Legs", latest: { sets: 4, reps: 7, weight: 60, text: "30kg each side × 4×7 (new PR)" }, best: { sets: 4, reps: 7, weight: 60, text: "30kg each side × 4×7 (60kg total)" } },
+  { name: "Dumbbell Sumo Squat", section: "Legs", latest: { sets: 4, reps: 10, weight: 26, text: "26kg × 4×10 (new PR)" }, best: { sets: 4, reps: 10, weight: 26, text: "26kg × 4×10" } },
+  { name: "Hip Thrust", section: "Legs", latest: { sets: 4, reps: 6, weight: 80, text: "40kg each side × 4×6 (new PR)" }, best: { sets: 4, reps: 6, weight: 80, text: "40kg each side × 4×6 (80kg total)" } },
   { name: "Glute Bridge",                 section: "Legs", latest: { sets: 2, reps: 12, weight: 78, text: "BW × 2×12" }, best: { sets: 2, reps: 12, weight: 78, text: "BW × 2×12" } },
   { name: "Hack Squat",                   section: "Legs", latest: { sets: 4, reps: 8, weight: 163.5, text: "Bodyweight + 42.6kg frame + 40kg plates (20kg each side) × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 163.5, text: "Bodyweight + 42.6kg frame + 40kg plates (20kg each side) × 4×8" } },
 
@@ -456,6 +458,19 @@ const SNAPSHOT = [
  * log real timestamps. Today's session time is set to this morning.
  */
 const WORKOUTS = [
+  // 12 Dec — Legs (09:00)
+  {
+    datetime: "2026-12-12T09:00", note: "Legs day (09:00), day after the 5 km run. Leg Press 132kg×4×12 (ties best, rebuilt). Heels-Elevated Goblet Squat 20kg×3×8 (first logged — DB sub for Leg Extensions). Hip Thrust 40kg each side×4×6 (new PR). Dumbbell Calf Raise 26kg each×4×8. Calf Raises Machine 86kg×4×8. Dumbbell Sumo Squat 26kg×4×10 (new PR). Core: Dead Bug BW×4×6 each side (first logged). Skipped: Dumbbell RDL, Leg Curls, Back Extension. 2 new PRs + 2 new exercises.",
+    exercises: [
+      { name: "Leg Press", sets: [ { reps: 12, weight: 132 }, { reps: 12, weight: 132 }, { reps: 12, weight: 132 }, { reps: 12, weight: 132 } ] },
+      { name: "Heels-Elevated Goblet Squat", sets: [ { reps: 8, weight: 20 }, { reps: 8, weight: 20 }, { reps: 8, weight: 20 } ] },
+      { name: "Hip Thrust", sets: [ { reps: 6, weight: 80 }, { reps: 6, weight: 80 }, { reps: 6, weight: 80 }, { reps: 6, weight: 80 } ] },
+      { name: "Dumbbell Calf Raise", sets: [ { reps: 8, weight: 52 }, { reps: 8, weight: 52 }, { reps: 8, weight: 52 }, { reps: 8, weight: 52 } ] },
+      { name: "Calf Raises Machine", sets: [ { reps: 8, weight: 86 }, { reps: 8, weight: 86 }, { reps: 8, weight: 86 }, { reps: 8, weight: 86 } ] },
+      { name: "Dumbbell Sumo Squat", sets: [ { reps: 10, weight: 26 }, { reps: 10, weight: 26 }, { reps: 10, weight: 26 }, { reps: 10, weight: 26 } ] },
+      { name: "Dead Bug", sets: [ { reps: 6 }, { reps: 6 }, { reps: 6 }, { reps: 6 } ] },
+    ],
+  },
   // 11 Dec — Long run outdoors (11:15)
   {
     datetime: "2026-12-11T11:15", note: "Long run outdoors (11:15), off-plan: 5.00 km in 33:12 (6:38/km avg, best 5:39/km), essentially continuous (3 brief pace dips ~1.9/2.9/4.4 km — likely crossings). Rolling route 33-48 m (34 m gain). Warm-up walk 0.38 km in 4:02, cool-down walk 0.37 km in 4:21. Longest continuous run of the 10K plan so far (vs 3 km treadmill 12-05).",

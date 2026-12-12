@@ -2,18 +2,18 @@
   "_note": "Training sessions (manually mirrored from ../data.js) + a live report_snapshot computed by sync_training_snapshot.mjs from ../data.js + ../engine.js — run that script after editing data.js so this stays correlated with the workout dashboard.",
   "report_snapshot": {
     "report_date": "2026-12-12",
-    "latest_session": "Long run outdoors (11:15), off-plan: 5.00 km in 33:12 (6:38/km avg, best 5:39/km), essentially continuous (3 brief pace dips ~1.9/2.9/4.4 km — likely crossings). Rolling route 33-48 m (34 m gain). Warm-up walk 0.38 km in 4:02, cool-down walk 0.37 km in 4:21. Longest continuous run of the 10K plan so far (vs 3 km treadmill 12-05).",
-    "sessions_logged": 107,
-    "sessions_per_week": 3.5,
+    "latest_session": "Legs day (09:00), day after the 5 km run. Leg Press 132kg×4×12 (ties best, rebuilt). Heels-Elevated Goblet Squat 20kg×3×8 (first logged — DB sub for Leg Extensions). Hip Thrust 40kg each side×4×6 (new PR). Dumbbell Calf Raise 26kg each×4×8. Calf Raises Machine 86kg×4×8. Dumbbell Sumo Squat 26kg×4×10 (new PR). Core: Dead Bug BW×4×6 each side (first logged). Skipped: Dumbbell RDL, Leg Curls, Back Extension. 2 new PRs + 2 new exercises.",
+    "sessions_logged": 108,
+    "sessions_per_week": 3.8,
     "typical_time": "afternoon",
     "aerobic_28d_km": 19.3,
     "aerobic_sessions_28d": 7,
     "avg_pace": "10:11/km",
     "avg_hr": 142,
-    "acwr": 0.81,
-    "recommended_next": "Legs day",
+    "acwr": 1.34,
+    "recommended_next": "Pull day",
     "alerts": [
-      "Nothing acutely concerning. The notes below are housekeeping, not warnings."
+      "Load ratio 1.34 (sweet spot 0.8–1.3). Keep added volume under ~10% next week."
     ],
     "next_run": "Long run 5.5 km @ 6:50/km"
   },
@@ -752,6 +752,14 @@
       "duration_min": 42,
       "intensity": "moderate",
       "notes": "5.00 km in 33:12 (6:38/km), near-continuous; + 0.75 km warm-up/cool-down walk.",
+      "_source": "manual log"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "Strength — Legs (PPL)",
+      "duration_min": 65,
+      "intensity": "moderate",
+      "notes": "Legs day (09:00): 2 PRs (Hip Thrust, Sumo Squat), Leg Press rebuilt to best; RDL/Leg Curls/Back Ext skipped.",
       "_source": "manual log"
     }
   ]
