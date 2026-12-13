@@ -458,6 +458,13 @@ const SNAPSHOT = [
  * log real timestamps. Today's session time is set to this morning.
  */
 const WORKOUTS = [
+  // 13 Dec — Easy stationary bike (20:30)
+  {
+    datetime: "2026-12-13T20:30", note: "Easy stationary bike (20:30) — 45 min, ~10 km, ~150 kcal per user ('lazy bike'). Recovery spin, not the planned Pull + quality run.",
+    exercises: [
+      { name: "Stationary Bike", distanceKm: 10, durationMin: 45 },
+    ],
+  },
   // 12 Dec — Legs (09:00)
   {
     datetime: "2026-12-12T09:00", note: "Legs day (09:00), day after the 5 km run. Leg Press 132kg×4×12 (ties best, rebuilt). Heels-Elevated Goblet Squat 20kg×3×8 (first logged — DB sub for Leg Extensions). Hip Thrust 40kg each side×4×6 (new PR). Dumbbell Calf Raise 26kg each×4×8. Calf Raises Machine 86kg×4×8. Dumbbell Sumo Squat 26kg×4×10 (new PR). Core: Dead Bug BW×4×6 each side (first logged). Skipped: Dumbbell RDL, Leg Curls, Back Extension. 2 new PRs + 2 new exercises.",

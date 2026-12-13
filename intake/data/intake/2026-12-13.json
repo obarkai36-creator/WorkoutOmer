@@ -1,7 +1,7 @@
 {
   "date": "2026-12-13",
   "day_number": 169,
-  "in_progress": true,
+  "in_progress": false,
   "sleep": {
     "sleep_start": "22:45",
     "sleep_end": "05:10",
@@ -9,17 +9,17 @@
     "quality": null,
     "notes": "6.4h (night of 2026-12-12) — below the 7-9h target band."
   },
-  "workout_today": false,
-  "caffeine_shots": 2,
+  "workout_today": true,
+  "caffeine_shots": 4,
   "micros_sperm_priority": {
-    "zinc_mg": 3.4,
-    "selenium_mcg": 14,
-    "folate_mcg_dfe": 130,
-    "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 20,
-    "vitamin_d_iu": 0,
-    "vitamin_e_mg": 0,
-    "lycopene_mg": 8.8
+    "zinc_mg": 15.4,
+    "selenium_mcg": 109,
+    "folate_mcg_dfe": 310,
+    "omega3_epa_dha_mg": 1000,
+    "vitamin_c_mg": 80,
+    "vitamin_d_iu": 40,
+    "vitamin_e_mg": 5,
+    "lycopene_mg": 26.4
   },
   "status_note": "In progress. Slept 6.4h.",
   "items": [
@@ -77,7 +77,222 @@
       "carbs_g": 11.74,
       "fat_g": 0.6,
       "fiber_g": 3.6
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch — Roasted chicken thigh pieces",
+      "category": "food",
+      "qty": "~200 g cooked",
+      "kcal": 430,
+      "protein_g": 48,
+      "carbs_g": 0,
+      "fat_g": 26,
+      "fiber_g": 0,
+      "note": "estimated from photo.",
+      "time_approx": true
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch — Fried patty (falafel/kubbeh-style)",
+      "category": "food",
+      "qty": "1 (~50 g)",
+      "kcal": 140,
+      "protein_g": 4,
+      "carbs_g": 15,
+      "fat_g": 7,
+      "fiber_g": 2,
+      "note": "estimated from photo.",
+      "time_approx": true
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch — Roasted sweet potato",
+      "category": "food",
+      "qty": "~120 g",
+      "kcal": 110,
+      "protein_g": 2,
+      "carbs_g": 25,
+      "fat_g": 0.2,
+      "fiber_g": 4,
+      "note": "estimated from photo.",
+      "time_approx": true
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch — Avocado, diced",
+      "category": "food",
+      "qty": "~100 g",
+      "kcal": 160,
+      "protein_g": 2,
+      "carbs_g": 9,
+      "fat_g": 15,
+      "fiber_g": 7,
+      "note": "estimated from photo.",
+      "time_approx": true
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch — Glazed chicken thigh",
+      "category": "food",
+      "qty": "1 piece (~100 g)",
+      "kcal": 220,
+      "protein_g": 22,
+      "carbs_g": 4,
+      "fat_g": 13,
+      "fiber_g": 0,
+      "note": "estimated from photo.",
+      "time_approx": true
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch — Mushroom & chicken salad (light mayo)",
+      "category": "food",
+      "qty": "~120 g",
+      "kcal": 145,
+      "protein_g": 14,
+      "carbs_g": 4,
+      "fat_g": 8,
+      "fiber_g": 1.2,
+      "note": "same type as 2026-12-11.",
+      "time_approx": true
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch — Cherry tomatoes",
+      "category": "food",
+      "qty": "~20 pieces",
+      "kcal": 53,
+      "protein_g": 2.74,
+      "carbs_g": 11.74,
+      "fat_g": 0.6,
+      "fiber_g": 3.6,
+      "time_approx": true
+    },
+    {
+      "time": "13:00",
+      "name": "Espresso",
+      "category": "drink",
+      "qty": "1 shot",
+      "kcal": 3,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "14:30",
+      "name": "Omega-3 fish oil (EPA/DHA)",
+      "category": "supplement",
+      "qty": "1 serving",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "15:00",
+      "name": "Green apple",
+      "category": "food",
+      "qty": "1 (~180 g)",
+      "kcal": 95,
+      "protein_g": 0.5,
+      "carbs_g": 25,
+      "fat_g": 0.3,
+      "fiber_g": 4.4
+    },
+    {
+      "time": "16:00",
+      "name": "Espresso",
+      "category": "drink",
+      "qty": "1 shot",
+      "kcal": 3,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Angel PRO Pita",
+      "category": "food",
+      "qty": "2 units (125 g)",
+      "kcal": 251.2,
+      "protein_g": 25.8,
+      "carbs_g": 28.4,
+      "fat_g": 2.4,
+      "fiber_g": 7.4
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Yellow cheese 9%",
+      "category": "food",
+      "qty": "4 slices",
+      "kcal": 200,
+      "protein_g": 30,
+      "carbs_g": 0,
+      "fat_g": 9,
+      "fiber_g": 0
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Simfonia cheese spread",
+      "category": "food",
+      "qty": "40 g",
+      "kcal": 43.2,
+      "protein_g": 3.92,
+      "carbs_g": 1.84,
+      "fat_g": 2,
+      "fiber_g": 0
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Bulgarian cheese 5%",
+      "category": "food",
+      "qty": "50 g",
+      "kcal": 55,
+      "protein_g": 8,
+      "carbs_g": 0.5,
+      "fat_g": 2.5,
+      "fiber_g": 0
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Cherry tomatoes",
+      "category": "food",
+      "qty": "20 pieces",
+      "kcal": 53,
+      "protein_g": 2.74,
+      "carbs_g": 11.74,
+      "fat_g": 0.6,
+      "fiber_g": 3.6
+    },
+    {
+      "time": "20:00",
+      "name": "Lemon pie (no meringue) with pistachio base",
+      "category": "food",
+      "qty": "30 g",
+      "kcal": 110,
+      "protein_g": 1.8,
+      "carbs_g": 12,
+      "fat_g": 6,
+      "fiber_g": 0.5,
+      "note": "estimated."
+    },
+    {
+      "time": "22:00",
+      "name": "Creatine monohydrate",
+      "category": "supplement",
+      "qty": "5 g",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ],
-  "assumptions": []
+  "assumptions": [
+    "Lunch estimated from photo; time (~12:00) approximate."
+  ],
+  "steps": 8000
 }
