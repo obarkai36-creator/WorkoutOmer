@@ -2,18 +2,18 @@
   "_note": "Training sessions (manually mirrored from ../data.js) + a live report_snapshot computed by sync_training_snapshot.mjs from ../data.js + ../engine.js — run that script after editing data.js so this stays correlated with the workout dashboard.",
   "report_snapshot": {
     "report_date": "2026-12-14",
-    "latest_session": "Easy stationary bike (20:30) — 45 min, ~10 km, ~150 kcal per user ('lazy bike'). Recovery spin, not the planned Pull + quality run.",
-    "sessions_logged": 109,
-    "sessions_per_week": 3.8,
+    "latest_session": "Pull day (14:00), no run logged. Pull-Ups BW×3×5 (new PR). Low Row 79kg×3×12. Cable Face Pull 46kg×4×8 (new PR). Incline Hammer Curl 16kg each×3×10 (new PR). Low Pulley Bar Curl 46kg×4×8 (first logged). Cable External Rotation 9kg×4×4 each side (first logged). Cable Lateral Raise 9kg each arm×4×8 (new PR). Core: Hanging Knee Raise BW×4×9 (new PR). 5 new PRs + 2 new exercises.",
+    "sessions_logged": 110,
+    "sessions_per_week": 4,
     "typical_time": "afternoon",
     "aerobic_28d_km": 29.3,
     "aerobic_sessions_28d": 8,
     "avg_pace": "10:05/km",
     "avg_hr": 142,
-    "acwr": 0.96,
-    "recommended_next": "Pull day",
+    "acwr": 1.37,
+    "recommended_next": "Push day",
     "alerts": [
-      "Nothing acutely concerning. The notes below are housekeeping, not warnings."
+      "Load ratio 1.37 (sweet spot 0.8–1.3). Keep added volume under ~10% next week."
     ],
     "next_run": "Quality run 3.1 km @ 7:29/km"
   },
@@ -769,6 +769,14 @@
       "intensity": "light",
       "notes": "45 min, ~10 km, ~150 kcal, easy spin.",
       "_source": "manual log"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "Strength — Pull (PPL)",
+      "duration_min": 70,
+      "intensity": "moderate",
+      "notes": "Pull (14:00): 5 PRs + 2 new exercises; no quality run.",
+      "_source": "backlog"
     }
   ]
 }
