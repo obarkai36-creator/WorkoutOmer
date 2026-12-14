@@ -64,6 +64,13 @@
     whatever `intake/inbox/last_ingest.json` lists. Prompt + contract:
     `intake/inbox/README.md`.
 
+  - **Link backlog (added 2026-12-14):** when the user drops recipe links "for
+    later" (or says "backlog"), append them to `intake/recipes/BACKLOG.md` with
+    the date and any note — do NOT fetch or analyze them (token preservation).
+    Process a backlog item only when the user explicitly asks ("do backlog #N").
+    Reels are read via the user's computer (Remote Control → desktop app's
+    signed-in browser) when it's connected; never type their IG password.
+
 - If an upcoming action risks hitting a platform/tool limit (e.g. request size
   caps like the ~32MB upload limit, rate limits, context limits), flag it to
   the user *before* it causes a failure — don't let them discover it via an
