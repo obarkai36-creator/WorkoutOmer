@@ -1,7 +1,7 @@
 {
   "date": "2026-12-14",
   "day_number": 170,
-  "in_progress": true,
+  "in_progress": false,
   "sleep": {
     "sleep_start": "23:30",
     "sleep_end": "07:30",
@@ -12,12 +12,12 @@
   "workout_today": true,
   "caffeine_shots": 5,
   "micros_sperm_priority": {
-    "zinc_mg": 25.8,
-    "selenium_mcg": 220,
-    "folate_mcg_dfe": 220,
+    "zinc_mg": 28.8,
+    "selenium_mcg": 260,
+    "folate_mcg_dfe": 300,
     "omega3_epa_dha_mg": 5300,
     "vitamin_c_mg": 1070,
-    "vitamin_d_iu": 2800,
+    "vitamin_d_iu": 2820,
     "vitamin_e_mg": 137,
     "lycopene_mg": 0
   },
@@ -178,9 +178,33 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Mushroom soup",
+      "category": "food",
+      "qty": "2 bowls (~700 g)",
+      "kcal": 300,
+      "protein_g": 9,
+      "carbs_g": 30,
+      "fat_g": 15,
+      "fiber_g": 4,
+      "note": "estimated ~43 kcal/100g (home mushroom soup, some fat/cream)."
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Angel PRO Pita",
+      "category": "food",
+      "qty": "2 units (125 g)",
+      "kcal": 251.2,
+      "protein_g": 25.8,
+      "carbs_g": 28.4,
+      "fat_g": 2.4,
+      "fiber_g": 7.4
     }
   ],
   "assumptions": [
     "Logged from the backlog doc (evening batch 12-14). Catalina handful ~20 g; grapes ~100 g; salmon assumed cooked weight."
-  ]
+  ],
+  "steps": 2500
 }
