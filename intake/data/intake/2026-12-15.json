@@ -189,12 +189,36 @@
       "carbs_g": 2.35,
       "fat_g": 0.12,
       "fiber_g": 0.72
+    },
+    {
+      "time": "20:30",
+      "name": "Sticky toffee pudding with milk ice cream",
+      "category": "food",
+      "qty": "3 bites (~60 g)",
+      "kcal": 190,
+      "protein_g": 2,
+      "carbs_g": 28,
+      "fat_g": 8,
+      "fiber_g": 0.3,
+      "note": "estimated; part of the untracked multi-course dinner."
+    },
+    {
+      "time": "22:00",
+      "name": "Creatine monohydrate",
+      "category": "supplement",
+      "qty": "5 g",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0,
+      "note": "time not given (logged retro from backlog)."
     }
   ],
   "assumptions": [
     "Logged from the backlog doc (morning batch 12-15)."
   ],
   "exclude_from_monthly_macros": true,
-  "exclude_reason": "Dinner (19:00, multi-course fish/cheese/vegetables) not tracked per user; items through 15:30 stay on record.",
+  "exclude_reason": "Dinner (19:00, multi-course pasta/fish/cheese/vegetables) not tracked per user; items through 15:30 plus dessert stay on record.",
   "steps": 6000
 }
