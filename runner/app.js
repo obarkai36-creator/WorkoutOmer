@@ -99,8 +99,8 @@
         (loc, err) => {
           if (err) {
             const m = err.message || "";
-            $("gps").textContent = /disabled/i.test(m) ? "Phone Location is OFF — turn on Location in quick settings, then tap Pause/Resume"
-              : /denied/i.test(m) ? "Location not fully allowed — set Allow all the time + Use precise location (" + m + ")"
+            $("gps").textContent = /disabled/i.test(m) ? "Phone Location is OFF — turn on Location in quick settings, then Finish and Start again"
+              : /denied/i.test(m) ? "Location not fully allowed — set Allow all the time + Use precise location, then Finish and Start again (" + m + ")"
               : "GPS error: " + (m || err.code);
             return;
           }
