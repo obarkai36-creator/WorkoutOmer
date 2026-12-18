@@ -461,6 +461,14 @@ const SNAPSHOT = [
  * log real timestamps. Today's session time is set to this morning.
  */
 const WORKOUTS = [
+  // 2026-12-18 — Outdoor Walk auto-logged by Omer Runner
+  {
+    datetime: "2026-12-18T12:24", runId: "run-202612181224-10ix", note: "Walk — 0.11 km @ 10:31/km (Omer Runner, auto-logged) · ~6 kcal (net 5; ACSM walking, 0% grade, 82.1 kg)",
+    exercises: [
+      { name: "Outdoor Walk", distanceKm: 0.11, durationMin: 1.15, kcal: 6 },
+    ],
+  },
+
   // 17 Dec — Push (20:00), no run
   {
     datetime: "2026-12-17T20:00", note: "Push day (20:00), no run (long run next day). Low-to-High Cable Press 14kg each side×4×8 (new PR). Mid Cable Fly 18kg each side×4×9 (new PR). Standing Cable Chest Press 18kg each side×4×8 (first logged). Cable Lateral Raise 11kg each arm×4×8 (new PR). Cable Bar Pushdown 27kg×4×10 (home stack, first kg log). Seated Dips 104kg×3×8 (new PR). Cable Front Raise 18kg×4×8 (new PR). Single-Hand Triceps Extension 21kg each×4×5 (new PR). Core: Pallof Press 18kg×4×9 each side (new PR). 7 new PRs + 1 new exercise.",

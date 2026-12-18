@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T10:07:50.582Z",
+  "generatedAt": "2026-12-18T10:25:51.874Z",
   "nextRun": {
     "type": "Long run",
     "kind": "long",
@@ -18,10 +18,10 @@
     "notBefore": null,
     "why": [
       "10K plan · Base phase (until 2026-12-21) · goal 10K in 60-65 min (~6:00-6:30/km) by end of Feb 2027.",
-      "Scheduled with your Cardio day.",
+      "Next lift is Legs (no run); this run is for your Cardio day.",
       "1 runs in the last 7 days (weekly aerobic target 3); last run 5 km @ 6:38/km on 2026-12-11."
     ],
-    "liftingNext": "Cardio"
+    "liftingNext": "Legs"
   },
   "upcoming": [
     {
@@ -57,11 +57,20 @@
     "daysSinceLastRun": 7,
     "runsThisWeek": 1,
     "weeklyTarget": 3,
-    "km7": 15.8,
-    "km28": 26.5,
+    "km7": 15.9,
+    "km28": 26.7,
     "longest": 13.35
   },
   "recent": [
+    {
+      "date": "2026-12-18",
+      "name": "Outdoor Walk",
+      "km": 0.11,
+      "min": 1.15,
+      "pace": "10:27/km",
+      "kcal": 6,
+      "hr": null
+    },
     {
       "date": "2026-12-13",
       "name": "Stationary Bike",
@@ -159,15 +168,6 @@
       "min": 40.07,
       "pace": "3:09/km",
       "kcal": 1086,
-      "hr": null
-    },
-    {
-      "date": "2026-10-24",
-      "name": "Outdoor Walk",
-      "km": 5.6,
-      "min": 60,
-      "pace": "10:43/km",
-      "kcal": 312,
       "hr": null
     }
   ]
