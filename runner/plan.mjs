@@ -80,7 +80,18 @@ if (RP && P) {
   upcoming = ["easy", "quality", "long"].map(planFor);
   const order = Object.keys(P.days), recSec = a.recommendation.deload ? null : a.recommendation.section;
   let i = Math.max(0, order.indexOf(recSec));
-  for (let k = 0; k < order.length; k++, i = (i + 1) % order.length) if (P.days[order[i]].run) { kind = P.days[order[i]].run; break; }
+  // Kind of the most recent run session (aerobic-only = long; inside Push = easy; inside Pull = quality).
+  const lastRunW = a.workouts.find((w) => w.exercises.some((x) => RUNS.has(x.name)));
+  let lastKind = null;
+  if (lastRunW) {
+    const days = new Set(lastRunW.exercises.filter((x) => x.kind === "strength").map((x) => exDay[x.name]).filter(Boolean));
+    lastKind = days.size === 0 ? "long" : days.has("Push") ? "easy" : days.has("Pull") ? "quality" : null;
+  }
+  const justDone = lastRunW && now - lastRunW.t < 3 * DAY ? lastKind : null;   // don't repeat a run type done in the last 3 days
+  for (let k = 0; k < order.length; k++, i = (i + 1) % order.length) {
+    const rk = P.days[order[i]].run;
+    if (rk && rk !== justDone) { kind = rk; break; }
+  }
   const g = upcoming.find((u) => u.kind === kind);
   type = g.label; planText = g.text;
   lo = g.lo ?? pace + 0.3; hi = g.hi ?? pace + 0.7; p = (lo + hi) / 2;
