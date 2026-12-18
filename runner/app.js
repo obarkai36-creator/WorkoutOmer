@@ -97,7 +97,13 @@
       BG.addWatcher({ backgroundTitle: "Omer Runner is tracking", backgroundMessage: "Recording your " + type + ". Tap to open.",
                       requestPermissions: true, stale: false, distanceFilter: 2 },
         (loc, err) => {
-          if (err) { $("gps").textContent = err.code === "NOT_AUTHORIZED" ? "Location permission denied — allow it in phone Settings" : "GPS error: " + err.message; return; }
+          if (err) {
+            const m = err.message || "";
+            $("gps").textContent = /disabled/i.test(m) ? "Phone Location is OFF — turn on Location in quick settings, then tap Pause/Resume"
+              : /denied/i.test(m) ? "Location not fully allowed — set Allow all the time + Use precise location (" + m + ")"
+              : "GPS error: " + (m || err.code);
+            return;
+          }
           if (loc) onPos({ coords: { latitude: loc.latitude, longitude: loc.longitude, accuracy: loc.accuracy, altitude: loc.altitude, altitudeAccuracy: loc.altitudeAccuracy }, timestamp: loc.time || Date.now() });
         }).then((id) => (bgWatcher = id));
       return true;
