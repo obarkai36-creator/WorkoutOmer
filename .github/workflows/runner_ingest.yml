@@ -40,9 +40,19 @@ jobs:
           node intake/sync_training_snapshot.mjs > /dev/null
           node runner/plan.mjs
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild site data (so the run shows on the site)
+        run: |
+          cd intake
+          node export_training_state.mjs > /dev/null
+          python3 export_site_data.py > /dev/null
+
       - name: Commit
         run: |
-          git add data.js intake/data/metrics/workouts.json runner/ingested.json runner/plan.json
+          git add data.js intake/data/metrics/ runner/ingested.json runner/plan.json docs/data/
           git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
           git config user.name "omer-runner-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
