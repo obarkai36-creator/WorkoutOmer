@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-18T10:25:51.874Z",
+  "generatedAt": "2026-12-18T11:04:24.258Z",
   "nextRun": {
-    "type": "Long run",
-    "kind": "long",
-    "planText": "Long run outdoors, easy 6:40-7:00/km: 5.5 km next, +0.5 km/week (5 km continuous done 12-11). Walk breaks OK; stop if the right shin hurts (>3/10)",
-    "goalText": "5.5 km @ 6:50/km",
-    "durationGoalMin": null,
-    "distanceKm": 5.5,
-    "targetPaceMinKm": 6.83,
+    "type": "Baseline · Easy run",
+    "kind": "easy",
+    "planText": "BASELINE: 30 min continuous at conversational pace (~7:00-7:30/km); walk only if needed — log distance + any walk breaks",
+    "goalText": "30 min (~4.1 km) @ 7:15/km",
+    "durationGoalMin": 30,
+    "distanceKm": 4.1,
+    "targetPaceMinKm": 7.25,
     "paceRange": [
-      6.67,
-      7
+      7,
+      7.5
     ],
-    "targetPace": "6:50/km",
-    "paceRangeText": "6:40–7:00/km",
+    "targetPace": "7:15/km",
+    "paceRangeText": "7:00–7:30/km",
     "hrCap": 148,
     "notBefore": null,
     "why": [
       "10K plan · Base phase (until 2026-12-21) · goal 10K in 60-65 min (~6:00-6:30/km) by end of Feb 2027.",
-      "Next lift is Legs (no run); this run is for your Cardio day.",
-      "1 runs in the last 7 days (weekly aerobic target 3); last run 5 km @ 6:38/km on 2026-12-11."
+      "Next lift is Legs (no run); this run is for your Push day.",
+      "2 runs in the last 7 days (weekly aerobic target 3); last run 5.51 km @ 6:40/km on 2026-12-18."
     ],
     "liftingNext": "Legs"
   },
@@ -52,16 +52,25 @@
     "goal": "10K in 60-65 min (~6:00-6:30/km) by end of Feb 2027"
   },
   "stats": {
-    "typicalRunKm": 3.1,
+    "typicalRunKm": 3.4,
     "medianPace": "6:59/km",
-    "daysSinceLastRun": 7,
-    "runsThisWeek": 1,
+    "daysSinceLastRun": 0,
+    "runsThisWeek": 2,
     "weeklyTarget": 3,
-    "km7": 15.9,
-    "km28": 26.7,
+    "km7": 21.4,
+    "km28": 32.2,
     "longest": 13.35
   },
   "recent": [
+    {
+      "date": "2026-12-18",
+      "name": "Outdoor Run",
+      "km": 5.51,
+      "min": 36.72,
+      "pace": "6:40/km",
+      "kcal": 552,
+      "hr": null
+    },
     {
       "date": "2026-12-18",
       "name": "Outdoor Walk",
@@ -159,15 +168,6 @@
       "min": 63.92,
       "pace": "12:58/km",
       "kcal": 545,
-      "hr": null
-    },
-    {
-      "date": "2026-11-03",
-      "name": "Stationary Bike",
-      "km": 12.71,
-      "min": 40.07,
-      "pace": "3:09/km",
-      "kcal": 1086,
       "hr": null
     }
   ]
