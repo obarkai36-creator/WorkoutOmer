@@ -1,5 +1,5 @@
 {
-  "now": 1797592574555,
+  "now": 1797616388548,
   "workouts": [
     {
       "datetime": "2026-12-18T12:27",
@@ -12901,15 +12901,15 @@
       "key": "chest",
       "label": "Chest",
       "section": "Chest",
-      "pct": 45,
-      "readyInHours": 24.5,
+      "pct": 40,
+      "readyInHours": 17.9,
       "ready": false
     },
     "back": {
       "key": "back",
       "label": "Back",
       "section": "Back",
-      "pct": 8,
+      "pct": 7,
       "readyInHours": 0,
       "ready": true
     },
@@ -12917,7 +12917,7 @@
       "key": "shoulders",
       "label": "Shoulders",
       "section": "Shoulders",
-      "pct": 25,
+      "pct": 21,
       "readyInHours": 0,
       "ready": true
     },
@@ -12925,7 +12925,7 @@
       "key": "biceps",
       "label": "Biceps",
       "section": "Arms",
-      "pct": 8,
+      "pct": 7,
       "readyInHours": 0,
       "ready": true
     },
@@ -12933,8 +12933,8 @@
       "key": "triceps",
       "label": "Triceps",
       "section": "Arms",
-      "pct": 52,
-      "readyInHours": 22,
+      "pct": 44,
+      "readyInHours": 15.4,
       "ready": false
     },
     "forearms": {
@@ -12965,7 +12965,7 @@
       "key": "glutes",
       "label": "Glutes",
       "section": "Legs",
-      "pct": 6,
+      "pct": 5,
       "readyInHours": 0,
       "ready": true
     },
@@ -12973,7 +12973,7 @@
       "key": "adductors",
       "label": "Adductors",
       "section": "Legs",
-      "pct": 1,
+      "pct": 0,
       "readyInHours": 0,
       "ready": true
     },
@@ -12981,7 +12981,7 @@
       "key": "calves",
       "label": "Calves",
       "section": "Legs",
-      "pct": 3,
+      "pct": 2,
       "readyInHours": 0,
       "ready": true
     },
@@ -12989,7 +12989,7 @@
       "key": "core",
       "label": "Core",
       "section": "Core",
-      "pct": 4,
+      "pct": 3,
       "readyInHours": 0,
       "ready": true
     },
@@ -12997,37 +12997,37 @@
       "key": "cardio",
       "label": "Cardio",
       "section": "Cardio",
-      "pct": 44,
-      "readyInHours": 11.2,
+      "pct": 36,
+      "readyInHours": 5.7,
       "ready": false
     }
   },
   "sections": {
     "Chest": {
       "section": "Chest",
-      "pct": 45,
-      "readyInHours": 24.5,
+      "pct": 40,
+      "readyInHours": 17.9,
       "muscles": [
         {
           "key": "chest",
           "label": "Chest",
           "section": "Chest",
-          "pct": 45,
-          "readyInHours": 24.5,
+          "pct": 40,
+          "readyInHours": 17.9,
           "ready": false
         }
       ]
     },
     "Back": {
       "section": "Back",
-      "pct": 8,
+      "pct": 7,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "back",
           "label": "Back",
           "section": "Back",
-          "pct": 8,
+          "pct": 7,
           "readyInHours": 0,
           "ready": true
         }
@@ -13035,14 +13035,14 @@
     },
     "Shoulders": {
       "section": "Shoulders",
-      "pct": 25,
+      "pct": 21,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
-          "pct": 25,
+          "pct": 21,
           "readyInHours": 0,
           "ready": true
         }
@@ -13050,22 +13050,22 @@
     },
     "Arms": {
       "section": "Arms",
-      "pct": 20,
-      "readyInHours": 22,
+      "pct": 17,
+      "readyInHours": 15.4,
       "muscles": [
         {
           "key": "triceps",
           "label": "Triceps",
           "section": "Arms",
-          "pct": 52,
-          "readyInHours": 22,
+          "pct": 44,
+          "readyInHours": 15.4,
           "ready": false
         },
         {
           "key": "biceps",
           "label": "Biceps",
           "section": "Arms",
-          "pct": 8,
+          "pct": 7,
           "readyInHours": 0,
           "ready": true
         },
@@ -13088,7 +13088,7 @@
           "key": "glutes",
           "label": "Glutes",
           "section": "Legs",
-          "pct": 6,
+          "pct": 5,
           "readyInHours": 0,
           "ready": true
         },
@@ -13112,7 +13112,7 @@
           "key": "calves",
           "label": "Calves",
           "section": "Legs",
-          "pct": 3,
+          "pct": 2,
           "readyInHours": 0,
           "ready": true
         },
@@ -13120,7 +13120,7 @@
           "key": "adductors",
           "label": "Adductors",
           "section": "Legs",
-          "pct": 1,
+          "pct": 0,
           "readyInHours": 0,
           "ready": true
         }
@@ -13128,14 +13128,14 @@
     },
     "Core": {
       "section": "Core",
-      "pct": 4,
+      "pct": 3,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "core",
           "label": "Core",
           "section": "Core",
-          "pct": 4,
+          "pct": 3,
           "readyInHours": 0,
           "ready": true
         }
@@ -13143,15 +13143,15 @@
     },
     "Cardio": {
       "section": "Cardio",
-      "pct": 44,
-      "readyInHours": 11.2,
+      "pct": 36,
+      "readyInHours": 5.7,
       "muscles": [
         {
           "key": "cardio",
           "label": "Cardio",
           "section": "Cardio",
-          "pct": 44,
-          "readyInHours": 11.2,
+          "pct": 36,
+          "readyInHours": 5.7,
           "ready": false
         }
       ]
@@ -14919,8 +14919,8 @@
       },
       {
         "label": "This wk",
-        "stress": 672,
-        "sessions": 4,
+        "stress": 717,
+        "sessions": 5,
         "acwr": 0.99
       }
     ],
@@ -14936,9 +14936,9 @@
     "fatigue": 3,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-18T11:16:14.555Z",
+    "readyAt": "2026-12-18T17:53:08.548Z",
     "neverLogged": false,
-    "daysSince": 6.1,
+    "daysSince": 6.4,
     "suggestedExercises": [
       {
         "name": "Hack Squat",
@@ -15194,25 +15194,25 @@
         "section": "Legs",
         "fatigue": 3,
         "readyInHours": 0,
-        "daysSince": 6.1
+        "daysSince": 6.4
       },
       {
         "section": "Pull",
-        "fatigue": 8,
+        "fatigue": 7,
         "readyInHours": 0,
-        "daysSince": 3.9
+        "daysSince": 4.2
       },
       {
         "section": "Cardio",
         "fatigue": 0,
         "readyInHours": 0,
-        "daysSince": 0
+        "daysSince": 0.2
       },
       {
         "section": "Push",
-        "fatigue": 45,
-        "readyInHours": 24.5,
-        "daysSince": 0.6
+        "fatigue": 40,
+        "readyInHours": 17.9,
+        "daysSince": 0.9
       }
     ],
     "suggestedCount": 7,
@@ -15220,7 +15220,7 @@
     "typicalSessionSize": 6,
     "aerobicLast7": 2,
     "aerobicTarget": 3,
-    "daysSinceAerobic": 0
+    "daysSinceAerobic": 0.2
   },
   "alerts": [
     {
@@ -15249,7 +15249,7 @@
       24,
       26
     ],
-    "daysSinceLast": 0,
+    "daysSinceLast": 0.2,
     "total": 112
   },
   "relstrength": {
@@ -15316,7 +15316,7 @@
       "Z5": 0
     },
     "maxHr": 190,
-    "daysSinceLast": 0,
+    "daysSinceLast": 0.2,
     "recent": [
       {
         "t": 1797596820000,
