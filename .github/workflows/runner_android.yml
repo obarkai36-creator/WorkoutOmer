@@ -46,8 +46,18 @@ jobs:
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
-          cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug
+          KS="$PWD/debug.keystore"
+          cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug \
+            -Pandroid.injected.signing.store.file="$KS" -Pandroid.injected.signing.store.password=android \
+            -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android
           cp app/build/outputs/apk/debug/app-debug.apk ../omer-runner.apk
+
+      - name: Verify signing key (must match the installed app, or Android refuses the update)
+        run: |
+          SIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          "$SIGNER" verify --print-certs omer-runner.apk | tee /tmp/certs.txt
+          grep -qi "SHA-256 digest: 980fad985f6bbb7e7ff33f8e8bb5df79f608f50db3ffeb3ba82ad7d81a35a14b" /tmp/certs.txt \
+            || { echo "::error::APK signed with the wrong key — refusing to publish"; exit 1; }
 
       - uses: actions/upload-artifact@v4
         with: { name: omer-runner-apk, path: runner/native/omer-runner.apk }

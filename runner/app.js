@@ -49,12 +49,15 @@
              last: null, lastAlt: null, recent: [], splits: [], splitStartMs: 0 };
   }
   const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-  const BG = isNative ? window.Capacitor.Plugins.BackgroundGeolocation : null;
+  // Native plugins must be registered through @capacitor/core (www/capacitor.js); Capacitor.Plugins alone is empty.
+  const reg = (n) => { try { return window.Capacitor.registerPlugin(n); } catch { return null; } };
+  const BG = isNative ? reg("BackgroundGeolocation") : null;
+  const LN = isNative ? reg("LocalNotifications") : null;
   let bgWatcher = null;
 
   function onPos(p) {
     const { latitude: lat, longitude: lon, accuracy, altitude, altitudeAccuracy } = p.coords;
-    $("gps").textContent = `GPS ±${Math.round(accuracy)} m`;
+    $("gps").textContent = `${BG ? "Background GPS" : "GPS"} ±${Math.round(accuracy)} m`;
     if (state !== "running" || accuracy > MAX_ACC_M) return;
     const pt = { lat, lon, t: p.timestamp };
     if (s.last) {
@@ -93,7 +96,7 @@
 
   function startWatch() {
     if (BG) {   // native app
-      window.Capacitor.Plugins.LocalNotifications?.requestPermissions?.().catch(() => {}); // Android 13+: show the tracking notification: foreground service keeps GPS alive with the screen off / app in background
+      LN?.requestPermissions?.().catch(() => {}); // Android 13+: show the tracking notification: foreground service keeps GPS alive with the screen off / app in background
       BG.addWatcher({ backgroundTitle: "Omer Runner is tracking", backgroundMessage: "Recording your " + type + ". Tap to open.",
                       requestPermissions: true, stale: false, distanceFilter: 2 },
         (loc, err) => {
@@ -106,8 +109,10 @@
           }
           if (loc) onPos({ coords: { latitude: loc.latitude, longitude: loc.longitude, accuracy: loc.accuracy, altitude: loc.altitude, altitudeAccuracy: loc.altitudeAccuracy }, timestamp: loc.time || Date.now() });
         }).then((id) => (bgWatcher = id));
+      $("gps").textContent = "Background GPS on — waiting for fix…";
       return true;
     }
+    if (isNative) $("gps").textContent = "⚠ Background GPS unavailable — screen must stay on";
     if (!("geolocation" in navigator)) { alert("This browser has no GPS access."); return false; }
     watchId = navigator.geolocation.watchPosition(onPos,
       (e) => { $("gps").textContent = e.code === 1 ? "Location permission denied — enable it in Settings" : "GPS error: " + e.message; },
