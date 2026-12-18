@@ -1,19 +1,18 @@
 {
   "_note": "Training sessions (manually mirrored from ../data.js) + a live report_snapshot computed by sync_training_snapshot.mjs from ../data.js + ../engine.js — run that script after editing data.js so this stays correlated with the workout dashboard.",
   "report_snapshot": {
-    "report_date": "2026-12-17",
-    "latest_session": "Pull day (14:00), no run logged. Pull-Ups BW×3×5 (new PR). Low Row 79kg×3×12. Cable Face Pull 46kg×4×8 (new PR). Incline Hammer Curl 16kg each×3×10 (new PR). Low Pulley Bar Curl 46kg×4×8 (first logged). Cable External Rotation 9kg×4×4 each side (first logged). Cable Lateral Raise 9kg each arm×4×8 (new PR). Core: Hanging Knee Raise BW×4×9 (new PR). 5 new PRs + 2 new exercises.",
-    "sessions_logged": 110,
+    "report_date": "2026-12-18",
+    "latest_session": "Push day (20:00), no run (long run next day). Low-to-High Cable Press 14kg each side×4×8 (new PR). Mid Cable Fly 18kg each side×4×9 (new PR). Standing Cable Chest Press 18kg each side×4×8 (first logged). Cable Lateral Raise 11kg each arm×4×8 (new PR). Cable Bar Pushdown 27kg×4×10 (home stack, first kg log). Seated Dips 104kg×3×8 (new PR). Cable Front Raise 18kg×4×8 (new PR). Single-Hand Triceps Extension 21kg each×4×5 (new PR). Core: Pallof Press 18kg×4×9 each side (new PR). 7 new PRs + 1 new exercise.",
+    "sessions_logged": 111,
     "sessions_per_week": 3.8,
     "typical_time": "afternoon",
-    "aerobic_28d_km": 29.3,
-    "aerobic_sessions_28d": 8,
+    "aerobic_28d_km": 26.5,
+    "aerobic_sessions_28d": 7,
     "avg_pace": "10:05/km",
     "avg_hr": 142,
-    "acwr": 0.72,
-    "recommended_next": "Push day",
+    "acwr": 0.89,
+    "recommended_next": "Cardio day",
     "alerts": [
-      "Load ratio 0.72 (<0.8). A normal training week will bring this back up.",
       "Nothing acutely concerning. The notes below are housekeeping, not warnings."
     ],
     "next_run": "Baseline · Easy run 30 min (~4.1 km) @ 7:15/km"
@@ -777,6 +776,14 @@
       "duration_min": 70,
       "intensity": "moderate",
       "notes": "Pull (14:00): 5 PRs + 2 new exercises; no quality run.",
+      "_source": "backlog"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "Strength — Push (PPL)",
+      "duration_min": 75,
+      "intensity": "moderate",
+      "notes": "Push (20:00): 7 PRs + Standing Cable Chest Press first logged; no run.",
       "_source": "backlog"
     }
   ]

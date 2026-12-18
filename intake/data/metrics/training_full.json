@@ -1,6 +1,275 @@
 {
-  "now": 1797529963607,
+  "now": 1797573224028,
   "workouts": [
+    {
+      "datetime": "2026-12-17T20:00",
+      "note": "Push day (20:00), no run (long run next day). Low-to-High Cable Press 14kg each side×4×8 (new PR). Mid Cable Fly 18kg each side×4×9 (new PR). Standing Cable Chest Press 18kg each side×4×8 (first logged). Cable Lateral Raise 11kg each arm×4×8 (new PR). Cable Bar Pushdown 27kg×4×10 (home stack, first kg log). Seated Dips 104kg×3×8 (new PR). Cable Front Raise 18kg×4×8 (new PR). Single-Hand Triceps Extension 21kg each×4×5 (new PR). Core: Pallof Press 18kg×4×9 each side (new PR). 7 new PRs + 1 new exercise.",
+      "exercises": [
+        {
+          "name": "Low-to-High Cable Press",
+          "sets": [
+            {
+              "reps": 8,
+              "weight": 28
+            },
+            {
+              "reps": 8,
+              "weight": 28
+            },
+            {
+              "reps": 8,
+              "weight": 28
+            },
+            {
+              "reps": 8,
+              "weight": 28
+            }
+          ],
+          "load": 896,
+          "top1RM": 35.46666666666667,
+          "topWeight": 28,
+          "muscles": {
+            "chest": 896,
+            "shoulders": 358.40000000000003,
+            "triceps": 358.40000000000003
+          },
+          "kind": "strength"
+        },
+        {
+          "name": "Mid Cable Fly",
+          "sets": [
+            {
+              "reps": 9,
+              "weight": 36
+            },
+            {
+              "reps": 9,
+              "weight": 36
+            },
+            {
+              "reps": 9,
+              "weight": 36
+            },
+            {
+              "reps": 9,
+              "weight": 36
+            }
+          ],
+          "load": 1296,
+          "top1RM": 46.800000000000004,
+          "topWeight": 36,
+          "muscles": {
+            "chest": 1296,
+            "shoulders": 259.2
+          },
+          "kind": "strength"
+        },
+        {
+          "name": "Standing Cable Chest Press",
+          "sets": [
+            {
+              "reps": 8,
+              "weight": 36
+            },
+            {
+              "reps": 8,
+              "weight": 36
+            },
+            {
+              "reps": 8,
+              "weight": 36
+            },
+            {
+              "reps": 8,
+              "weight": 36
+            }
+          ],
+          "load": 1152,
+          "top1RM": 45.599999999999994,
+          "topWeight": 36,
+          "muscles": {
+            "chest": 1152,
+            "triceps": 460.8,
+            "shoulders": 345.59999999999997
+          },
+          "kind": "strength"
+        },
+        {
+          "name": "Cable Lateral Raise",
+          "sets": [
+            {
+              "reps": 8,
+              "weight": 11
+            },
+            {
+              "reps": 8,
+              "weight": 11
+            },
+            {
+              "reps": 8,
+              "weight": 11
+            },
+            {
+              "reps": 8,
+              "weight": 11
+            }
+          ],
+          "load": 352,
+          "top1RM": 13.933333333333334,
+          "topWeight": 11,
+          "muscles": {
+            "shoulders": 352
+          },
+          "kind": "strength"
+        },
+        {
+          "name": "Cable Bar Pushdown",
+          "sets": [
+            {
+              "reps": 10,
+              "weight": 27
+            },
+            {
+              "reps": 10,
+              "weight": 27
+            },
+            {
+              "reps": 10,
+              "weight": 27
+            },
+            {
+              "reps": 10,
+              "weight": 27
+            }
+          ],
+          "load": 1080,
+          "top1RM": 36,
+          "topWeight": 27,
+          "muscles": {
+            "triceps": 1080
+          },
+          "kind": "strength"
+        },
+        {
+          "name": "Seated Dips",
+          "sets": [
+            {
+              "reps": 8,
+              "weight": 104
+            },
+            {
+              "reps": 8,
+              "weight": 104
+            },
+            {
+              "reps": 8,
+              "weight": 104
+            }
+          ],
+          "load": 2496,
+          "top1RM": 131.73333333333332,
+          "topWeight": 104,
+          "muscles": {
+            "triceps": 2496,
+            "chest": 998.4000000000001,
+            "shoulders": 748.8
+          },
+          "kind": "strength"
+        },
+        {
+          "name": "Cable Front Raise",
+          "sets": [
+            {
+              "reps": 8,
+              "weight": 18
+            },
+            {
+              "reps": 8,
+              "weight": 18
+            },
+            {
+              "reps": 8,
+              "weight": 18
+            },
+            {
+              "reps": 8,
+              "weight": 18
+            }
+          ],
+          "load": 576,
+          "top1RM": 22.799999999999997,
+          "topWeight": 18,
+          "muscles": {
+            "shoulders": 576
+          },
+          "kind": "strength"
+        },
+        {
+          "name": "Single-Hand DB Triceps Extension",
+          "sets": [
+            {
+              "reps": 5,
+              "weight": 21
+            },
+            {
+              "reps": 5,
+              "weight": 21
+            },
+            {
+              "reps": 5,
+              "weight": 21
+            },
+            {
+              "reps": 5,
+              "weight": 21
+            }
+          ],
+          "load": 420,
+          "top1RM": 24.5,
+          "topWeight": 21,
+          "muscles": {
+            "triceps": 420
+          },
+          "kind": "strength"
+        },
+        {
+          "name": "Pallof Press",
+          "sets": [
+            {
+              "reps": 9,
+              "weight": 18
+            },
+            {
+              "reps": 9,
+              "weight": 18
+            },
+            {
+              "reps": 9,
+              "weight": 18
+            },
+            {
+              "reps": 9,
+              "weight": 18
+            }
+          ],
+          "load": 648,
+          "top1RM": 23.400000000000002,
+          "topWeight": 18,
+          "muscles": {
+            "core": 648
+          },
+          "kind": "strength"
+        }
+      ],
+      "t": 1797537600000,
+      "muscleLoad": {
+        "chest": 4342.4,
+        "shoulders": 2640,
+        "triceps": 4815.2,
+        "core": 648
+      },
+      "isAerobic": false
+    },
     {
       "datetime": "2026-12-14T14:00",
       "note": "Pull day (14:00), no run logged. Pull-Ups BW×3×5 (new PR). Low Row 79kg×3×12. Cable Face Pull 46kg×4×8 (new PR). Incline Hammer Curl 16kg each×3×10 (new PR). Low Pulley Bar Curl 46kg×4×8 (first logged). Cable External Rotation 9kg×4×4 each side (first logged). Cable Lateral Raise 9kg each arm×4×8 (new PR). Core: Hanging Knee Raise BW×4×9 (new PR). 5 new PRs + 2 new exercises.",
@@ -12602,15 +12871,15 @@
       "key": "chest",
       "label": "Chest",
       "section": "Chest",
-      "pct": 4,
-      "readyInHours": 0,
-      "ready": true
+      "pct": 49,
+      "readyInHours": 29.9,
+      "ready": false
     },
     "back": {
       "key": "back",
       "label": "Back",
       "section": "Back",
-      "pct": 10,
+      "pct": 8,
       "readyInHours": 0,
       "ready": true
     },
@@ -12618,7 +12887,7 @@
       "key": "shoulders",
       "label": "Shoulders",
       "section": "Shoulders",
-      "pct": 4,
+      "pct": 28,
       "readyInHours": 0,
       "ready": true
     },
@@ -12626,7 +12895,7 @@
       "key": "biceps",
       "label": "Biceps",
       "section": "Arms",
-      "pct": 13,
+      "pct": 9,
       "readyInHours": 0,
       "ready": true
     },
@@ -12634,9 +12903,9 @@
       "key": "triceps",
       "label": "Triceps",
       "section": "Arms",
-      "pct": 2,
-      "readyInHours": 0,
-      "ready": true
+      "pct": 60,
+      "readyInHours": 27.4,
+      "ready": false
     },
     "forearms": {
       "key": "forearms",
@@ -12650,7 +12919,7 @@
       "key": "quads",
       "label": "Quads",
       "section": "Legs",
-      "pct": 5,
+      "pct": 4,
       "readyInHours": 0,
       "ready": true
     },
@@ -12658,7 +12927,7 @@
       "key": "hamstrings",
       "label": "Hamstrings",
       "section": "Legs",
-      "pct": 4,
+      "pct": 3,
       "readyInHours": 0,
       "ready": true
     },
@@ -12666,7 +12935,7 @@
       "key": "glutes",
       "label": "Glutes",
       "section": "Legs",
-      "pct": 8,
+      "pct": 6,
       "readyInHours": 0,
       "ready": true
     },
@@ -12690,7 +12959,7 @@
       "key": "core",
       "label": "Core",
       "section": "Core",
-      "pct": 4,
+      "pct": 5,
       "readyInHours": 0,
       "ready": true
     },
@@ -12698,7 +12967,7 @@
       "key": "cardio",
       "label": "Cardio",
       "section": "Cardio",
-      "pct": 3,
+      "pct": 2,
       "readyInHours": 0,
       "ready": true
     }
@@ -12706,29 +12975,29 @@
   "sections": {
     "Chest": {
       "section": "Chest",
-      "pct": 4,
-      "readyInHours": 0,
+      "pct": 49,
+      "readyInHours": 29.9,
       "muscles": [
         {
           "key": "chest",
           "label": "Chest",
           "section": "Chest",
-          "pct": 4,
-          "readyInHours": 0,
-          "ready": true
+          "pct": 49,
+          "readyInHours": 29.9,
+          "ready": false
         }
       ]
     },
     "Back": {
       "section": "Back",
-      "pct": 10,
+      "pct": 8,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "back",
           "label": "Back",
           "section": "Back",
-          "pct": 10,
+          "pct": 8,
           "readyInHours": 0,
           "ready": true
         }
@@ -12736,14 +13005,14 @@
     },
     "Shoulders": {
       "section": "Shoulders",
-      "pct": 4,
+      "pct": 28,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
-          "pct": 4,
+          "pct": 28,
           "readyInHours": 0,
           "ready": true
         }
@@ -12751,22 +13020,22 @@
     },
     "Arms": {
       "section": "Arms",
-      "pct": 5,
-      "readyInHours": 0,
+      "pct": 23,
+      "readyInHours": 27.4,
       "muscles": [
-        {
-          "key": "biceps",
-          "label": "Biceps",
-          "section": "Arms",
-          "pct": 13,
-          "readyInHours": 0,
-          "ready": true
-        },
         {
           "key": "triceps",
           "label": "Triceps",
           "section": "Arms",
-          "pct": 2,
+          "pct": 60,
+          "readyInHours": 27.4,
+          "ready": false
+        },
+        {
+          "key": "biceps",
+          "label": "Biceps",
+          "section": "Arms",
+          "pct": 9,
           "readyInHours": 0,
           "ready": true
         },
@@ -12782,14 +13051,14 @@
     },
     "Legs": {
       "section": "Legs",
-      "pct": 4,
+      "pct": 3,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "glutes",
           "label": "Glutes",
           "section": "Legs",
-          "pct": 8,
+          "pct": 6,
           "readyInHours": 0,
           "ready": true
         },
@@ -12797,7 +13066,7 @@
           "key": "quads",
           "label": "Quads",
           "section": "Legs",
-          "pct": 5,
+          "pct": 4,
           "readyInHours": 0,
           "ready": true
         },
@@ -12805,7 +13074,7 @@
           "key": "hamstrings",
           "label": "Hamstrings",
           "section": "Legs",
-          "pct": 4,
+          "pct": 3,
           "readyInHours": 0,
           "ready": true
         },
@@ -12829,14 +13098,14 @@
     },
     "Core": {
       "section": "Core",
-      "pct": 4,
+      "pct": 5,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "core",
           "label": "Core",
           "section": "Core",
-          "pct": 4,
+          "pct": 5,
           "readyInHours": 0,
           "ready": true
         }
@@ -12844,14 +13113,14 @@
     },
     "Cardio": {
       "section": "Cardio",
-      "pct": 3,
+      "pct": 2,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "cardio",
           "label": "Cardio",
           "section": "Cardio",
-          "pct": 3,
+          "pct": 2,
           "readyInHours": 0,
           "ready": true
         }
@@ -13096,36 +13365,15 @@
         "inToday": false
       },
       {
-        "name": "Low-to-High Cable Press",
+        "name": "Standing Cable Chest Press",
         "section": "Chest",
         "iso": false,
         "muscles": [
           "chest",
-          "shoulders",
-          "triceps"
-        ],
-        "latestText": "11kg each side × 4×9 (home stack)",
-        "bestText": "12.5kg each side × 4×8",
-        "latestVol": 792,
-        "bestVol": 800,
-        "pct": 90,
-        "latest1RM": 28.6,
-        "best1RM": 31.7,
-        "metric": "1RM",
-        "isPR": false,
-        "belowPR": true,
-        "gap": 3,
-        "inToday": false
-      },
-      {
-        "name": "Mid Cable Fly",
-        "section": "Chest",
-        "iso": false,
-        "muscles": [
-          "chest",
+          "triceps",
           "shoulders"
         ],
-        "latestText": "18kg each side × 4×8 (new PR, home stack)",
+        "latestText": "18kg each side × 4×8 (first logged)",
         "bestText": "18kg each side × 4×8",
         "latestVol": 1152,
         "bestVol": 1152,
@@ -13136,7 +13384,50 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": false
+        "inToday": true
+      },
+      {
+        "name": "Low-to-High Cable Press",
+        "section": "Chest",
+        "iso": false,
+        "muscles": [
+          "chest",
+          "shoulders",
+          "triceps"
+        ],
+        "latestText": "14kg each side × 4×8 (new PR)",
+        "bestText": "14kg each side × 4×8",
+        "latestVol": 896,
+        "bestVol": 896,
+        "pct": 100,
+        "latest1RM": 35.5,
+        "best1RM": 35.5,
+        "metric": "1RM",
+        "isPR": true,
+        "belowPR": false,
+        "gap": 0,
+        "inToday": true
+      },
+      {
+        "name": "Mid Cable Fly",
+        "section": "Chest",
+        "iso": false,
+        "muscles": [
+          "chest",
+          "shoulders"
+        ],
+        "latestText": "18kg each side × 4×9 (new PR)",
+        "bestText": "18kg each side × 4×9",
+        "latestVol": 1296,
+        "bestVol": 1296,
+        "pct": 100,
+        "latest1RM": 46.8,
+        "best1RM": 46.8,
+        "metric": "1RM",
+        "isPR": true,
+        "belowPR": false,
+        "gap": 0,
+        "inToday": true
       },
       {
         "name": "Machine Incline Press",
@@ -13203,7 +13494,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Low Row",
@@ -13224,7 +13515,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Row Machine",
@@ -13538,7 +13829,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Cable Face Pull",
@@ -13559,7 +13850,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Cable Shoulder Press",
@@ -13589,13 +13880,13 @@
         "muscles": [
           "shoulders"
         ],
-        "latestText": "9kg each arm × 4×8 (new PR)",
-        "bestText": "9kg each arm × 4×8",
-        "latestVol": 288,
-        "bestVol": 288,
+        "latestText": "11kg each arm × 4×8 (new PR)",
+        "bestText": "11kg each arm × 4×8",
+        "latestVol": 352,
+        "bestVol": 352,
         "pct": 100,
-        "latest1RM": 11.4,
-        "best1RM": 11.4,
+        "latest1RM": 13.9,
+        "best1RM": 13.9,
         "metric": "1RM",
         "isPR": true,
         "belowPR": false,
@@ -13609,18 +13900,18 @@
         "muscles": [
           "shoulders"
         ],
-        "latestText": "16kg × 4×8 (new PR)",
-        "bestText": "16kg × 4×8",
-        "latestVol": 512,
-        "bestVol": 512,
+        "latestText": "18kg × 4×8 (new PR)",
+        "bestText": "18kg × 4×8",
+        "latestVol": 576,
+        "bestVol": 576,
         "pct": 100,
-        "latest1RM": 20.3,
-        "best1RM": 20.3,
+        "latest1RM": 22.8,
+        "best1RM": 22.8,
         "metric": "1RM",
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": false
+        "inToday": true
       },
       {
         "name": "Machine Shoulder Press",
@@ -13664,7 +13955,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Flat DB Triceps Extension",
@@ -13715,18 +14006,18 @@
           "chest",
           "shoulders"
         ],
-        "latestText": "104kg × 3×7 (new PR)",
-        "bestText": "104kg × 3×7",
-        "latestVol": 2184,
-        "bestVol": 2184,
+        "latestText": "104kg × 3×8 (new PR)",
+        "bestText": "104kg × 3×8",
+        "latestVol": 2496,
+        "bestVol": 2496,
         "pct": 100,
-        "latest1RM": 128.3,
-        "best1RM": 128.3,
+        "latest1RM": 131.7,
+        "best1RM": 131.7,
         "metric": "1RM",
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": false
+        "inToday": true
       },
       {
         "name": "Triceps Extension Machine",
@@ -13775,18 +14066,18 @@
         "muscles": [
           "triceps"
         ],
-        "latestText": "12kg each × 4×9",
-        "bestText": "12kg each × 4×9",
-        "latestVol": 432,
-        "bestVol": 432,
+        "latestText": "21kg each × 4×5 (new PR, heavier)",
+        "bestText": "21kg each × 4×5",
+        "latestVol": 420,
+        "bestVol": 420,
         "pct": 100,
-        "latest1RM": 15.6,
-        "best1RM": 15.6,
+        "latest1RM": 24.5,
+        "best1RM": 24.5,
         "metric": "1RM",
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": false
+        "inToday": true
       },
       {
         "name": "Incline Hammer Curl",
@@ -13807,7 +14098,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Incline DB Curl",
@@ -14017,18 +14308,18 @@
         "muscles": [
           "triceps"
         ],
-        "latestText": "level 7/16 × 4×12 (first logged, hotel; cable levels not kg)",
-        "bestText": "level 7/16 × 4×12",
-        "latestVol": 336,
-        "bestVol": 336,
+        "latestText": "27kg × 4×10 (home stack, first kg log)",
+        "bestText": "27kg × 4×10 (home stack)",
+        "latestVol": 1080,
+        "bestVol": 1080,
         "pct": 100,
-        "latest1RM": 9.8,
-        "best1RM": 9.8,
+        "latest1RM": 36,
+        "best1RM": 36,
         "metric": "1RM",
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": false
+        "inToday": true
       }
     ],
     "Legs": [
@@ -14476,18 +14767,18 @@
         "muscles": [
           "core"
         ],
-        "latestText": "18kg × 4×8 each side (ties best)",
-        "bestText": "18kg × 4×8",
-        "latestVol": 576,
-        "bestVol": 576,
+        "latestText": "18kg × 4×9 each side (new PR)",
+        "bestText": "18kg × 4×9",
+        "latestVol": 648,
+        "bestVol": 648,
         "pct": 100,
-        "latest1RM": 22.8,
-        "best1RM": 22.8,
+        "latest1RM": 23.4,
+        "best1RM": 23.4,
         "metric": "1RM",
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": false
+        "inToday": true
       },
       {
         "name": "Side Plank",
@@ -14527,7 +14818,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "VKR to Sides",
@@ -14553,14 +14844,14 @@
   },
   "balance": {
     "bySection": {
-      "Chest": 22520.6,
-      "Arms": 47879.1,
-      "Shoulders": 23232.300000000003,
+      "Chest": 24045.4,
+      "Arms": 49425.5,
+      "Shoulders": 23869.9,
       "Back": 22464.54,
       "Legs": 65272.44,
-      "Core": 27550.300000000003
+      "Core": 27622.300000000003
     },
-    "pushPull": 1.1,
+    "pushPull": 1.18,
     "quadHam": 2.78,
     "hasCore": true
   },
@@ -14570,526 +14861,125 @@
         "label": "-5w",
         "stress": 232,
         "sessions": 2,
-        "acwr": 0.68
+        "acwr": 0.67
       },
       {
         "label": "-4w",
-        "stress": 611,
-        "sessions": 3,
-        "acwr": 0.97
+        "stress": 659,
+        "sessions": 4,
+        "acwr": 1.41
       },
       {
         "label": "-3w",
-        "stress": 750,
-        "sessions": 5,
-        "acwr": 1
+        "stress": 702,
+        "sessions": 4,
+        "acwr": 0.81
       },
       {
         "label": "-2w",
         "stress": 627,
         "sessions": 3,
-        "acwr": 0.94
+        "acwr": 1.14
       },
       {
         "label": "-1w",
-        "stress": 194,
-        "sessions": 2,
-        "acwr": 1.09
+        "stress": 444,
+        "sessions": 3,
+        "acwr": 1
       },
       {
         "label": "This wk",
-        "stress": 808,
+        "stress": 722,
         "sessions": 5,
-        "acwr": 0.72
+        "acwr": 0.89
       }
     ],
-    "acute": 53.04,
-    "chronic": 73.89,
-    "acwr": 0.72,
-    "acwrZone": "detraining",
+    "acute": 70.6,
+    "chronic": 79.34,
+    "acwr": 0.89,
+    "acwrZone": "ok",
     "sessions28": 15
   },
   "recommendation": {
-    "section": "Push",
+    "section": "Cardio",
     "program": "Push / Pull / Legs + Cardio",
-    "fatigue": 4,
+    "fatigue": 0,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-17T17:52:43.607Z",
+    "readyAt": "2026-12-18T05:53:44.028Z",
     "neverLogged": false,
-    "daysSince": 6.9,
+    "daysSince": 4.4,
     "suggestedExercises": [
       {
-        "name": "Incline Dumbbell Bench Press",
-        "region": "Chest — upper (clavicular head)",
-        "alternatives": [
-          {
-            "name": "Incline Bench Press",
-            "best": "26.25kg each side + 20kg bar × 4×7",
-            "target": {
-              "status": "rebuild",
-              "text": "Rebuild to best (26.25kg each side + 20kg bar × 4×7)",
-              "note": "Last session came in under your best (26.25kg each side + 20kg bar × 4×7) — rebuild to that before pushing further.",
-              "plan": "26.25kg each side*4*7"
-            },
-            "isNew": false
-          },
-          {
-            "name": "Incline Smith Machine Press",
-            "best": "20kg each side × 4×8 (plates only)",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 4×9)",
-              "note": "Add 1 rep per set at the same weight — aim for 4×9 from 20kg each side × 4×8 (plates only).",
-              "plan": "20kg each side*4*9"
-            },
-            "isNew": false
-          },
-          {
-            "name": "Low-to-High Cable Press",
-            "best": "12.5kg each side × 4×8",
-            "target": {
-              "status": "rebuild",
-              "text": "Rebuild to best (12.5kg each side × 4×8)",
-              "note": "Last session came in under your best (12.5kg each side × 4×8) — rebuild to that before pushing further.",
-              "plan": "12.5kg each side*4*8"
-            },
-            "isNew": false
-          },
-          {
-            "name": "Machine Incline Press",
-            "best": "55kg × 4×10",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 4×11)",
-              "note": "Add 1 rep per set at the same weight — aim for 4×11 from 55kg × 4×10.",
-              "plan": "55kg*4*11"
-            },
-            "isNew": false
-          }
-        ],
-        "optional": false,
-        "best": "24kg each × 4×11",
-        "best1RM": 65.6,
-        "iso": false,
-        "target": {
-          "status": "rebuild",
-          "text": "Rebuild to best (24kg each × 4×11)",
-          "note": "Last session came in under your best (24kg each × 4×11) — rebuild to that before pushing further.",
-          "plan": "24kg each*4*11"
-        }
-      },
-      {
-        "name": "Standing Cable Chest Press",
-        "region": "Chest — mid (sternal head)",
-        "alternatives": [
-          {
-            "name": "Bench Press",
-            "best": "27.5kg each side + 20kg bar × 3×11",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 3×12)",
-              "note": "Add 1 rep per set at the same weight — aim for 3×12 from 27.5kg each side + 20kg bar × 3×11.",
-              "plan": "27.5kg each side*3*12"
-            },
-            "isNew": false
-          },
-          {
-            "name": "Dumbbell Bench Press",
-            "best": "24kg each × 4×12",
-            "target": {
-              "status": "rebuild",
-              "text": "Rebuild to best (24kg each × 4×12)",
-              "note": "Last session came in under your best (24kg each × 4×12) — rebuild to that before pushing further.",
-              "plan": "24kg each*4*12"
-            },
-            "isNew": false
-          },
-          {
-            "name": "Chest Press Machine",
-            "best": "77kg × 4×8",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 4×9)",
-              "note": "Add 1 rep per set at the same weight — aim for 4×9 from 77kg × 4×8.",
-              "plan": "77kg*4*9"
-            },
-            "isNew": false
-          }
-        ],
-        "optional": false,
-        "best": "",
-        "best1RM": 0,
-        "iso": false,
-        "isNew": true,
-        "target": {
-          "status": "new",
-          "text": "Not yet attempted",
-          "note": "No logged sessions yet — pick a comfortable starting weight/reps."
-        }
-      },
-      {
-        "name": "Dumbbell Pec Fly",
-        "region": "Chest — stretch / adduction",
-        "alternatives": [
-          {
-            "name": "Incline Pec Fly",
-            "best": "20kg each × 4×8",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 4×9)",
-              "note": "Add 1 rep per set at the same weight — aim for 4×9 from 20kg each × 4×8.",
-              "plan": "20kg each*4*9"
-            },
-            "isNew": false
-          },
-          {
-            "name": "Pec Fly Machine",
-            "best": "84kg × 3×8",
-            "target": {
-              "status": "rebuild",
-              "text": "Rebuild to best (84kg × 3×8)",
-              "note": "Last session came in under your best (84kg × 3×8) — rebuild to that before pushing further.",
-              "plan": "84kg*3*8"
-            },
-            "isNew": false
-          },
-          {
-            "name": "Mid Cable Fly",
-            "best": "18kg each side × 4×8",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 4×9)",
-              "note": "Add 1 rep per set at the same weight — aim for 4×9 from 18kg each side × 4×8.",
-              "plan": "18kg each side*4*9"
-            },
-            "isNew": false
-          }
-        ],
-        "optional": true,
-        "best": "16kg each × 4×8",
-        "best1RM": 40.5,
-        "iso": false,
-        "target": {
-          "status": "progress",
-          "text": "+1 rep (aim 4×9)",
-          "note": "Add 1 rep per set at the same weight — aim for 4×9 from 16kg each × 4×8.",
-          "plan": "16kg each*4*9"
-        }
-      },
-      {
-        "name": "Dumbbell Shoulder Press",
-        "region": "Front delts (overhead press)",
-        "alternatives": [
-          {
-            "name": "Converging Shoulder Press",
-            "best": "79kg × 3×9",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 3×10)",
-              "note": "Add 1 rep per set at the same weight — aim for 3×10 from 79kg × 3×9.",
-              "plan": "79kg*3*10"
-            },
-            "isNew": false
-          },
-          {
-            "name": "Cable Shoulder Press",
-            "best": "12.5kg each side × 4×8",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 4×9)",
-              "note": "Add 1 rep per set at the same weight — aim for 4×9 from 12.5kg each side × 4×8.",
-              "plan": "12.5kg each side*4*9"
-            },
-            "isNew": false
-          },
-          {
-            "name": "Machine Shoulder Press",
-            "best": "56kg × 3×6",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 3×7)",
-              "note": "Add 1 rep per set at the same weight — aim for 3×7 from 56kg × 3×6.",
-              "plan": "56kg*3*7"
-            },
-            "isNew": false
-          }
-        ],
-        "optional": false,
-        "best": "20kg each × 3×12",
-        "best1RM": 56,
-        "iso": false,
-        "target": {
-          "status": "progress",
-          "text": "+2.5kg (reset to 3×8)",
-          "note": "You're at 12 reps on 20kg each × 3×12 — step the weight up ~2.5kg and reset to 3×8.",
-          "plan": "22kg each*3*8"
-        }
-      },
-      {
-        "name": "Seated Lateral Raises",
-        "region": "Side delts",
-        "alternatives": [
-          {
-            "name": "Lateral Raises",
-            "best": "16kg each × 4×10",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 4×11)",
-              "note": "Add 1 rep per set at the same weight — aim for 4×11 from 16kg each × 4×10.",
-              "plan": "16kg each*4*11"
-            },
-            "isNew": false
-          },
-          {
-            "name": "Cable Lateral Raise",
-            "best": "9kg each arm × 4×8",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 4×9)",
-              "note": "Add 1 rep per set at the same weight — aim for 4×9 from 9kg each arm × 4×8.",
-              "plan": "9kg each arm*4*9"
-            },
-            "isNew": false
-          }
-        ],
-        "optional": false,
-        "best": "14kg each × 4×7",
-        "best1RM": 34.5,
-        "iso": false,
-        "target": {
-          "status": "rebuild",
-          "text": "Rebuild to best (14kg each × 4×7)",
-          "note": "Last session came in under your best (14kg each × 4×7) — rebuild to that before pushing further.",
-          "plan": "14kg each*4*7"
-        }
-      },
-      {
-        "name": "Flat DB Triceps Extension",
-        "region": "Triceps — long head (overhead)",
-        "alternatives": [
-          {
-            "name": "Overhead DB Triceps Extension",
-            "best": "20kg × 4×12",
-            "target": {
-              "status": "rebuild",
-              "text": "Rebuild to best (20kg × 4×12)",
-              "note": "Last session came in under your best (20kg × 4×12) — rebuild to that before pushing further.",
-              "plan": "20kg*4*12"
-            },
-            "isNew": false
-          },
-          {
-            "name": "Single-Hand DB Triceps Extension",
-            "best": "12kg each × 4×9",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 4×10)",
-              "note": "Add 1 rep per set at the same weight — aim for 4×10 from 12kg each × 4×9.",
-              "plan": "12kg each*4*10"
-            },
-            "isNew": false
-          },
-          {
-            "name": "Overhead Cable Triceps Extension",
-            "best": "10kg × 4×12",
-            "target": {
-              "status": "progress",
-              "text": "+1kg (reset to 4×8)",
-              "note": "You're at 12 reps on 10kg × 4×12 — step the weight up ~1kg and reset to 4×8.",
-              "plan": "11kg*4*8"
-            },
-            "isNew": false
-          }
-        ],
-        "optional": false,
-        "best": "17.5kg each × 4×6",
-        "best1RM": 42,
-        "iso": false,
-        "target": {
-          "status": "progress",
-          "text": "+1 rep (aim 4×7)",
-          "note": "Add 1 rep per set at the same weight — aim for 4×7 from 17.5kg each × 4×6.",
-          "plan": "17.5kg each*4*7"
-        }
-      },
-      {
-        "name": "Triceps Extension Machine",
-        "region": "Triceps — lateral/medial heads",
-        "alternatives": [
-          {
-            "name": "Rope Cable Extension",
-            "best": "75kg × 4×8",
-            "target": {
-              "status": "rebuild",
-              "text": "Rebuild to best (75kg × 4×8)",
-              "note": "Last session came in under your best (75kg × 4×8) — rebuild to that before pushing further.",
-              "plan": "75kg*4*8"
-            },
-            "isNew": false
-          },
-          {
-            "name": "Cable Bar Pushdown",
-            "best": "level 7/16 × 4×12",
-            "target": {
-              "status": "progress",
-              "text": "+1kg (reset to 4×8)",
-              "note": "You're at 12 reps on level 7/16 × 4×12 — step the weight up ~1kg and reset to 4×8.",
-              "plan": "8kg*4*8"
-            },
-            "isNew": false
-          }
-        ],
-        "optional": false,
-        "best": "41kg × 3×8",
-        "best1RM": 51.9,
-        "iso": false,
-        "target": {
-          "status": "rebuild",
-          "text": "Rebuild to best (41kg × 3×8)",
-          "note": "Last session came in under your best (41kg × 3×8) — rebuild to that before pushing further.",
-          "plan": "41kg*3*8"
-        }
-      },
-      {
-        "name": "Decline Bench Press",
-        "region": "Chest — lower (costal fibres)",
-        "alternatives": [
-          {
-            "name": "Seated Dips",
-            "best": "104kg × 3×7",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 3×8)",
-              "note": "Add 1 rep per set at the same weight — aim for 3×8 from 104kg × 3×7.",
-              "plan": "104kg*3*8"
-            },
-            "isNew": false
-          },
-          {
-            "name": "Narrow Push-Ups",
-            "best": "BW × 4×10",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 4×11)",
-              "note": "Add 1 rep per set at the same weight — aim for 4×11 from BW × 4×10.",
-              "plan": "BW*4*11"
-            },
-            "isNew": false
-          }
-        ],
-        "optional": true,
-        "best": "26.25kg each side + 20kg bar × 4×7",
-        "best1RM": 89.4,
-        "iso": false,
-        "target": {
-          "status": "progress",
-          "text": "+1 rep (aim 4×8)",
-          "note": "Add 1 rep per set at the same weight — aim for 4×8 from 26.25kg each side + 20kg bar × 4×7.",
-          "plan": "26.25kg each side*4*8"
-        }
-      },
-      {
-        "name": "Front Raises",
-        "region": "Front delts (isolation)",
-        "alternatives": [
-          {
-            "name": "Cable Front Raise",
-            "best": "16kg × 4×8",
-            "target": {
-              "status": "progress",
-              "text": "+1 rep (aim 4×9)",
-              "note": "Add 1 rep per set at the same weight — aim for 4×9 from 16kg × 4×8.",
-              "plan": "16kg*4*9"
-            },
-            "isNew": false
-          }
-        ],
-        "optional": true,
-        "best": "18kg DB × 4×11",
-        "best1RM": 24.6,
-        "iso": false,
-        "target": {
-          "status": "progress",
-          "text": "+1 rep (aim 4×12)",
-          "note": "Add 1 rep per set at the same weight — aim for 4×12 from 18kg DB × 4×11.",
-          "plan": "18kg DB*4*12"
-        }
-      },
-      {
-        "name": "Easy run (after lifting)",
+        "name": "Outdoor Run",
         "region": "Run — Base phase · 10K in 60-65 min (~6:00-6:30/km) by end of Feb 2027",
-        "alternatives": [],
+        "alternatives": [
+          "Treadmill Run"
+        ],
         "best": "",
         "best1RM": 0,
         "iso": false,
-        "run": "easy",
+        "run": "long",
         "target": {
           "status": "run",
-          "text": "BASELINE: 30 min continuous at conversational pace (~7:00-7:30/km); walk only if needed — log distance + any walk breaks",
-          "plan": "?km*30min easy"
+          "text": "Long run outdoors, easy 6:40-7:00/km: 5.5 km next, +0.5 km/week (5 km continuous done 12-11). Walk breaks OK; stop if the right shin hurts (>3/10)",
+          "plan": "5.5km*6:40-7:00/km"
         }
       },
       {
-        "name": "Pallof Press",
+        "name": "VKR",
         "region": "Core (rotating)",
         "alternatives": [],
         "optional": false,
-        "best": "18kg × 4×8",
-        "best1RM": 22.8,
+        "best": "BW × 4×12",
+        "best1RM": 112.4,
         "iso": false,
         "target": {
-          "status": "progress",
-          "text": "+1 rep (aim 4×9)",
-          "note": "Add 1 rep per set at the same weight — aim for 4×9 from 18kg × 4×8.",
-          "plan": "18kg*4*9"
+          "status": "rebuild",
+          "text": "Rebuild to best (BW × 4×12)",
+          "note": "Last session came in under your best (BW × 4×12) — rebuild to that before pushing further.",
+          "plan": "BW*4*12"
         },
         "core": true
       }
     ],
     "guidance": [
-      "Lift first, then run (or run later in the day). Lifting sessions are trimmed to 6 core regions + 1 core exercise to leave room for the run; optional rows only if fresh.",
-      "Each row is one muscle region; the listed exercise is this week's rotation pick — alternatives rotate in on later sessions. Optional rows fill the session if time allows."
+      "Long-run day of the 4-day week (10K plan)."
     ],
     "ranked": [
       {
-        "section": "Push",
-        "fatigue": 4,
-        "readyInHours": 0,
-        "daysSince": 6.9
-      },
-      {
         "section": "Legs",
-        "fatigue": 4,
+        "fatigue": 3,
         "readyInHours": 0,
-        "daysSince": 5.4
+        "daysSince": 5.9
       },
       {
         "section": "Cardio",
         "fatigue": 0,
         "readyInHours": 0,
-        "daysSince": 3.9
+        "daysSince": 4.4
       },
       {
         "section": "Pull",
-        "fatigue": 10,
+        "fatigue": 8,
         "readyInHours": 0,
-        "daysSince": 3.2
+        "daysSince": 3.7
+      },
+      {
+        "section": "Push",
+        "fatigue": 49,
+        "readyInHours": 29.9,
+        "daysSince": 0.4
       }
     ],
-    "suggestedCount": 8,
-    "totalAvailable": 11,
-    "typicalSessionSize": 6,
+    "suggestedCount": 2,
+    "totalAvailable": 2,
+    "typicalSessionSize": 1,
     "aerobicLast7": 2,
     "aerobicTarget": 3,
-    "daysSinceAerobic": 3.9
+    "daysSinceAerobic": 4.4
   },
   "alerts": [
-    {
-      "level": "low",
-      "title": "Load dropped off",
-      "detail": "Load ratio 0.72 (<0.8). A normal training week will bring this back up."
-    },
     {
       "level": "ok",
       "title": "No major red flags",
@@ -15097,7 +14987,7 @@
     }
   ],
   "changes": [
-    "You're below your PR on 18 lifts — closest wins first: Incline DB Curl (67% of best), Pec Fly Machine (82% of best), Low-to-High Cable Press (90% of best). Add a rep or a set before adding weight.",
+    "You're below your PR on 17 lifts — closest wins first: Incline DB Curl (67% of best), Pec Fly Machine (82% of best), VKR (90% of best). Add a rep or a set before adding weight.",
     "Hamstrings lag quads (2.78×). Keep RDLs/leg curls heavy and add a set.",
     "Only 2/3 aerobic sessions this week — add an easy run or row."
   ],
@@ -15112,12 +15002,12 @@
       19,
       16,
       9,
-      9,
+      10,
       23,
       26
     ],
-    "daysSinceLast": 3.2,
-    "total": 110
+    "daysSinceLast": 0.4,
+    "total": 111
   },
   "relstrength": {
     "bodyweightKg": 82.1,
@@ -15134,8 +15024,8 @@
       },
       {
         "name": "Seated Dips",
-        "oneRM": 128.3,
-        "ratio": 1.56
+        "oneRM": 131.7,
+        "ratio": 1.6
       },
       {
         "name": "Low Row",
@@ -15168,7 +15058,7 @@
     "any": true,
     "count": 54,
     "km7": 15.8,
-    "km28": 29.3,
+    "km28": 26.5,
     "totalKm": 215.8,
     "longest": 13.35,
     "avgHr": 142,
@@ -15183,7 +15073,7 @@
       "Z5": 0
     },
     "maxHr": 190,
-    "daysSinceLast": 3.9,
+    "daysSinceLast": 4.4,
     "recent": [
       {
         "t": 1797193800000,
@@ -15758,15 +15648,22 @@
   "sleep": {
     "any": true,
     "current": {
-      "date": "2026-12-17",
-      "start": "00:15",
-      "end": "07:00",
-      "hours": 6.75,
-      "note": "6.75h, slightly below target."
+      "date": "2026-12-18",
+      "start": "23:30",
+      "end": "06:45",
+      "hours": 7.25,
+      "note": "7.25h, within target."
     },
-    "avg7": 7,
+    "avg7": 7.1,
     "status": "good",
     "history": [
+      {
+        "date": "2026-12-18",
+        "start": "23:30",
+        "end": "06:45",
+        "hours": 7.25,
+        "note": "7.25h, within target."
+      },
       {
         "date": "2026-12-17",
         "start": "00:15",

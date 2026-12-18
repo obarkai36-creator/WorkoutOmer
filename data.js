@@ -300,7 +300,7 @@ const PROGRAM = {
   name: "Push / Pull / Legs + Cardio",
   adopted: "2026-11-12",
   sessionsPerWeek: 4,
-  schedule: { "2026-12-10": "Push", "2026-12-11": "Cardio", "2026-12-12": "Legs" }, // per user 2026-12-08: this week's order
+  schedule: { "2026-12-18": "Cardio" }, // per user 2026-12-17: cardio (long run) on 12-18
   targetExercises: 6, // trimmed 8 -> 6 on 2026-11-27 (per user) to make room for the 10K plan runs; 1 core + the run on Push/Pull
   coreRotation: [["Plank"], ["Hanging Knee Raise"], ["Pallof Press"], ["VKR"], ["Cable Crunch"], ["Side Plank"], ["VKR to Sides"], ["Dead Bug"]], // 1 per session since 2026-11-27 (10K plan)
   days: {
@@ -390,10 +390,10 @@ const SNAPSHOT = [
   // ---- Arms: Triceps ----
   { name: "Flat DB Triceps Extension",        section: "Arms", latest: { sets: 4, reps: 6, weight: 35, text: "17.5kg each × 4×6" }, best: { sets: 4, reps: 6, weight: 35, text: "17.5kg each × 4×6" } },
   { name: "Overhead DB Triceps Extension", section: "Arms", latest: { sets: 4, reps: 8, weight: 22, text: "22kg × 4×8 (heavier, fewer reps)" }, best: { sets: 4, reps: 12, weight: 20, text: "20kg × 4×12" } },
-  { name: "Seated Dips", section: "Arms", latest: { sets: 3, reps: 7, weight: 104, text: "104kg × 3×7 (new PR)" }, best: { sets: 3, reps: 7, weight: 104, text: "104kg × 3×7" } },
+  { name: "Seated Dips", section: "Arms", latest: { sets: 3, reps: 8, weight: 104, text: "104kg × 3×8 (new PR)" }, best: { sets: 3, reps: 8, weight: 104, text: "104kg × 3×8" } },
   { name: "Triceps Extension Machine",        section: "Arms", latest: { sets: 2, reps: 7, weight: 41, text: "41kg × 2×7 (to failure, end of session)" }, best: { sets: 3, reps: 8, weight: 41, text: "41kg × 3×8" } },
   { name: "Rope Cable Extension", section: "Arms", latest: { sets: 3, reps: 6, weight: 77, text: "77kg × 3×6 (heavier, fewer reps)" }, best: { sets: 4, reps: 8, weight: 75, text: "75kg × 4×8" } },
-  { name: "Single-Hand DB Triceps Extension", section: "Arms", latest: { sets: 4, reps: 9, weight: 12, text: "12kg each × 4×9" }, best: { sets: 4, reps: 9, weight: 12, text: "12kg each × 4×9" } },
+  { name: "Single-Hand DB Triceps Extension", section: "Arms", latest: { sets: 4, reps: 5, weight: 21, text: "21kg each × 4×5 (new PR, heavier)" }, best: { sets: 4, reps: 5, weight: 21, text: "21kg each × 4×5" } },
 
   // ---- Arms: Biceps / Forearms ----
   { name: "Incline Hammer Curl", section: "Arms", latest: { sets: 3, reps: 10, weight: 16, text: "16kg each × 3×10 (new PR)" }, best: { sets: 3, reps: 10, weight: 16, text: "16kg each × 3×10" } },
@@ -434,19 +434,20 @@ const SNAPSHOT = [
   // ---- Core ----
   { name: "Plank", section: "Core", iso: true, latest: { sets: 3, seconds: 50, weight: 80.25, text: "BW × 3×50s (new PR)" }, best: { sets: 3, seconds: 50, weight: 80.25, text: "BW × 3×50s" } },
   { name: "VKR", section: "Core", latest: { sets: 4, reps: 8, weight: 80.25, text: "BW × 4×8" }, best: { sets: 4, reps: 12, weight: 80.25, text: "BW × 4×12" } },
-  { name: "Pallof Press", section: "Core", latest: { sets: 4, reps: 8, weight: 18, text: "18kg × 4×8 each side (ties best)" }, best: { sets: 4, reps: 8, weight: 18, text: "18kg × 4×8" } },
+  { name: "Pallof Press", section: "Core", latest: { sets: 4, reps: 9, weight: 18, text: "18kg × 4×9 each side (new PR)" }, best: { sets: 4, reps: 9, weight: 18, text: "18kg × 4×9" } },
   { name: "Back Extension (45°)", section: "Legs", latest: { sets: 4, reps: 8, weight: 80.45, text: "BW × 4×8 (first logged)" }, best: { sets: 4, reps: 8, weight: 80.45, text: "BW × 4×8" } },
   { name: "Side Plank", section: "Core", iso: true, latest: { sets: 2, seconds: 30, weight: 80.25, text: "BW × 2×30s each side (new PR)" }, best: { sets: 2, seconds: 30, weight: 80.25, text: "BW × 2×30s each side" } },
   { name: "Hanging Knee Raise", section: "Core", latest: { sets: 4, reps: 9, weight: 80.25, text: "BW × 4×9 (new PR)" }, best: { sets: 4, reps: 9, weight: 80.25, text: "BW × 4×9" } },
-  { name: "Low-to-High Cable Press", section: "Chest", latest: { sets: 4, reps: 9, weight: 22, text: "11kg each side × 4×9 (home stack)" }, best: { sets: 4, reps: 8, weight: 25, text: "12.5kg each side × 4×8" } },
-  { name: "Mid Cable Fly", section: "Chest", latest: { sets: 4, reps: 8, weight: 36, text: "18kg each side × 4×8 (new PR, home stack)" }, best: { sets: 4, reps: 8, weight: 36, text: "18kg each side × 4×8" } },
+  { name: "Standing Cable Chest Press", section: "Chest", latest: { sets: 4, reps: 8, weight: 36, text: "18kg each side × 4×8 (first logged)" }, best: { sets: 4, reps: 8, weight: 36, text: "18kg each side × 4×8" } },
+  { name: "Low-to-High Cable Press", section: "Chest", latest: { sets: 4, reps: 8, weight: 28, text: "14kg each side × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 28, text: "14kg each side × 4×8" } },
+  { name: "Mid Cable Fly", section: "Chest", latest: { sets: 4, reps: 9, weight: 36, text: "18kg each side × 4×9 (new PR)" }, best: { sets: 4, reps: 9, weight: 36, text: "18kg each side × 4×9" } },
   { name: "Cable Shoulder Press", section: "Shoulders", latest: { sets: 4, reps: 8, weight: 25, text: "12.5kg each side × 4×8 (first logged, hotel)" }, best: { sets: 4, reps: 8, weight: 25, text: "12.5kg each side × 4×8" } },
-  { name: "Cable Lateral Raise", section: "Shoulders", latest: { sets: 4, reps: 8, weight: 9, text: "9kg each arm × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 9, text: "9kg each arm × 4×8" } },
+  { name: "Cable Lateral Raise", section: "Shoulders", latest: { sets: 4, reps: 8, weight: 11, text: "11kg each arm × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 11, text: "11kg each arm × 4×8" } },
   { name: "Overhead Cable Triceps Extension", section: "Arms", latest: { sets: 4, reps: 12, weight: 10, text: "10kg × 4×12 (first logged, hotel)" }, best: { sets: 4, reps: 12, weight: 10, text: "10kg × 4×12" } },
-  { name: "Cable Front Raise", section: "Shoulders", latest: { sets: 4, reps: 8, weight: 16, text: "16kg × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 16, text: "16kg × 4×8" } },
+  { name: "Cable Front Raise", section: "Shoulders", latest: { sets: 4, reps: 8, weight: 18, text: "18kg × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 18, text: "18kg × 4×8" } },
   { name: "Machine Incline Press", section: "Chest", latest: { sets: 4, reps: 10, weight: 55, text: "55kg × 4×10 (first logged, hotel)" }, best: { sets: 4, reps: 10, weight: 55, text: "55kg × 4×10" } },
   { name: "Machine Shoulder Press", section: "Shoulders", latest: { sets: 3, reps: 6, weight: 56, text: "56kg × 3×6 (first logged, hotel)" }, best: { sets: 3, reps: 6, weight: 56, text: "56kg × 3×6" } },
-  { name: "Cable Bar Pushdown", section: "Arms", latest: { sets: 4, reps: 12, weight: 7, text: "level 7/16 × 4×12 (first logged, hotel; cable levels not kg)" }, best: { sets: 4, reps: 12, weight: 7, text: "level 7/16 × 4×12" } },
+  { name: "Cable Bar Pushdown", section: "Arms", latest: { sets: 4, reps: 10, weight: 27, text: "27kg × 4×10 (home stack, first kg log)" }, best: { sets: 4, reps: 10, weight: 27, text: "27kg × 4×10 (home stack)" } },
   { name: "VKR to Sides", section: "Core", latest: { sets: 4, reps: 8, weight: 81.2, text: "BW × 4×8" }, best: { sets: 4, reps: 8, weight: 81.2, text: "BW × 4×8" } },
 ];
 
@@ -460,6 +461,21 @@ const SNAPSHOT = [
  * log real timestamps. Today's session time is set to this morning.
  */
 const WORKOUTS = [
+  // 17 Dec — Push (20:00), no run
+  {
+    datetime: "2026-12-17T20:00", note: "Push day (20:00), no run (long run next day). Low-to-High Cable Press 14kg each side×4×8 (new PR). Mid Cable Fly 18kg each side×4×9 (new PR). Standing Cable Chest Press 18kg each side×4×8 (first logged). Cable Lateral Raise 11kg each arm×4×8 (new PR). Cable Bar Pushdown 27kg×4×10 (home stack, first kg log). Seated Dips 104kg×3×8 (new PR). Cable Front Raise 18kg×4×8 (new PR). Single-Hand Triceps Extension 21kg each×4×5 (new PR). Core: Pallof Press 18kg×4×9 each side (new PR). 7 new PRs + 1 new exercise.",
+    exercises: [
+      { name: "Low-to-High Cable Press", sets: [ { reps: 8, weight: 28 }, { reps: 8, weight: 28 }, { reps: 8, weight: 28 }, { reps: 8, weight: 28 } ] },
+      { name: "Mid Cable Fly", sets: [ { reps: 9, weight: 36 }, { reps: 9, weight: 36 }, { reps: 9, weight: 36 }, { reps: 9, weight: 36 } ] },
+      { name: "Standing Cable Chest Press", sets: [ { reps: 8, weight: 36 }, { reps: 8, weight: 36 }, { reps: 8, weight: 36 }, { reps: 8, weight: 36 } ] },
+      { name: "Cable Lateral Raise", sets: [ { reps: 8, weight: 11 }, { reps: 8, weight: 11 }, { reps: 8, weight: 11 }, { reps: 8, weight: 11 } ] },
+      { name: "Cable Bar Pushdown", sets: [ { reps: 10, weight: 27 }, { reps: 10, weight: 27 }, { reps: 10, weight: 27 }, { reps: 10, weight: 27 } ] },
+      { name: "Seated Dips", sets: [ { reps: 8, weight: 104 }, { reps: 8, weight: 104 }, { reps: 8, weight: 104 } ] },
+      { name: "Cable Front Raise", sets: [ { reps: 8, weight: 18 }, { reps: 8, weight: 18 }, { reps: 8, weight: 18 }, { reps: 8, weight: 18 } ] },
+      { name: "Single-Hand DB Triceps Extension", sets: [ { reps: 5, weight: 21 }, { reps: 5, weight: 21 }, { reps: 5, weight: 21 }, { reps: 5, weight: 21 } ] },
+      { name: "Pallof Press", sets: [ { reps: 9, weight: 18 }, { reps: 9, weight: 18 }, { reps: 9, weight: 18 }, { reps: 9, weight: 18 } ] },
+    ],
+  },
   // 14 Dec — Pull (14:00)
   {
     datetime: "2026-12-14T14:00", note: "Pull day (14:00), no run logged. Pull-Ups BW×3×5 (new PR). Low Row 79kg×3×12. Cable Face Pull 46kg×4×8 (new PR). Incline Hammer Curl 16kg each×3×10 (new PR). Low Pulley Bar Curl 46kg×4×8 (first logged). Cable External Rotation 9kg×4×4 each side (first logged). Cable Lateral Raise 9kg each arm×4×8 (new PR). Core: Hanging Knee Raise BW×4×9 (new PR). 5 new PRs + 2 new exercises.",

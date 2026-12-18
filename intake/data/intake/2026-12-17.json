@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "day_number": 173,
-  "in_progress": true,
+  "in_progress": false,
   "sleep": {
     "sleep_start": "00:15",
     "sleep_end": "07:00",
@@ -9,17 +9,17 @@
     "quality": null,
     "notes": "6.75h (night of 2026-12-16) — slightly below target."
   },
-  "workout_today": false,
+  "workout_today": true,
   "caffeine_shots": 5,
   "micros_sperm_priority": {
-    "zinc_mg": 6.8,
-    "selenium_mcg": 90,
-    "folate_mcg_dfe": 160,
+    "zinc_mg": 30.8,
+    "selenium_mcg": 210,
+    "folate_mcg_dfe": 220,
     "omega3_epa_dha_mg": 1000,
-    "vitamin_c_mg": 45,
-    "vitamin_d_iu": 0,
-    "vitamin_e_mg": 2,
-    "lycopene_mg": 24
+    "vitamin_c_mg": 1085,
+    "vitamin_d_iu": 2000,
+    "vitamin_e_mg": 137,
+    "lycopene_mg": 41.6
   },
   "status_note": "In progress (backlog batch). Slept 6.75h.",
   "items": [
@@ -220,9 +220,98 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Angel PRO Pita",
+      "category": "food",
+      "qty": "2 units (125 g)",
+      "kcal": 251.2,
+      "protein_g": 25.8,
+      "carbs_g": 28.4,
+      "fat_g": 2.4,
+      "fiber_g": 7.4
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Yellow cheese 9%",
+      "category": "food",
+      "qty": "4 slices",
+      "kcal": 200,
+      "protein_g": 30,
+      "carbs_g": 0,
+      "fat_g": 9,
+      "fiber_g": 0
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Cherry tomatoes",
+      "category": "food",
+      "qty": "40 pieces",
+      "kcal": 106,
+      "protein_g": 5.48,
+      "carbs_g": 23.48,
+      "fat_g": 1.2,
+      "fiber_g": 7.2
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Bulgarian cheese 5%",
+      "category": "food",
+      "qty": "30 g",
+      "kcal": 33,
+      "protein_g": 4.8,
+      "carbs_g": 0.3,
+      "fat_g": 1.5,
+      "fiber_g": 0
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Simfonia cheese spread",
+      "category": "food",
+      "qty": "40 g",
+      "kcal": 43.2,
+      "protein_g": 3.92,
+      "carbs_g": 1.84,
+      "fat_g": 2,
+      "fiber_g": 0
+    },
+    {
+      "time": "19:00",
+      "name": "Halva",
+      "category": "food",
+      "qty": "20 g",
+      "kcal": 105,
+      "protein_g": 2.5,
+      "carbs_g": 10,
+      "fat_g": 6.5,
+      "fiber_g": 0.8
+    },
+    {
+      "time": "21:30",
+      "name": "Creatine monohydrate",
+      "category": "supplement",
+      "qty": "5 g",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "21:30",
+      "name": "Advance Physician Formulas Vitamin C+D3+E+Zinc+Selenium",
+      "category": "supplement",
+      "qty": "2 capsules",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ],
   "assumptions": [
     "Logged from the backlog doc (morning batch 12-17)."
-  ]
+  ],
+  "steps": 7500
 }
