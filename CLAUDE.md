@@ -14,7 +14,7 @@
   commit + push for the batch, close out the day (EOD), then reply with a short
   summary (day totals vs targets, missing supplements, next workout).
 - The earlier backlog setups are retired: the Google Doc was trashed, the
-  Claude Doc backlog is unused, and both scheduled batch tasks are disabled.
+  Claude Doc backlog was deleted (2026-12-19), and both scheduled batch tasks are disabled.
 - Occasional mid-day messages are still logged live as before.
 
 ## Logging pipeline (per daily message)
