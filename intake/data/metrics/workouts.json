@@ -2,17 +2,18 @@
   "_note": "Training sessions (manually mirrored from ../data.js) + a live report_snapshot computed by sync_training_snapshot.mjs from ../data.js + ../engine.js — run that script after editing data.js so this stays correlated with the workout dashboard.",
   "report_snapshot": {
     "report_date": "2026-12-19",
-    "latest_session": "Run — 5.51 km @ 6:40/km (Omer Runner, auto-logged) · ~552 kcal (net 499; ACSM running, 2.3% grade, 82.1 kg) · splits 6:52, 6:38, 6:34, 6:39, 6:45",
-    "sessions_logged": 112,
+    "latest_session": "Walk — 6.5 km @ 10:20/km (Omer Runner, auto-logged) · ~484 kcal (net 388; ACSM walking, 2.5% grade, 82.1 kg) · splits 9:59, 10:30, 9:28, 10:15, 10:58, 10:52",
+    "sessions_logged": 113,
     "sessions_per_week": 3.8,
     "typical_time": "afternoon",
-    "aerobic_28d_km": 32.1,
-    "aerobic_sessions_28d": 8,
+    "aerobic_28d_km": 38.6,
+    "aerobic_sessions_28d": 9,
     "avg_pace": "10:01/km",
     "avg_hr": 142,
-    "acwr": 0.8,
+    "acwr": 0.99,
     "recommended_next": "Legs day",
     "alerts": [
+      "Recovers in ~35.2h. Avoid loading it hard before then — you trained it most recently.",
       "Nothing acutely concerning. The notes below are housekeeping, not warnings."
     ],
     "next_run": "Baseline · Easy run 30 min (~4.1 km) @ 7:15/km"
@@ -797,6 +798,18 @@
       "weight_kg_used": 82.1,
       "_source": "omer-runner",
       "run_id": "run-202612181227-dxrd"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "Outdoor Walk",
+      "duration_min": 67,
+      "intensity": "easy",
+      "notes": "6.5 km · 10:20/km · +164 m",
+      "kcal": 484,
+      "net_kcal": 388,
+      "weight_kg_used": 82.1,
+      "_source": "omer-runner",
+      "run_id": "run-202612191227-3mxr"
     }
   ]
 }
