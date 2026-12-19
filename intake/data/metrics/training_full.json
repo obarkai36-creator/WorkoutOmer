@@ -1,5 +1,5 @@
 {
-  "now": 1797700645506,
+  "now": 1797702469778,
   "workouts": [
     {
       "datetime": "2026-12-19T12:27",
@@ -12947,7 +12947,7 @@
       "key": "shoulders",
       "label": "Shoulders",
       "section": "Shoulders",
-      "pct": 12,
+      "pct": 11,
       "readyInHours": 0,
       "ready": true
     },
@@ -12963,7 +12963,7 @@
       "key": "triceps",
       "label": "Triceps",
       "section": "Arms",
-      "pct": 25,
+      "pct": 24,
       "readyInHours": 0,
       "ready": true
     },
@@ -12995,7 +12995,7 @@
       "key": "glutes",
       "label": "Glutes",
       "section": "Legs",
-      "pct": 4,
+      "pct": 3,
       "readyInHours": 0,
       "ready": true
     },
@@ -13027,8 +13027,8 @@
       "key": "cardio",
       "label": "Cardio",
       "section": "Cardio",
-      "pct": 82,
-      "readyInHours": 30.2,
+      "pct": 81,
+      "readyInHours": 29.7,
       "ready": false
     }
   },
@@ -13065,14 +13065,14 @@
     },
     "Shoulders": {
       "section": "Shoulders",
-      "pct": 12,
+      "pct": 11,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
-          "pct": 12,
+          "pct": 11,
           "readyInHours": 0,
           "ready": true
         }
@@ -13080,14 +13080,14 @@
     },
     "Arms": {
       "section": "Arms",
-      "pct": 10,
+      "pct": 9,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "triceps",
           "label": "Triceps",
           "section": "Arms",
-          "pct": 25,
+          "pct": 24,
           "readyInHours": 0,
           "ready": true
         },
@@ -13115,16 +13115,16 @@
       "readyInHours": 0,
       "muscles": [
         {
-          "key": "glutes",
-          "label": "Glutes",
+          "key": "quads",
+          "label": "Quads",
           "section": "Legs",
-          "pct": 4,
+          "pct": 3,
           "readyInHours": 0,
           "ready": true
         },
         {
-          "key": "quads",
-          "label": "Quads",
+          "key": "glutes",
+          "label": "Glutes",
           "section": "Legs",
           "pct": 3,
           "readyInHours": 0,
@@ -13173,15 +13173,15 @@
     },
     "Cardio": {
       "section": "Cardio",
-      "pct": 82,
-      "readyInHours": 30.2,
+      "pct": 81,
+      "readyInHours": 29.7,
       "muscles": [
         {
           "key": "cardio",
           "label": "Cardio",
           "section": "Cardio",
-          "pct": 82,
-          "readyInHours": 30.2,
+          "pct": 81,
+          "readyInHours": 29.7,
           "ready": false
         }
       ]
@@ -14966,9 +14966,9 @@
     "fatigue": 5,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-19T17:17:25.506Z",
+    "readyAt": "2026-12-19T17:47:49.778Z",
     "neverLogged": false,
-    "daysSince": 5.1,
+    "daysSince": 5.2,
     "suggestedExercises": [
       {
         "name": "Lat Pulldown (Wide Grip)",
@@ -15351,13 +15351,13 @@
         "section": "Legs",
         "fatigue": 2,
         "readyInHours": 0,
-        "daysSince": 7.3
+        "daysSince": 7.4
       },
       {
         "section": "Pull",
         "fatigue": 5,
         "readyInHours": 0,
-        "daysSince": 5.1
+        "daysSince": 5.2
       },
       {
         "section": "Push",
@@ -15382,8 +15382,8 @@
   "alerts": [
     {
       "level": "low",
-      "title": "Cardio fatigued (82%)",
-      "detail": "Recovers in ~30.2h. Avoid loading it hard before then — you trained it most recently."
+      "title": "Cardio fatigued (81%)",
+      "detail": "Recovers in ~29.7h. Avoid loading it hard before then — you trained it most recently."
     },
     {
       "level": "ok",
