@@ -8,16 +8,22 @@
   `git fetch && git merge --no-edit FETCH_HEAD`, then push).
 - Repo is public: never store other people's contact details.
 
-## Backlog mode (from 2026-12-14, per user, to save usage)
-- The user writes entries in the Google Doc "WorkoutOmer backlog"
-  (Drive id `10SkkUIftOPn7h4z1-JGw4ih5D75_f6Oz1r3RKQCWX6A`), grouped under
-  `=== YYYY-MM-DD ===` headers, one entry per line ("13:00 espresso").
-- Two scheduled tasks (~08:00 and ~20:00 Israel) fire into this session:
-  read the doc, log every line not yet processed, export + commit + push
-  ONCE per batch (not per item), then reply with a short summary (day
-  totals vs targets, missing supplements, next workout if one was logged).
-- Track progress in `intake/backlog_state.json` (`last_date`, `last_line`):
-  never re-log a line already processed. Don't edit the Doc.
+## Backlog mode (from 2026-12-14; moved to a Claude Doc 2026-12-19, per user)
+- The user writes entries in the Claude Doc "WorkoutOmer backlog"
+  https://claude.ai/artifact/G3S9BWHN3RsHkjB7BoQHxn (doc id
+  `79d00fa8-7dc3-4811-9c9e-b9aa4e6c101b`, body node `a7f77dc8-fa51`), one entry
+  per line under a day line (`19.12.26`). The old Google Doc is retired.
+- Two scheduled tasks (07:52 / 19:52 Israel) fire into this session. Each batch:
+  1. Read the doc (Claude Docs `read`, outline/view).
+  2. DELETE lines already starting with ✓ (they were logged last round and
+     kept one round for the user to check). Day lines with nothing left under
+     them go too.
+  3. Log every unmarked line; export + commit + push ONCE per batch.
+  4. Prefix each line just logged with "✓ " (don't change its words).
+  5. Reply with a short summary (day totals vs targets, missing supplements,
+     next workout if one was logged).
+- If the user edits a ✓ line and removes the ✓, treat it as a correction:
+  fix the logged entry, then re-mark it.
 - Direct chat messages are still handled live as before.
 - EOD close-out (steps, retainers, `generate_dashboard.py --unified`) happens
   in the batch that contains the EOD line, or the next morning's batch.
