@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "day_number": 174,
-  "in_progress": true,
+  "in_progress": false,
   "sleep": {
     "sleep_start": "23:30",
     "sleep_end": "06:45",
@@ -16,7 +16,7 @@
     "selenium_mcg": 175,
     "folate_mcg_dfe": 220,
     "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 1050,
+    "vitamin_c_mg": 1058,
     "vitamin_d_iu": 2000,
     "vitamin_e_mg": 137,
     "lycopene_mg": 15
@@ -255,6 +255,28 @@
       "carbs_g": 0.4,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "18:30",
+      "name": "Green apple (La Frutta)",
+      "category": "food",
+      "qty": "1 (~180 g)",
+      "kcal": 95,
+      "protein_g": 0.5,
+      "carbs_g": 25,
+      "fat_g": 0.3,
+      "fiber_g": 4.4
+    },
+    {
+      "time": "18:30",
+      "name": "Yogurt with sauce",
+      "category": "food",
+      "qty": "2 spoons (~40 g)",
+      "kcal": 40,
+      "protein_g": 2,
+      "carbs_g": 3,
+      "fat_g": 2,
+      "fiber_g": 0
     }
   ],
   "planned_workout": {
@@ -278,5 +300,6 @@
   "assumptions": [
     "Logged from the backlog doc (morning batch 12-18).",
     "Evening batch 12-18: schnitzel, cake bite, salads estimated; salads are a rough placeholder (no amounts given)."
-  ]
+  ],
+  "steps": 16000
 }
