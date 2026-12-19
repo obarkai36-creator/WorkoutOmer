@@ -8,29 +8,16 @@
   `git fetch && git merge --no-edit FETCH_HEAD`, then push).
 - Repo is public: never store other people's contact details.
 
-## Backlog mode (from 2026-12-14; moved to a Claude Doc 2026-12-19, per user)
-- The user writes entries in the Claude Doc "WorkoutOmer backlog"
-  https://claude.ai/artifact/G3S9BWHN3RsHkjB7BoQHxn (doc id
-  `79d00fa8-7dc3-4811-9c9e-b9aa4e6c101b`, body node `a7f77dc8-fa51`), one entry
-  per line under a day line (`19.12.26`). The old Google Doc is retired.
-- Two scheduled tasks (07:52 / 19:52 Israel) fire into this session. Each batch:
-  1. Read the doc (Claude Docs `read`, outline/view).
-  2. DELETE lines already starting with ✓ (they were logged last round and
-     kept one round for the user to check). Day lines with nothing left under
-     them go too.
-  3. Log every unmarked line; export + commit + push ONCE per batch.
-  4. Prefix each line just logged with "✓ " (don't change its words).
-  5. If the batch logged an EOD line, add the next day's date line (DD.MM.YY)
-     at the bottom of the doc so the user can just start typing.
-  6. Reply with a short summary (day totals vs targets, missing supplements,
-     next workout if one was logged).
-- If the user edits a ✓ line and removes the ✓, treat it as a correction:
-  fix the logged entry, then re-mark it.
-- Direct chat messages are still handled live as before.
-- EOD close-out (steps, retainers, `generate_dashboard.py --unified`) happens
-  in the batch that contains the EOD line, or the next morning's batch.
+## Daily entry mode (from 2026-12-19, per user)
+- The user sends the whole day in ONE chat message at day's end (often from a
+  phone widget). Log everything in that message in one pass: one export +
+  commit + push for the batch, close out the day (EOD), then reply with a short
+  summary (day totals vs targets, missing supplements, next workout).
+- The earlier backlog setups are retired: the Google Doc was trashed, the
+  Claude Doc backlog is unused, and both scheduled batch tasks are disabled.
+- Occasional mid-day messages are still logged live as before.
 
-## Logging pipeline (per batch)
+## Logging pipeline (per daily message)
 1. Edit `intake/data/intake/<date>.json` (items, sleep, caffeine_shots,
    steps, in_progress, micros_sperm_priority).
 2. Mirrors under `intake/data/metrics/`: sleep.json, ejaculation.json
