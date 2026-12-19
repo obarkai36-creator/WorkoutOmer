@@ -20,7 +20,9 @@
      them go too.
   3. Log every unmarked line; export + commit + push ONCE per batch.
   4. Prefix each line just logged with "✓ " (don't change its words).
-  5. Reply with a short summary (day totals vs targets, missing supplements,
+  5. If the batch logged an EOD line, add the next day's date line (DD.MM.YY)
+     at the bottom of the doc so the user can just start typing.
+  6. Reply with a short summary (day totals vs targets, missing supplements,
      next workout if one was logged).
 - If the user edits a ✓ line and removes the ✓, treat it as a correction:
   fix the logged entry, then re-mark it.
@@ -66,6 +68,9 @@
 - Program: Push / Pull / Legs + Cardio (`PROGRAM` in data.js;
   engine.js `programRecommendation()`). `PROGRAM.schedule`
   {"YYYY-MM-DD": day} forces a day (skipped once that day is logged).
+  `PROGRAM.queue` {since, order:[...]} forces an ORDER of upcoming sessions
+  (walks don't count as Cardio; only runs). Set 2026-12-19: Pull → Push →
+  Cardio → Legs.
 - 10K goal: 60-65 min by end of Feb 2027. `RUN_PLAN` in data.js (Base→12-21,
   Build→01-18, Specific→02-15, Taper→02-28); Push = easy run after lifting,
   Pull = quality run, Cardio = long run, Legs none. Baselines: quality 2 km

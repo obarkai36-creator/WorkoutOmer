@@ -788,6 +788,30 @@ function programRecommendation(data, workouts, sectionFat, now, bal, trends) {
     const next = Object.keys(P.schedule).sort().find((d) => d >= today && !(lastDone[P.schedule[d]] != null && ilDate(lastDone[P.schedule[d]]) === d));
     if (next && P.days[P.schedule[next]]) pick = ranked.find((r) => r.section === P.schedule[next]) || pick;
   }
+  // Ordered queue (PROGRAM.queue = { since: "YYYY-MM-DD", order: [day, ...] }):
+  // the next day in `order` not yet done since `since`, in sequence. Walks don't
+  // count as the Cardio day; only runs do.
+  if (P.queue && Array.isArray(P.queue.order)) {
+    const since = Date.parse(P.queue.since + "T00:00:00+02:00");
+    const classify = (w) => {
+      const counts = {};
+      let n = 0;
+      for (const ex of w.exercises) {
+        if (ex.kind !== "strength") continue;
+        const d = exDay[ex.name];
+        if (!d || d === "Cardio") continue;
+        counts[d] = (counts[d] || 0) + 1;
+        n++;
+      }
+      if (n === 0) return w.exercises.some((ex) => /Run/.test(ex.name)) ? "Cardio" : null;
+      const [d, c] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+      return c >= 2 || c / n >= 0.4 ? d : null;
+    };
+    const done = workouts.filter((w) => w.t >= since).sort((a, b) => a.t - b.t).map(classify);
+    let i = 0;
+    for (const d of done) if (d === P.queue.order[i]) i++;
+    if (i < P.queue.order.length) pick = ranked.find((r) => r.section === P.queue.order[i]) || pick;
+  }
   const day = P.days[pick.section];
   const holdLoad = !!(trends && trends.acwrZone === "danger");
   const snap = Object.fromEntries(data.SNAPSHOT.map((e) => [e.name, e]));

@@ -300,7 +300,7 @@ const PROGRAM = {
   name: "Push / Pull / Legs + Cardio",
   adopted: "2026-11-12",
   sessionsPerWeek: 4,
-  schedule: { "2026-12-18": "Cardio" }, // per user 2026-12-17: cardio (long run) on 12-18
+  queue: { since: "2026-12-19", order: ["Pull", "Push", "Cardio", "Legs"] }, // per user 2026-12-19: next sessions in this order
   targetExercises: 6, // trimmed 8 -> 6 on 2026-11-27 (per user) to make room for the 10K plan runs; 1 core + the run on Push/Pull
   coreRotation: [["Plank"], ["Hanging Knee Raise"], ["Pallof Press"], ["VKR"], ["Cable Crunch"], ["Side Plank"], ["VKR to Sides"], ["Dead Bug"]], // 1 per session since 2026-11-27 (10K plan)
   days: {
