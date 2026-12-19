@@ -9,7 +9,7 @@
 const COLORS = { good: "#16a34a", warn: "#d97706", bad: "#dc2626", muted: "#93a1c2" };
 const HUES = {
   nutrition: { a: "#6ee7b7", b: "#0d9488" }, training: { a: "#7dd3fc", b: "#2563eb" }, sperm: { a: "#e0aaff", b: "#ec4899" },
-  sleep: { a: "#a5b4fc", b: "#4f46e5" }, bodycomp: { a: "#7dd3fc", b: "#0284c7" }, supplements: { a: "#93a1c2", b: "#66709a" },
+  energy: { a: "#fcd34d", b: "#f59e0b" }, sleep: { a: "#a5b4fc", b: "#4f46e5" }, bodycomp: { a: "#7dd3fc", b: "#0284c7" }, supplements: { a: "#93a1c2", b: "#66709a" },
 };
 const MICRO_META = {
   zinc_mg: { label: "Zinc", unit: "mg", tip: "Zinc capsule, oysters, pumpkin seeds, beef" },
@@ -196,7 +196,9 @@ async function renderCurrent() {
   const streak = alcoholFreeStreak(state.current);
 
   content.innerHTML = `
-  <div class="section-eyebrow">Today</div>
+  ${renderToday(day, row, isLatest)}
+  <details class="full-overview">
+  <summary>Full overview <span class="sub">— energy read, status note, all tiles, insights</span></summary>
   <div class="strip">
     <div class="pill"><span class="dot" style="background:${row.workout_today ? COLORS.good : COLORS.muted}"></span>${row.workout_today ? `<b>${row.workout_type || "Workout"}</b> logged` : "Rest day"}</div>
     ${day.training_trends ? `<div class="pill"><span class="dot" style="background:${HUES.training.b}"></span>Load ratio <b>${fmt(day.training_trends.acwr,2)}</b> · zone: ${day.training_trends.acwrZone}</div>` : ""}
@@ -218,6 +220,7 @@ async function renderCurrent() {
   ${day.suggestions && day.suggestions.length ? `
   <div class="section-eyebrow">Insights <span class="sub">— generated from the logged history, current as of the latest day</span></div>
   <div class="panel"><h2>Suggestions</h2><ul class="tips">${day.suggestions.map((s) => `<li>💡 ${s}</li>`).join("")}</ul></div>` : ""}
+  </details>
   `;
 
   document.getElementById("footer").textContent = `Data generated ${state.index.generated} · ${state.index.days_logged} days logged`;
@@ -366,8 +369,9 @@ async function resolveLatestWeight(date) {
 /* ---------------- modal detail views ---------------- */
 function openDetail(key, day, isLatest) {
   const h = HUES[key];
-  const titles = { nutrition: "Nutrition", training: "Training", sperm: "Sperm Optimization", sleep: "Sleep", bodycomp: "Body Composition", supplements: "Supplements & Lifestyle" };
+  const titles = { energy: "Energy", nutrition: "Nutrition", training: "Training", sperm: "Sperm Optimization", sleep: "Sleep", bodycomp: "Body Composition", supplements: "Supplements & Lifestyle" };
   const subs = {
+    energy: "Today's read, all 5 energy factors, status note and insights",
     nutrition: "Macros, sperm-priority micros, and today's logged items", training: "Fatigue, load ratio, balance, aerobic, PRs",
     sperm: "Weekly composite score and contributing factors", sleep: "Duration and consistency", bodycomp: "Latest weigh-in and full history", supplements: "Compliance check, retainers, lifestyle events",
   };
@@ -377,7 +381,7 @@ function openDetail(key, day, isLatest) {
   const body = document.getElementById("modalBody");
   body.innerHTML = `<div class="loading">Loading…</div>`;
   document.getElementById("modalBackdrop").classList.add("open");
-  const renderers = { nutrition: renderNutritionDetail, training: renderTrainingDetail, sperm: renderSpermDetail, sleep: renderSleepDetail, bodycomp: renderBodyCompDetail, supplements: renderSupplementsDetail };
+  const renderers = { energy: renderEnergyDetail, nutrition: renderNutritionDetail, training: renderTrainingDetail, sperm: renderSpermDetail, sleep: renderSleepDetail, bodycomp: renderBodyCompDetail, supplements: renderSupplementsDetail };
   Promise.resolve(renderers[key](day, isLatest)).then((html) => {
     body.innerHTML = html;
     requestAnimationFrame(() => drawCharts(key, day));
@@ -826,8 +830,8 @@ document.addEventListener("click", async (ev) => {
     row.querySelector(".orlist").innerHTML = orList(others);
     return;
   }
-  if (ev.target.id === "copyPlan") {
-    const txt = recPlanText(), msg = document.getElementById("copyMsg");
+  if (ev.target.id === "copyPlan" || ev.target.id === "copyPlanToday") {
+    const txt = recPlanText(), msg = ev.target.nextElementSibling || document.getElementById("copyMsg");
     try { await navigator.clipboard.writeText(txt); msg.textContent = "Copied ✓"; }
     catch (e) {
       const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
@@ -837,3 +841,86 @@ document.addEventListener("click", async (ev) => {
     setTimeout(() => { if (msg) msg.textContent = ""; }, 2500);
   }
 });
+
+
+/* ---------------- Today screen (2026-12-19 redesign) ----------------
+ * One-screen summary on top; every existing detail modal is unchanged and
+ * one tap away; the previous overview lives intact in "Full overview". */
+function renderEnergyDetail(day) {
+  const hero = renderHero(day, day.energy_score, day.sperm_score).replace(/gEnergyHero/g, "gEnergyHeroModal");
+  const status = day.status_note ? `<div class="panel" style="margin-top:12px"><h2>Status note</h2><div class="status-note-text">${day.status_note}</div></div>` : "";
+  const tips = day.suggestions && day.suggestions.length ? `<div class="panel" style="margin-top:12px"><h2>Suggestions</h2><ul class="tips">${day.suggestions.map((s) => `<li>💡 ${s}</li>`).join("")}</ul></div>` : "";
+  return hero + status + tips;
+}
+
+function todayRecCard(day) {
+  const rec = day.training;
+  const recEx = rec.suggestedExercises || [];
+  window.__recOpts = recEx.map((e) => [{ name: e.name, best: e.best, target: e.target, isNew: e.isNew }]
+    .concat((e.alternatives || []).filter((a) => typeof a !== "string")));
+  window.__recOptional = recEx.map((e) => !!e.optional);
+  window.__recSel = window.__recSel && window.__recSel.length === recEx.length ? window.__recSel : recEx.map(() => 0);
+  const rows = recEx.map((e, i) => {
+    const opts = window.__recOpts[i], o = opts[window.__recSel[i]] || opts[0];
+    const others = opts.filter((x) => x !== o);
+    return `<tr data-ex="${i}"><td><span class="exname"><b>${o.name}</b>${o.isNew ? ' <span class="tag">new</span>' : ""}</span>${e.optional ? ' <span class="tag">opt</span>' : ""}${opts.length > 1 ? ` <button class="rot" data-rot="${i}" title="Switch to the next option">⇄ ${window.__recSel[i] + 1}/${opts.length}</button>` : ""}<div class="orlist">${orList(others)}</div></td><td>${o.best || "—"}</td><td class="num">—</td><td>${o.target ? o.target.text : ""}</td></tr>`;
+  }).join("");
+  return `
+  <div class="today-card">
+    <div class="today-card-head">
+      <div><div class="eyebrow-inline">Next session</div><div class="today-title" style="color:${HUES.training.b}">${rec.deload ? "Full-body deload" : rec.section}</div>
+      <div class="small muted">${rec.readyNow ? "Ready now" : "Rest " + fmt(rec.restHours,1) + "h"}${rec.suggestedCount ? ` · go for ${rec.suggestedCount} of ${rec.totalAvailable}` : ""}</div></div>
+      <div class="today-actions"><button class="copybtn" id="copyPlanToday">📋 Copy session</button><span class="small muted"></span>
+      <button class="linkbtn" data-open="training">Full training →</button></div>
+    </div>
+    <div class="today-scroll"><table class="datatable compact"><thead><tr><th>Exercise</th><th>Best</th><th class="num">1RM</th><th>Target</th></tr></thead><tbody>${rows}</tbody></table></div>
+  </div>`;
+}
+
+function todayDayWorkout(day) {
+  const wls = day.workout_logs && day.workout_logs.length ? day.workout_logs : (day.workout_log ? [day.workout_log] : []);
+  return `
+  <div class="today-card">
+    <div class="today-card-head"><div><div class="eyebrow-inline">Workout · ${state.current}</div>
+      <div class="today-title" style="color:${HUES.training.b}">${day.workout_today && wls.length ? wls.map((w) => w.type).join(" + ") : "Rest day"}</div></div>
+      <button class="linkbtn" data-open="training">Full training →</button></div>
+    ${day.workout_today && wls.length ? `<div class="small muted today-notes">${wls.map((w) => w.notes || "").join("<br>")}</div>` : ""}
+  </div>`;
+}
+
+function renderToday(day, row, isLatest) {
+  const m = day.macros, e = day.energy_score;
+  const supp = day.supplement_compliance || [];
+  const kpi = (key, label, main, sub, color) => `<button class="kpi" data-open="${key}"><div class="kpi-k">${label}</div><div class="kpi-v" style="color:${color || "var(--text-1)"}">${main}</div><div class="kpi-s">${sub}</div></button>`;
+  const sleepOk = day.sleep && day.sleep.duration_hours >= 7 && day.sleep.duration_hours <= 9;
+  const kpis = [
+    kpi("nutrition", "Calories", `${fmt(m.calories.consumed)}<small>/${m.calories.target}</small>`, day.exclude_from_monthly_macros ? "not fully tracked" : `${m.calories.pct ?? "—"}% of target`, HUES.nutrition.b),
+    kpi("nutrition", "Protein", `${fmt(m.protein_g.consumed)}<small>/${m.protein_g.target}g</small>`, `carbs ${fmt(m.carbs_g.consumed)} · fat ${fmt(m.fat_g.consumed)} · fiber ${fmt(m.fiber_g.consumed)}`, HUES.nutrition.b),
+    kpi("sleep", "Sleep", day.sleep ? `${fmt(day.sleep.duration_hours,1)}<small>h</small>` : "—", day.sleep ? `${day.sleep.sleep_start}–${day.sleep.sleep_end}${sleepOk ? "" : " · off target"}` : "not logged", HUES.sleep.b),
+    kpi("supplements", "Steps", day.steps ? fmt(day.steps) : "—", day.steps ? "logged" : "not logged yet", COLORS.good),
+    kpi("energy", "Energy", e ? `${e.overall}` : "—", e ? e.band.label : "no score", HUES.energy.b),
+    kpi("sperm", "Sperm score", day.sperm_score ? `${day.sperm_score.overall}` : "🔒", day.sperm_trend ? `90-day ${day.sperm_trend.overall}` : (day.sperm_score ? day.sperm_score.band.label : "locked"), HUES.sperm.b),
+  ].join("");
+  const suppChips = supp.map((s) => { const ok = s.taken || s.met_via_food; return `<span class="schip ${ok ? "ok" : "miss"}">${ok ? "✓" : "!"} ${s.label.replace(/ \(.*\)$/, "")}</span>`; }).join("");
+  const workout = isLatest && day.training ? todayRecCard(day) : todayDayWorkout(day);
+  return `
+  <div class="today">
+    <div class="kpis">${kpis}</div>
+    <button class="supp-row" data-open="supplements"><span class="supp-k">Supplements ${supp.filter((s) => s.taken || s.met_via_food).length}/${supp.length}</span>${suppChips}<span class="supp-extra">☕ ${day.caffeine_shots ?? "—"} · 🦷 ${day.retainers ? (day.retainers.worn ? "worn" : "skipped") : "—"}</span></button>
+    ${workout}
+    <div class="navchips">
+      <button data-open="nutrition">Nutrition</button><button data-open="training">Training</button><button data-open="sleep">Sleep</button>
+      <button data-open="sperm">Sperm</button><button data-open="bodycomp">Body</button><button data-open="supplements">Supplements</button><button data-open="energy">Energy</button>
+      <a class="navlink" href="../runner/">Runner app ↗</a>
+    </div>
+  </div>`;
+}
+
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest && ev.target.closest("[data-open]");
+  if (!b || ev.target.closest("[data-rot]") || ev.target.id === "copyPlanToday") return;
+  const day = state.cache[state.current];
+  if (day) openDetail(b.dataset.open, day, state.current === state.latestDate);
+});
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

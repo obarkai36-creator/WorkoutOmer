@@ -73,7 +73,10 @@
 
 ## Site (`docs/`, GitHub Pages)
 - Bump `?v=` in docs/index.html whenever app.js/style.css change
-  (currently `20261204-1`).
+  (currently `20261219-1`). Today screen (2026-12-19): `renderToday()` on
+  top, previous overview intact in a collapsible "Full overview", installable
+  (docs/manifest.webmanifest + network-first docs/sw.js). Pre-redesign copy in
+  docs/_archive/pre-today-2026-12-19/.
 - Never drop a panel just because its data is empty — show an empty state.
 - Copy button includes optional rows.
 
