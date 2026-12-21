@@ -2,21 +2,21 @@
   "_note": "Training sessions (manually mirrored from ../data.js) + a live report_snapshot computed by sync_training_snapshot.mjs from ../data.js + ../engine.js — run that script after editing data.js so this stays correlated with the workout dashboard.",
   "report_snapshot": {
     "report_date": "2026-12-21",
-    "latest_session": "Walk — 6.5 km @ 10:20/km (Omer Runner, auto-logged) · ~484 kcal (net 388; ACSM walking, 2.5% grade, 82.1 kg) · splits 9:59, 10:30, 9:28, 10:15, 10:58, 10:52",
-    "sessions_logged": 113,
-    "sessions_per_week": 3.8,
+    "latest_session": "Run — 3.4 km @ 6:20/km (Omer Runner, auto-logged) · ~324 kcal (net 294; ACSM running, 1.1% grade, 82.1 kg) · splits 6:19, 6:06, 6:20",
+    "sessions_logged": 114,
+    "sessions_per_week": 4,
     "typical_time": "afternoon",
-    "aerobic_28d_km": 38.6,
-    "aerobic_sessions_28d": 9,
-    "avg_pace": "10:01/km",
+    "aerobic_28d_km": 41.9,
+    "aerobic_sessions_28d": 10,
+    "avg_pace": "9:57/km",
     "avg_hr": 142,
-    "acwr": 0.64,
+    "acwr": 0.71,
     "recommended_next": "Pull day",
     "alerts": [
-      "Load ratio 0.64 (<0.8). A normal training week will bring this back up.",
+      "Load ratio 0.71 (<0.8). A normal training week will bring this back up.",
       "Nothing acutely concerning. The notes below are housekeeping, not warnings."
     ],
-    "next_run": "Quality run 3.4 km @ 7:29/km"
+    "next_run": "Quality run 3.4 km @ 7:10/km"
   },
   "entries": [
     {
@@ -810,6 +810,18 @@
       "weight_kg_used": 82.1,
       "_source": "omer-runner",
       "run_id": "run-202612191227-3mxr"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "Outdoor Run",
+      "duration_min": 22,
+      "intensity": "moderate",
+      "notes": "3.4 km · 6:20/km · +39 m",
+      "kcal": 324,
+      "net_kcal": 294,
+      "weight_kg_used": 82.1,
+      "_source": "omer-runner",
+      "run_id": "run-202612212108-s9us"
     }
   ]
 }

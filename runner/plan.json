@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-21T10:42:31.310Z",
+  "generatedAt": "2026-12-21T19:29:52.448Z",
   "nextRun": {
     "type": "Quality run",
     "kind": "quality",
     "planText": "Run/walk 6-8 × (2 min run / 1 min walk)",
-    "goalText": "3.4 km @ 7:29/km",
+    "goalText": "3.4 km @ 7:10/km",
     "durationGoalMin": null,
     "distanceKm": 3.4,
-    "targetPaceMinKm": 7.48,
+    "targetPaceMinKm": 7.16,
     "paceRange": [
-      7.28,
-      7.68
+      6.96,
+      7.36
     ],
-    "targetPace": "7:29/km",
-    "paceRangeText": "7:17–7:41/km",
+    "targetPace": "7:10/km",
+    "paceRangeText": "6:58–7:22/km",
     "hrCap": 148,
     "notBefore": null,
     "why": [
       "10K plan · Base phase (until 2026-12-21) · goal 10K in 60-65 min (~6:00-6:30/km) by end of Feb 2027.",
       "Scheduled with your Pull day.",
-      "1 runs in the last 7 days (weekly aerobic target 3); last run 5.51 km @ 6:40/km on 2026-12-18."
+      "2 runs in the last 7 days (weekly aerobic target 3); last run 3.4 km @ 6:20/km on 2026-12-21."
     ],
     "liftingNext": "Pull"
   },
@@ -53,15 +53,24 @@
   },
   "stats": {
     "typicalRunKm": 3.4,
-    "medianPace": "6:59/km",
-    "daysSinceLastRun": 3,
-    "runsThisWeek": 1,
+    "medianPace": "6:40/km",
+    "daysSinceLastRun": 0,
+    "runsThisWeek": 2,
     "weeklyTarget": 3,
-    "km7": 12,
-    "km28": 38.6,
+    "km7": 15.4,
+    "km28": 41.9,
     "longest": 13.35
   },
   "recent": [
+    {
+      "date": "2026-12-21",
+      "name": "Outdoor Run",
+      "km": 3.4,
+      "min": 21.53,
+      "pace": "6:20/km",
+      "kcal": 324,
+      "hr": null
+    },
     {
       "date": "2026-12-19",
       "name": "Outdoor Walk",
@@ -159,15 +168,6 @@
       "min": 24.02,
       "pace": "6:59/km",
       "kcal": 313,
-      "hr": null
-    },
-    {
-      "date": "2026-11-09",
-      "name": "Incline Walk",
-      "km": 4.93,
-      "min": 63.92,
-      "pace": "12:58/km",
-      "kcal": 545,
       "hr": null
     }
   ]
