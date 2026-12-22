@@ -337,6 +337,12 @@ function withPlan(t, best, iso, bar) {
   return t;
 }
 function nextLiftTarget(e, holdLoad) {
+  // SNAPSHOT `stayAtWeight: "<reason>"`: the user asked to stay at the latest
+  // weight (e.g. form rebuild) — repeat it instead of rebuilding to best.
+  if (e.stayAtWeight && e.latest) {
+    const what = `${planLoad(e.latest)} × ${e.latest.sets}×${e.latest.reps}`;
+    return withPlan({ status: "hold", text: `Stay at ${what} (form)`, note: `Staying at this weight — ${e.stayAtWeight}. Best is ${e.best?.text || "n/a"}.` }, e.latest, e.iso, e.bar);
+  }
   const t = nextLiftTargetBase(e, holdLoad);
   return e.best ? withPlan(t, e.best, e.iso, e.bar) : t;
 }

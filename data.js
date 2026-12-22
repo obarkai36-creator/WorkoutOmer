@@ -365,14 +365,14 @@ const SNAPSHOT = [
 
   // ---- Back ----
   { name: "Diverging Seated Row",    section: "Back", latest: { sets: 4, reps: 8, weight: 100, text: "100kg × 4×8 (repeat; not a PR by est. 1RM)" }, best: { sets: 4, reps: 12, weight: 97, text: "97kg × 4×12" } },
-  { name: "Pull-Ups (Bodyweight)", section: "Back", latest: { sets: 3, reps: 5, weight: 82.1, text: "BW × 3×5 (new PR)" }, best: { sets: 3, reps: 5, weight: 82.1, text: "BW × 3×5" } },
+  { name: "Pull-Ups (Bodyweight)", section: "Back", latest: { sets: 3, reps: 5, weight: 82.1, text: "BW × 3×5 (ties best)" }, best: { sets: 3, reps: 5, weight: 82.1, text: "BW × 3×5" } },
   { name: "Low Row", section: "Back", latest: { sets: 3, reps: 12, weight: 79, text: "79kg × 3×12 (3 sets vs 4 at best)" }, best: { sets: 4, reps: 12, weight: 79, text: "79kg × 4×12" } },
   { name: "Row Machine",             section: "Back", latest: { sets: 4, reps: 8, weight: 85.5, text: "85.5kg × 4×8 (hotel gym, first logged)" }, best: { sets: 4, reps: 8, weight: 85.5, text: "85.5kg × 4×8" } },
   { name: "Lat Pulldown (Triangle)", section: "Back", latest: { sets: 3, reps: 10, weight: 77, text: "77kg × 3×10 (new PR)" }, best: { sets: 3, reps: 10, weight: 77, text: "77kg × 3×10" } },
   { name: "Lat Pulldown (Wide Grip)", section: "Back", latest: { sets: 3, reps: 6, weight: 79, text: "79kg × 3×6" }, best: { sets: 3, reps: 10, weight: 75, text: "75kg × 3×10" } },
-  { name: "Reverse Incline DB Row", section: "Back", latest: { sets: 4, reps: 8, weight: 56, text: "28kg each × 4×8 (as suggested, +2kg)" }, best: { sets: 4, reps: 12, weight: 52, text: "26kg each × 4×12" } },
-  { name: "Dumbbell Pullover",       section: "Back", latest: { sets: 4, reps: 11, weight: 22.5, text: "22.5kg × 4×11 (new PR)" }, best: { sets: 4, reps: 11, weight: 22.5, text: "22.5kg × 4×11" } },
-  { name: "Dead Hang",               section: "Back", iso: true, latest: { scheme: [ { sets: 1, seconds: 30, weight: 81.00 }, { sets: 1, seconds: 30, weight: 81.00 }, { sets: 1, seconds: 30, weight: 81.00 } ], text: "30s + 30s + 30s (ties best total hold time, more even distribution)" }, best: { scheme: [ { sets: 1, seconds: 35, weight: 81.00 }, { sets: 1, seconds: 30, weight: 81.00 }, { sets: 1, seconds: 25, weight: 81.00 } ], text: "35s + 30s + 25s" } },
+  { name: "Reverse Incline DB Row", section: "Back", latest: { sets: 4, reps: 12, weight: 52, text: "26kg each × 4×12 (ties best)" }, best: { sets: 4, reps: 12, weight: 52, text: "26kg each × 4×12" } },
+  { name: "Dumbbell Pullover",       section: "Back", latest: { sets: 4, reps: 8, weight: 24, text: "24kg × 4×8 (heaviest yet; not a PR by est. 1RM)" }, best: { sets: 4, reps: 11, weight: 22.5, text: "22.5kg × 4×11" } },
+  { name: "Dead Hang",               section: "Back", iso: true, latest: { sets: 1, seconds: 40, weight: 82.1, text: "BW × 1×40s (single hang, longest yet)" }, best: { sets: 1, seconds: 40, weight: 82.1, text: "BW × 1×40s" } }, // single hang permanently since 2026-12-22 (per user); old 3-set best was 35s + 30s + 25s
 
   // ---- Shoulders ----
   { name: "Converging Shoulder Press", section: "Shoulders", latest: { sets: 3, reps: 9, weight: 79, text: "79kg × 3×9 (new PR)" }, best: { sets: 3, reps: 9, weight: 79, text: "79kg × 3×9" } },
@@ -384,8 +384,8 @@ const SNAPSHOT = [
   { name: "Shoulder Shrugs",           section: "Shoulders", latest: { sets: 3, reps: 11, weight: 52, text: "26kg each × 3×11 (new PR, as suggested)" }, best: { sets: 3, reps: 11, weight: 52, text: "26kg each × 3×11" } },
   { name: "Farmer's Hold",             section: "Shoulders", iso: true, latest: { sets: 4, seconds: 40, weight: 48, text: "24kg each × 4×40s (ties best)" }, best: { sets: 4, seconds: 40, weight: 48, text: "24kg each × 4×40s" } },
   { name: "Low Pulley Bar Curl", section: "Arms", latest: { sets: 4, reps: 8, weight: 46, text: "46kg × 4×8 (first logged)" }, best: { sets: 4, reps: 8, weight: 46, text: "46kg × 4×8" } },
-  { name: "Cable External Rotation", section: "Shoulders", latest: { sets: 4, reps: 4, weight: 9, text: "9kg × 4×4 each side (first logged)" }, best: { sets: 4, reps: 4, weight: 9, text: "9kg × 4×4 each side" } },
-  { name: "Cable Face Pull", section: "Shoulders", latest: { sets: 4, reps: 8, weight: 46, text: "46kg × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 46, text: "46kg × 4×8" } },
+  { name: "Cable External Rotation", section: "Shoulders", latest: { sets: 4, reps: 6, weight: 9, text: "9kg × 4×6 each side (new PR)" }, best: { sets: 4, reps: 6, weight: 9, text: "9kg × 4×6 each side" } },
+  { name: "Cable Face Pull", section: "Shoulders", latest: { sets: 4, reps: 8, weight: 50, text: "50kg × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 50, text: "50kg × 4×8" } },
 
   // ---- Arms: Triceps ----
   { name: "Flat DB Triceps Extension",        section: "Arms", latest: { sets: 4, reps: 6, weight: 35, text: "17.5kg each × 4×6" }, best: { sets: 4, reps: 6, weight: 35, text: "17.5kg each × 4×6" } },
@@ -396,11 +396,11 @@ const SNAPSHOT = [
   { name: "Single-Hand DB Triceps Extension", section: "Arms", latest: { sets: 4, reps: 5, weight: 21, text: "21kg each × 4×5 (new PR, heavier)" }, best: { sets: 4, reps: 5, weight: 21, text: "21kg each × 4×5" } },
 
   // ---- Arms: Biceps / Forearms ----
-  { name: "Incline Hammer Curl", section: "Arms", latest: { sets: 3, reps: 10, weight: 16, text: "16kg each × 3×10 (new PR)" }, best: { sets: 3, reps: 10, weight: 16, text: "16kg each × 3×10" } },
-  { name: "Incline DB Curl",      section: "Arms", latest: { sets: 4, reps: 10, weight: 12, text: "12kg each × 4×10 (lighter session, below the 20kg each×3×6 best)" }, best: { sets: 3, reps: 6, weight: 20, text: "20kg each × 3×6" } },
+  { name: "Incline Hammer Curl", section: "Arms", stayAtWeight: "rebuilding form (per user 2026-12-22)", latest: { sets: 4, reps: 8, weight: 16, text: "16kg each × 4×8 (form rebuild)" }, best: { sets: 3, reps: 10, weight: 16, text: "16kg each × 3×10" } },
+  { name: "Incline DB Curl",      section: "Arms", stayAtWeight: "rebuilding form (per user 2026-12-22)", latest: { sets: 3, reps: 8, weight: 16, text: "16kg each × 3×8 (form rebuild)" }, best: { sets: 3, reps: 6, weight: 20, text: "20kg each × 3×6" } },
   { name: "Hammer Curl",          section: "Arms", latest: { sets: 4, reps: 10, weight: 20, text: "20kg × 4×10" }, best: { sets: 4, reps: 10, weight: 20, text: "20kg × 4×10" } },
   { name: "Preacher Curl",        section: "Arms", latest: { sets: 3, reps: 7, weight: 35, text: "12.5kg each + bar × 3×7" }, best: { sets: 3, reps: 7, weight: 35, text: "12.5kg each + bar × 3×7" } },
-  { name: "EZ Bar Curl", section: "Arms", bar: 10, latest: { sets: 3, reps: 8, weight: 32.5, text: "11.25kg each side + 10kg bar × 3×8 (as suggested, +2.5kg)" }, best: { sets: 3, reps: 12, weight: 30, text: "10kg each side + 10kg bar × 3×12" } },
+  { name: "EZ Bar Curl", section: "Arms", bar: 10, latest: { sets: 4, reps: 8, weight: 30, text: "10kg each side + 10kg bar × 4×8 (below best)" }, best: { sets: 3, reps: 12, weight: 30, text: "10kg each side + 10kg bar × 3×12" } },
   { name: "Low Pulley Biceps Curl", section: "Arms", latest: { sets: 4, reps: 8, weight: 36, text: "36kg × 4×8 (first logged)" }, best: { sets: 4, reps: 8, weight: 36, text: "36kg × 4×8" } },
   { name: "Biceps Curl Machine",  section: "Arms", latest: { sets: 2, reps: 6, weight: 45, text: "45kg × 2×6" }, best: { sets: 3, reps: 6, weight: 45, text: "45kg × 3×6" } },
   { name: "Half Curl",            section: "Arms", latest: { sets: 4, reps: 5, weight: 36, text: "18kg each × 4×5" }, best: { sets: 4, reps: 5, weight: 36, text: "18kg each × 4×5" } },
@@ -436,7 +436,7 @@ const SNAPSHOT = [
   { name: "VKR", section: "Core", latest: { sets: 4, reps: 8, weight: 80.25, text: "BW × 4×8" }, best: { sets: 4, reps: 12, weight: 80.25, text: "BW × 4×12" } },
   { name: "Pallof Press", section: "Core", latest: { sets: 4, reps: 9, weight: 18, text: "18kg × 4×9 each side (new PR)" }, best: { sets: 4, reps: 9, weight: 18, text: "18kg × 4×9" } },
   { name: "Back Extension (45°)", section: "Legs", latest: { sets: 4, reps: 8, weight: 80.45, text: "BW × 4×8 (first logged)" }, best: { sets: 4, reps: 8, weight: 80.45, text: "BW × 4×8" } },
-  { name: "Side Plank", section: "Core", iso: true, latest: { sets: 2, seconds: 30, weight: 80.25, text: "BW × 2×30s each side (new PR)" }, best: { sets: 2, seconds: 30, weight: 80.25, text: "BW × 2×30s each side" } },
+  { name: "Side Plank", section: "Core", iso: true, latest: { sets: 1, seconds: 35, weight: 82.1, text: "BW × 1×35s each side (longest hold; 1 set vs 2 at best)" }, best: { sets: 2, seconds: 30, weight: 80.25, text: "BW × 2×30s each side" } },
   { name: "Hanging Knee Raise", section: "Core", latest: { sets: 4, reps: 9, weight: 80.25, text: "BW × 4×9 (new PR)" }, best: { sets: 4, reps: 9, weight: 80.25, text: "BW × 4×9" } },
   { name: "Standing Cable Chest Press", section: "Chest", latest: { sets: 4, reps: 8, weight: 36, text: "18kg each side × 4×8 (first logged)" }, best: { sets: 4, reps: 8, weight: 36, text: "18kg each side × 4×8" } },
   { name: "Low-to-High Cable Press", section: "Chest", latest: { sets: 4, reps: 8, weight: 28, text: "14kg each side × 4×8 (new PR)" }, best: { sets: 4, reps: 8, weight: 28, text: "14kg each side × 4×8" } },
@@ -461,9 +461,26 @@ const SNAPSHOT = [
  * log real timestamps. Today's session time is set to this morning.
  */
 const WORKOUTS = [
+  // 22 Dec — Pull (morning, clock time not given)
+  {
+    datetime: "2026-12-22T07:00", timeUnknown: true, note: "Pull day (morning, clock time not given, placeholder 07:00). Pull-Ups BW×3×5 (ties best). Reverse Incline DB Row 26kg each×4×12 (ties best). Cable Face Pull 50kg×4×8 (new PR). Incline DB Curl 16kg each×3×8 and Incline Hammer Curl 16kg each×4×8 (staying at this weight to rebuild form, per user). EZ Bar Curl 10kg each side + 10kg bar×4×8. Dumbbell Pullover 24kg×4×8 (heaviest yet). Cable External Rotation 9kg×4×6 each side (new PR). Dead Hang 1×40s (single hang from now on). Core: Side Plank 1×35s each side. Quality run was done the evening before (3.4 km, 21 Dec).",
+    exercises: [
+      { name: "Pull-Ups (Bodyweight)", sets: [ { reps: 5 }, { reps: 5 }, { reps: 5 } ] },
+      { name: "Reverse Incline DB Row", sets: [ { reps: 12, weight: 52 }, { reps: 12, weight: 52 }, { reps: 12, weight: 52 }, { reps: 12, weight: 52 } ] },
+      { name: "Cable Face Pull", sets: [ { reps: 8, weight: 50 }, { reps: 8, weight: 50 }, { reps: 8, weight: 50 }, { reps: 8, weight: 50 } ] },
+      { name: "Incline DB Curl", sets: [ { reps: 8, weight: 16 }, { reps: 8, weight: 16 }, { reps: 8, weight: 16 } ] },
+      { name: "EZ Bar Curl", sets: [ { reps: 8, weight: 30 }, { reps: 8, weight: 30 }, { reps: 8, weight: 30 }, { reps: 8, weight: 30 } ] },
+      { name: "Incline Hammer Curl", sets: [ { reps: 8, weight: 16 }, { reps: 8, weight: 16 }, { reps: 8, weight: 16 }, { reps: 8, weight: 16 } ] },
+      { name: "Dumbbell Pullover", sets: [ { reps: 8, weight: 24 }, { reps: 8, weight: 24 }, { reps: 8, weight: 24 }, { reps: 8, weight: 24 } ] },
+      { name: "Cable External Rotation", sets: [ { reps: 6, weight: 9 }, { reps: 6, weight: 9 }, { reps: 6, weight: 9 }, { reps: 6, weight: 9 } ] },
+      { name: "Dead Hang", sets: [ { seconds: 40 } ] },
+      { name: "Side Plank", sets: [ { seconds: 35 } ] },
+    ],
+  },
+
   // 2026-12-21 — Outdoor Run auto-logged by Omer Runner
   {
-    datetime: "2026-12-21T21:08", runId: "run-202612212108-s9us", note: "Run — 3.4 km @ 6:20/km (Omer Runner, auto-logged) · ~324 kcal (net 294; ACSM running, 1.1% grade, 82.1 kg) · splits 6:19, 6:06, 6:20",
+    datetime: "2026-12-21T21:08", runId: "run-202612212108-s9us", note: "Run — 3.4 km @ 6:20/km (Omer Runner, auto-logged) · ~324 kcal (net 294; ACSM running, 1.1% grade, 82.1 kg) · splits 6:19, 6:06, 6:20 · counted as the quality run for the 22 Dec Pull session (per user)",
     exercises: [
       { name: "Outdoor Run", distanceKm: 3.4, durationMin: 21.53, elevationGainM: 39, kcal: 324 },
     ],

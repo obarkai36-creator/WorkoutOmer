@@ -2,18 +2,17 @@
   "_note": "Training sessions (manually mirrored from ../data.js) + a live report_snapshot computed by sync_training_snapshot.mjs from ../data.js + ../engine.js — run that script after editing data.js so this stays correlated with the workout dashboard.",
   "report_snapshot": {
     "report_date": "2026-12-22",
-    "latest_session": "Run — 3.4 km @ 6:20/km (Omer Runner, auto-logged) · ~324 kcal (net 294; ACSM running, 1.1% grade, 82.1 kg) · splits 6:19, 6:06, 6:20",
-    "sessions_logged": 114,
-    "sessions_per_week": 4,
+    "latest_session": "Pull day (morning, clock time not given, placeholder 07:00). Pull-Ups BW×3×5 (ties best). Reverse Incline DB Row 26kg each×4×12 (ties best). Cable Face Pull 50kg×4×8 (new PR). Incline DB Curl 16kg each×3×8 and Incline Hammer Curl 16kg each×4×8 (staying at this weight to rebuild form, per user). EZ Bar Curl 10kg each side + 10kg bar×4×8. Dumbbell Pullover 24kg×4×8 (heaviest yet). Cable External Rotation 9kg×4×6 each side (new PR). Dead Hang 1×40s (single hang from now on). Core: Side Plank 1×35s each side. Quality run was done the evening before (3.4 km, 21 Dec).",
+    "sessions_logged": 115,
+    "sessions_per_week": 4.3,
     "typical_time": "afternoon",
     "aerobic_28d_km": 41.9,
     "aerobic_sessions_28d": 10,
     "avg_pace": "9:57/km",
     "avg_hr": 142,
-    "acwr": 0.57,
-    "recommended_next": "Pull day",
+    "acwr": 1.09,
+    "recommended_next": "Push day",
     "alerts": [
-      "Load ratio 0.57 (<0.8). A normal training week will bring this back up.",
       "Nothing acutely concerning. The notes below are housekeeping, not warnings."
     ],
     "next_run": "Quality run 3 min (~0.5 km) @ 6:00/km"
@@ -822,6 +821,14 @@
       "weight_kg_used": 82.1,
       "_source": "omer-runner",
       "run_id": "run-202612212108-s9us"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "Strength — Pull (PPL)",
+      "duration_min": 70,
+      "intensity": "moderate",
+      "notes": "Pull (morning): PRs on Cable Face Pull, Cable External Rotation, Dead Hang (single 40s); curls at 16kg for form. Quality run done the evening before. Duration estimated.",
+      "_source": "manual log"
     }
   ]
 }

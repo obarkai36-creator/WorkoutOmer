@@ -69,6 +69,10 @@
   `training_full.json` recommendation with each target.
 - Ad-hoc adjusted plans → day file `planned_workout` {section, note,
   exercises:[{name,last,target,reasoning}]}.
+- Form rebuild (2026-12-22, per user): Incline DB Curl and Incline Hammer Curl
+  stay at 16kg each until the user says otherwise. SNAPSHOT `stayAtWeight`
+  makes the target repeat the latest session; remove it to resume progression.
+- Dead Hang is a single hang permanently (2026-12-22, per user), never multi-set.
 - Push/pull corrective bias only if `bal.pushPull` leaves 0.8-1.3.
 
 ## Site (`docs/`, GitHub Pages)
