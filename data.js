@@ -480,7 +480,7 @@ const WORKOUTS = [
 
   // 2026-12-21 — Outdoor Run auto-logged by Omer Runner
   {
-    datetime: "2026-12-21T21:08", runId: "run-202612212108-s9us", note: "Run — 3.4 km @ 6:20/km (Omer Runner, auto-logged) · ~324 kcal (net 294; ACSM running, 1.1% grade, 82.1 kg) · splits 6:19, 6:06, 6:20 · counted as the quality run for the 22 Dec Pull session (per user)",
+    datetime: "2026-12-21T21:08", runId: "run-202612212108-s9us", note: "Run — 3.4 km @ 6:20/km (Omer Runner, auto-logged) · ~324 kcal (net 294; ACSM running, 1.1% grade, 82.1 kg) · splits 6:19, 6:06, 6:20 · run/walk intervals at 2 min run : 1 min walk across the 21.5 min (~7 rounds), counted as the quality run for the 22 Dec Pull session (per user)",
     exercises: [
       { name: "Outdoor Run", distanceKm: 3.4, durationMin: 21.53, elevationGainM: 39, kcal: 324 },
     ],

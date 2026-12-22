@@ -1,5 +1,5 @@
 {
-  "now": 1797945624444,
+  "now": 1797950363175,
   "workouts": [
     {
       "datetime": "2026-12-22T07:00",
@@ -272,7 +272,7 @@
     {
       "datetime": "2026-12-21T21:08",
       "runId": "run-202612212108-s9us",
-      "note": "Run — 3.4 km @ 6:20/km (Omer Runner, auto-logged) · ~324 kcal (net 294; ACSM running, 1.1% grade, 82.1 kg) · splits 6:19, 6:06, 6:20 · counted as the quality run for the 22 Dec Pull session (per user)",
+      "note": "Run — 3.4 km @ 6:20/km (Omer Runner, auto-logged) · ~324 kcal (net 294; ACSM running, 1.1% grade, 82.1 kg) · splits 6:19, 6:06, 6:20 · run/walk intervals at 2 min run : 1 min walk across the 21.5 min (~7 rounds), counted as the quality run for the 22 Dec Pull session (per user)",
       "exercises": [
         {
           "name": "Outdoor Run",
@@ -13237,15 +13237,15 @@
       "key": "back",
       "label": "Back",
       "section": "Back",
-      "pct": 44,
-      "readyInHours": 23.3,
+      "pct": 43,
+      "readyInHours": 22,
       "ready": false
     },
     "shoulders": {
       "key": "shoulders",
       "label": "Shoulders",
       "section": "Shoulders",
-      "pct": 29,
+      "pct": 28,
       "readyInHours": 0,
       "ready": true
     },
@@ -13253,8 +13253,8 @@
       "key": "biceps",
       "label": "Biceps",
       "section": "Arms",
-      "pct": 63,
-      "readyInHours": 29.9,
+      "pct": 61,
+      "readyInHours": 28.5,
       "ready": false
     },
     "triceps": {
@@ -13269,7 +13269,7 @@
       "key": "forearms",
       "label": "Forearms",
       "section": "Arms",
-      "pct": 25,
+      "pct": 24,
       "readyInHours": 0,
       "ready": true
     },
@@ -13325,7 +13325,7 @@
       "key": "cardio",
       "label": "Cardio",
       "section": "Cardio",
-      "pct": 23,
+      "pct": 22,
       "readyInHours": 0,
       "ready": true
     }
@@ -13348,29 +13348,29 @@
     },
     "Back": {
       "section": "Back",
-      "pct": 44,
-      "readyInHours": 23.3,
+      "pct": 43,
+      "readyInHours": 22,
       "muscles": [
         {
           "key": "back",
           "label": "Back",
           "section": "Back",
-          "pct": 44,
-          "readyInHours": 23.3,
+          "pct": 43,
+          "readyInHours": 22,
           "ready": false
         }
       ]
     },
     "Shoulders": {
       "section": "Shoulders",
-      "pct": 29,
+      "pct": 28,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
-          "pct": 29,
+          "pct": 28,
           "readyInHours": 0,
           "ready": true
         }
@@ -13378,22 +13378,22 @@
     },
     "Arms": {
       "section": "Arms",
-      "pct": 31,
-      "readyInHours": 29.9,
+      "pct": 30,
+      "readyInHours": 28.5,
       "muscles": [
         {
           "key": "biceps",
           "label": "Biceps",
           "section": "Arms",
-          "pct": 63,
-          "readyInHours": 29.9,
+          "pct": 61,
+          "readyInHours": 28.5,
           "ready": false
         },
         {
           "key": "forearms",
           "label": "Forearms",
           "section": "Arms",
-          "pct": 25,
+          "pct": 24,
           "readyInHours": 0,
           "ready": true
         },
@@ -13471,14 +13471,14 @@
     },
     "Cardio": {
       "section": "Cardio",
-      "pct": 23,
+      "pct": 22,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "cardio",
           "label": "Cardio",
           "section": "Cardio",
-          "pct": 23,
+          "pct": 22,
           "readyInHours": 0,
           "ready": true
         }
@@ -15217,8 +15217,8 @@
     "weeks": [
       {
         "label": "-5w",
-        "stress": 791,
-        "sessions": 4,
+        "stress": 619,
+        "sessions": 3,
         "acwr": 1.28
       },
       {
@@ -15264,9 +15264,9 @@
     "fatigue": 12,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-22T13:20:24.444Z",
+    "readyAt": "2026-12-22T14:39:23.175Z",
     "neverLogged": false,
-    "daysSince": 4.7,
+    "daysSince": 4.8,
     "suggestedExercises": [
       {
         "name": "Incline Dumbbell Bench Press",
@@ -15711,7 +15711,7 @@
         "section": "Push",
         "fatigue": 12,
         "readyInHours": 0,
-        "daysSince": 4.7
+        "daysSince": 4.8
       },
       {
         "section": "Cardio",
@@ -15721,8 +15721,8 @@
       },
       {
         "section": "Pull",
-        "fatigue": 44,
-        "readyInHours": 23.3,
+        "fatigue": 43,
+        "readyInHours": 22,
         "daysSince": 0.3
       }
     ],
