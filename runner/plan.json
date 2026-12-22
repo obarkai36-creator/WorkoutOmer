@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-12-21T19:29:52.448Z",
+  "generatedAt": "2026-12-22T10:20:42.801Z",
   "nextRun": {
     "type": "Quality run",
     "kind": "quality",
-    "planText": "Run/walk 6-8 × (2 min run / 1 min walk)",
-    "goalText": "3.4 km @ 7:10/km",
-    "durationGoalMin": null,
-    "distanceKm": 3.4,
-    "targetPaceMinKm": 7.16,
+    "planText": "Intervals: 5 × 3 min at ~6:00/km, 2 min easy jog between",
+    "goalText": "3 min (~0.5 km) @ 6:00/km",
+    "durationGoalMin": 3,
+    "distanceKm": 0.5,
+    "targetPaceMinKm": 6,
     "paceRange": [
-      6.96,
-      7.36
+      5.9,
+      6.1
     ],
-    "targetPace": "7:10/km",
-    "paceRangeText": "6:58–7:22/km",
+    "targetPace": "6:00/km",
+    "paceRangeText": "5:54–6:06/km",
     "hrCap": 148,
     "notBefore": null,
     "why": [
-      "10K plan · Base phase (until 2026-12-21) · goal 10K in 60-65 min (~6:00-6:30/km) by end of Feb 2027.",
+      "10K plan · Build phase (until 2027-01-18) · goal 10K in 60-65 min (~6:00-6:30/km) by end of Feb 2027.",
       "Scheduled with your Pull day.",
       "2 runs in the last 7 days (weekly aerobic target 3); last run 3.4 km @ 6:20/km on 2026-12-21."
     ],
@@ -35,26 +35,26 @@
       "kind": "quality",
       "label": "Quality run",
       "day": "Pull",
-      "text": "Run/walk 6-8 × (2 min run / 1 min walk)",
-      "plan": "?km*run/walk 6-8×(2/1)"
+      "text": "Intervals: 5 × 3 min at ~6:00/km, 2 min easy jog between",
+      "plan": "?km*5×3min@6:00"
     },
     {
       "kind": "long",
       "label": "Long run",
       "day": "Cardio",
-      "text": "Long run outdoors, easy 6:40-7:00/km: 5.5 km next, +0.5 km/week (5 km continuous done 12-11). Walk breaks OK; stop if the right shin hurts (>3/10)",
-      "plan": "5.5km*6:40-7:00/km"
+      "text": "Long run 6 → 7.5 km at 6:45-7:00/km (+0.5 km/week)",
+      "plan": "6-7.5km*6:45-7:00/km"
     }
   ],
   "phase": {
-    "name": "Base",
-    "until": "2026-12-21",
+    "name": "Build",
+    "until": "2027-01-18",
     "goal": "10K in 60-65 min (~6:00-6:30/km) by end of Feb 2027"
   },
   "stats": {
     "typicalRunKm": 3.4,
     "medianPace": "6:40/km",
-    "daysSinceLastRun": 0,
+    "daysSinceLastRun": 1,
     "runsThisWeek": 2,
     "weeklyTarget": 3,
     "km7": 15.4,
