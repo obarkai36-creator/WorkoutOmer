@@ -1,53 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WorkoutOmer Dashboard</title>
-<link rel="stylesheet" href="style.css?v=20261219-1">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("wo-theme-v2")||"night"}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=20261223-1">
+<link rel="stylesheet" href="pages.css?v=20261223-1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<meta name="theme-color" content="#eef2f9">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0c1118">
 <script src="vendor/chart.umd.js"></script>
 </head>
 <body>
 <div class="wrap">
-
   <header class="top">
-    <div class="brand">
-      <div class="mark"></div>
-      <div>
-        <h1>WorkoutOmer</h1>
-        <div class="subtitle" id="subtitle">Loading…</div>
+    <div class="brand"><div class="mark"></div><div><h1>WorkoutOmer</h1><div class="subtitle" id="subtitle">Loading…</div></div></div>
+    <div class="top-tools">
+      <div class="datenav">
+        <button id="prevDay" aria-label="Previous day">‹</button>
+        <input type="date" id="datePick" aria-label="Day shown">
+        <button id="nextDay" aria-label="Next day">›</button>
+        <button class="today-btn" id="jumpLatest">Latest</button>
       </div>
-    </div>
-    <div class="datenav">
-      <button id="prevDay" title="Previous day">‹</button>
-      <input type="date" id="datePick">
-      <button id="nextDay" title="Next day">›</button>
-      <button class="today-btn" id="jumpLatest">Latest</button>
+      <label class="theme-pick"><span>Theme</span><select id="themePick"></select></label>
     </div>
   </header>
-
-  <div id="content">
-    <div class="loading">Loading day data…</div>
-  </div>
-
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <main id="content"><div class="loading">Loading day data…</div></main>
+  <div class="preview-note"><a href="../runner/">Runner app</a> · <a href="_archive/pre-night-2026-12-23/">Previous design</a></div>
   <div class="footer" id="footer"></div>
 </div>
-
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal-panel">
-    <div class="modal-head">
-      <div class="title"><div id="modalRing"></div><div><h2 id="modalTitle">—</h2><div class="subtitle" id="modalSubtitle">—</div></div></div>
-      <button class="modal-close" id="modalClose">✕</button>
-    </div>
-    <div class="modal-body" id="modalBody"></div>
-  </div>
-</div>
-
-<script src="app.js?v=20261219-1"></script>
+<div id="tip" role="status" hidden></div>
+<!-- app.js wires these; pages.js replaces the old modal -->
+<div hidden><div id="modalBackdrop"></div><button id="modalClose"></button></div>
+<script src="app.js?v=20261223-1"></script>
+<script src="pages.js?v=20261223-1"></script>
 </body>
 </html>

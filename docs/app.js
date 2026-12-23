@@ -392,7 +392,7 @@ function closeDetail() { document.getElementById("modalBackdrop").classList.remo
 function microRows(micros) {
   return Object.entries(MICRO_META).map(([key, meta]) => {
     const v = micros[key] || { consumed: 0, target: 0, pct: null };
-    return metricRow({ label: meta.label, consumed: v.consumed, target: v.target, pct: v.pct, unit: meta.unit, tip: meta.tip });
+    return metricRow({ label: meta.label, consumed: v.consumed, target: v.target, pct: v.pct, unit: meta.unit, tip: meta.tip, mode: "moreIsFine" });
   }).join("");
 }
 

@@ -5,6 +5,17 @@ dashboard site) that will supersede the emailed unified HTML dashboard.
 Updated as decisions are made — treat this as the source of truth for
 direction, not the chat history.
 
+## Current direction (2026-12-23, supersedes the conflicting points below)
+
+- **Night is the default theme**, chosen by the user after a live preview.
+  Soft sky, Calm, Editorial and Kinetic remain in the theme picker (token
+  swaps in `docs/pages.css`). This replaces "light only".
+- **Five pages instead of modals:** Today, Train, Fuel, Body, Progress; bottom
+  tab bar on phones.
+- One accent colour per theme for data; green/amber/red still mean state only.
+  Per-pillar hues remain in Soft sky only.
+- Vitamins over target show green, not red.
+
 ## Decided so far
 
 - **Visual direction: "soft sky" (light theme)** — pivoted 2026-09-13 after

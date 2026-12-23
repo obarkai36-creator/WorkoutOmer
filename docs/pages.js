@@ -1,6 +1,5 @@
-/* Redesign preview: five pages over the live site's data and renderers.
- * Loaded after ../app.js. Existing detail panels come from app.js unchanged,
- * so nothing on the live site can go missing here; new views are added above.
+/* Page shell (2026-12-23): five pages, themes and the newer charts.
+ * Loaded after app.js, which still loads the data and renders the detail panels.
  * Training history is read straight from the repo's data.js. */
 const NX = { tab: "today", sub: { train: "Plan", body: "Weight" }, lift: null, heat: "workout", viz: {}, gym: null, seq: 0 };
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -14,12 +13,12 @@ const fact = (v, u, k) => `<div><div class="fv">${v}${u ? `<small>${u}</small>` 
 const card = (h, lede, body) => `<section class="card"><h2>${h}</h2>${lede ? `<p class="lede">${lede}</p>` : ""}${body}</section>`;
 
 /* ---------- themes ---------- */
-const THEMES = { sky: "Soft sky", night: "Night", calm: "Calm", editorial: "Editorial", kinetic: "Kinetic" };
+const THEMES = { night: "Night", sky: "Soft sky", calm: "Calm", editorial: "Editorial", kinetic: "Kinetic" };
 const HUES0 = JSON.parse(JSON.stringify(HUES));
 function applyTheme(t) {
-  if (!THEMES[t]) t = "sky";
+  if (!THEMES[t]) t = "night";
   document.documentElement.dataset.theme = t;
-  try { localStorage.setItem("wo-theme", t); } catch (e) {}
+  try { localStorage.setItem("wo-theme-v2", t); } catch (e) {}
   Object.assign(COLORS, { good: css("--good"), warn: css("--warn"), bad: css("--bad"), muted: css("--text-3") });
   for (const k in HUES) Object.assign(HUES[k], t === "sky" ? HUES0[k] : { a: css("--acc"), b: css("--acc") });
   document.querySelector("meta[name=theme-color]").content = css("--bg");
