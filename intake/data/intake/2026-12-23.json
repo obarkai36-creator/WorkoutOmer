@@ -25,7 +25,9 @@
   "status_note": "In progress. Slept 7.17h. Weigh-in 81.7 kg. Push done at 06:20.",
   "assumptions": [
     "Cookie time not given, placed at 06:00.",
-    "Creatine time not given, placed with the 07:30 yogurt."
+    "Creatine time not given, placed with the 07:30 yogurt.",
+    "Lunch time not given, placed at 13:00.",
+    "Burger: 200 g taken as the patty; a light sauce assumed; all estimates — send the place or a photo to refine."
   ],
   "items": [
     {
@@ -127,6 +129,64 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Beef burger patty",
+      "category": "food",
+      "qty": "200 g (as served)",
+      "kcal": 480,
+      "protein_g": 40,
+      "carbs_g": 0,
+      "fat_g": 34,
+      "fiber_g": 0,
+      "note": "200 g read as the patty; ~240 kcal/100 g (~15-20% fat), estimated."
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Burger bun",
+      "category": "food",
+      "qty": "1 (~90 g)",
+      "kcal": 250,
+      "protein_g": 8,
+      "carbs_g": 46,
+      "fat_g": 4,
+      "fiber_g": 2
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Burger vegetables (lettuce, tomato, onion)",
+      "category": "food",
+      "qty": "~50 g",
+      "kcal": 12,
+      "protein_g": 0.5,
+      "carbs_g": 2.5,
+      "fat_g": 0.1,
+      "fiber_g": 1
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Burger sauce",
+      "category": "food",
+      "qty": "~20 g",
+      "kcal": 70,
+      "protein_g": 0.3,
+      "carbs_g": 3,
+      "fat_g": 6.5,
+      "fiber_g": 0,
+      "note": "not mentioned; light sauce assumed."
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — French fries",
+      "category": "food",
+      "qty": "1 single serving (~120 g)",
+      "kcal": 365,
+      "protein_g": 4,
+      "carbs_g": 48,
+      "fat_g": 17,
+      "fiber_g": 4,
+      "note": "restaurant medium serving, estimated."
     }
   ]
 }
