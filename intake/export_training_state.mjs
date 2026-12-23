@@ -85,6 +85,17 @@ const analysis = engine.analyze(data, now);
 const latestBw = data.BODYWEIGHT[0];
 analysis.bodyweight.composition = latestBw?.bodyComposition || null;
 
+/* Slim workout history for the site's Progress / Strength charts (docs/pages.js).
+ * Kept beside the other site data so the page never depends on repo-root data.js. */
+const G = loadWorkoutEngine().data;
+const pick = (o, ks) => Object.fromEntries(ks.filter((k) => o[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]));
+fs.writeFileSync(path.join(REPO, "docs/data/training_history.json"), JSON.stringify({
+  MUSCLES: G.MUSCLES, RUN_PLAN: G.RUN_PLAN,
+  EXERCISE_LIBRARY: Object.fromEntries(Object.entries(G.EXERCISE_LIBRARY).map(([n, e]) => [n, pick(e, ["iso", "muscles"])])),
+  WORKOUTS: G.WORKOUTS.map((w) => ({ datetime: w.datetime, exercises: (w.exercises || []).map((e) => ({
+    ...pick(e, ["name", "distanceKm", "durationMin"]), ...(e.sets ? { sets: e.sets.map((x) => pick(x, ["weight", "reps"])) } : {}) })) })),
+}) + "\n");
+
 const outPath = path.join(ROOT, "data/metrics/training_full.json");
 fs.writeFileSync(outPath, JSON.stringify(analysis, null, 2) + "\n");
 console.log(`Wrote ${outPath} (${fs.statSync(outPath).size} bytes)`);

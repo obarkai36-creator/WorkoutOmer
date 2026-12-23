@@ -79,10 +79,11 @@
 - Night design locked 2026-12-23 (per user): five pages (Today / Train / Fuel /
   Body / Progress), no modals, bottom tab bar on phones, theme picker with
   Night as default. `app.js` = data + detail panels; `pages.js`/`pages.css` =
-  page shell, themes, newer charts (reads repo-root `data.js` for history).
+  page shell, themes, newer charts (history: `docs/data/training_history.json`,
+  written by export_training_state.mjs; never fetch files outside docs/).
   A new Training panel needs a match in `TRAIN_GROUPS` (else it lands in Log).
 - Bump `?v=` in docs/index.html whenever app.js/pages.js/style.css/pages.css
-  change (currently `20261223-1`). Installable (manifest + network-first sw.js).
+  change (currently `20261223-2`). Installable (manifest + network-first sw.js).
   Previous design, still openable: docs/_archive/pre-night-2026-12-23/.
 - Never drop a panel just because its data is empty — show an empty state.
 - Copy button includes optional rows.

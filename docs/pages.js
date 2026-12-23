@@ -1,7 +1,7 @@
 /* Page shell (2026-12-23): five pages, themes and the newer charts.
  * Loaded after app.js, which still loads the data and renders the detail panels.
- * Training history is read straight from the repo's data.js. */
-const NX = { tab: "today", sub: { train: "Plan", body: "Weight" }, lift: null, heat: "workout", viz: {}, gym: null, seq: 0 };
+ * Training history: docs/data/training_history.json (export_training_state.mjs). */
+const NX = { tab: "today", sub: { train: "Plan", body: "Weight" }, lift: null, heat: "workout", viz: {}, gym: null, gymState: "loading", fr: 30, fm: "avg", seq: 0 };
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const DAYMS = 86400000, dnum = (s) => Date.parse(s + "T00:00:00Z") / DAYMS, dstr = (n) => new Date(n * DAYMS).toISOString().slice(0, 10);
 const short = (s) => new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -71,10 +71,16 @@ function spark(vals) {
   return `<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.join("L")}" fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
 }
 
-/* ---------- history from data.js ---------- */
+/* ---------- workout history ---------- */
 async function loadGym() {
-  try { const w = {}; new Function("window", await (await fetch("../data.js", { cache: "no-store" })).text())(w); NX.gym = w.GYM_DATA; } catch (e) { NX.gym = null; }
+  NX.gymState = "loading";
+  for (let i = 0; i < 3; i++) {
+    try { NX.gym = await fetchJson("data/training_history.json"); NX.gymState = "ok"; return; }
+    catch (e) { await new Promise((r) => setTimeout(r, 600 * (i + 1))); }
+  }
+  NX.gymState = "failed";
 }
+const startGym = () => loadGym().then(() => { if (state.current && /train|progress/.test(NX.tab)) renderCurrent(true); });
 const sessions = () => (NX.gym ? NX.gym.WORKOUTS : []).map((w) => ({ ...w, d: w.datetime.slice(0, 10) })).filter((w) => w.d <= state.current).sort((a, b) => a.datetime < b.datetime ? -1 : 1);
 const runs = () => sessions().flatMap((w) => w.exercises.filter((e) => /Run/.test(e.name) && e.distanceKm && e.durationMin).map((e) => ({ d: w.d, km: e.distanceKm, min: e.durationMin, pace: e.durationMin / e.distanceKm, name: e.name })));
 function liftSeries() {
@@ -94,7 +100,7 @@ function setsPerMuscle(from, to) {
   }));
   return m;
 }
-const noGym = `<div class="empty-state">Training history couldn't be loaded, so this view is empty.</div>`;
+const noGym = () => NX.gymState === "failed" ? `<div class="empty-state">Training history couldn't be loaded. Check your connection, then <button class="linkbtn" id="gymRetry">try again</button></div>` : `<div class="empty-state">Loading training history…</div>`;
 async function lastDays(n) { return Promise.all(trailingRows(state.current, n).map((r) => loadDay(r.date).catch(() => null))).then((a) => a.filter(Boolean)); }
 
 /* ---------- Today ---------- */
@@ -141,9 +147,9 @@ function pageTrain(day, isLatest) {
   [...box.querySelectorAll(".dpanel")].forEach((p) => { const h = p.querySelector("h4").textContent, g = Object.keys(TRAIN_GROUPS).find((k) => TRAIN_GROUPS[k].test(h)) || "Log"; if (g !== sub) p.remove(); });
   const old = box.querySelector(".dpanel") ? box.innerHTML : (sub === "Log" || sub === "Strength" ? "" : `<div class="empty-state">This view is only computed for the latest day.</div>`);
   let add = "";
-  if (sub === "Strength") add = NX.gym ? strengthViews() : noGym;
+  if (sub === "Strength") add = NX.gym ? strengthViews() : noGym();
   if (sub === "Recovery") add = `<p class="lede small muted" style="margin:0">Load ratio compares the last 7 days with your usual 28. Read it as a trend: it describes training stress, not fitness, and it isn't a precise injury threshold.</p>`;
-  if (sub === "Cardio") add = NX.gym ? runCards() : noGym;
+  if (sub === "Cardio") add = NX.gym ? runCards() : noGym();
   return subs("train", Object.keys(TRAIN_GROUPS)) + `<div class="stack">${sub === "Recovery" ? add + old : sub === "Plan" ? old : add + old}</div>`;
 }
 function subs(tab, names) { return `<div class="subs">${names.map((n) => `<button data-go="${tab}:${n}" aria-pressed="${NX.sub[tab] === n}">${n}</button>`).join("")}</div>`; }
@@ -169,7 +175,7 @@ function runCards() {
     + (rs.length ? card("Pace by run", "Lower on the chart is slower. Compare similar runs, because intervals, hills and treadmill runs aren't like for like. Heart rate would make this far more useful, and your runs don't record it yet.", viz("pace", { labels: rs.map((r) => short(r.d)), series: [{ name: "Pace", type: "line", vals: rs.map((r) => r.pace) }], invert: 1, f: (v) => mmss(v) + "/km", ft: mmss, extra: rs.map((r) => `${fmt(r.km, 2)}km, ${r.name.toLowerCase()}`), alt: "Pace of the last 12 runs" })) : "");
 }
 function pageProgress() {
-  if (!NX.gym) return noGym + heatCard();
+  if (!NX.gym) return `<div class="stack">${noGym()}${heatCard()}</div>`;
   const P = NX.gym.RUN_PLAN, t = dnum(state.current), end = dnum(P.phases.at(-1).until), start = dnum(P.start), days = end - t;
   const pr = runs().filter((r) => r.km >= 3 && r.d >= P.start).map((r) => ({ ...r, p: riegel(r) })), lp = pr.at(-1), bp = pr.length ? pr.reduce((a, b) => b.p < a.p ? b : a) : null;
   const cur = P.phases.find((p) => state.current <= p.until) || P.phases.at(-1);
@@ -201,7 +207,8 @@ async function pageFuel(day) {
   const ds = await lastDays(14), win = ds.map((d) => { const x = d.exclude_from_monthly_macros ? [] : (d.items || []).filter((i) => i.kcal > 10 && i.category !== "supplement").map((i) => hm(i.time)).filter((v) => v != null); return x.length ? [Math.min(...x), Math.max(...x)] : null; });
   const cnt = win.filter(Boolean), inW = cnt.filter((w) => w[0] >= 9 && w[1] <= 20).length;
   const eat = card("Eating window", `First to last food each day. ${inW} of ${cnt.length} tracked days stayed inside your 09:00–20:00 window (shaded).`, viz("eat", { labels: ds.map((d) => short(d.date)), series: [{ name: "Eating", type: "range", vals: win }], band: [9, 20], min: 5, max: 24, ticks: [6, 12, 18, 24], invert: 1, f: clock, ft: (v) => v === 24 ? "24:00" : clock(v), alt: "Eating window per day" }));
-  const det = renderNutritionDetail(day).replace(/<div class="chart-box"><canvas id="chNutr"><\/canvas><\/div>/, `<div class="chart-box"><canvas id="chNutr"></canvas></div><div class="chart-box" style="margin-top:14px"><canvas id="chMacro"></canvas></div>`);
+  const seg = (attr, cur, opts) => `<div class="seg-ctl">${opts.map(([v, n]) => `<button data-${attr}="${v}" aria-pressed="${String(cur) === String(v)}">${n}</button>`).join("")}</div>`;
+  const det = renderNutritionDetail(day).replace("Calories &amp; macros — full history", "Calories &amp; macros").replace(/<div class="chart-box"><canvas id="chNutr"><\/canvas><\/div>/, `<div class="chart-ctl">${seg("fr", NX.fr, [[30, "30 days"], [90, "90 days"], [9999, "All"]])}${seg("fm", NX.fm, [["avg", "7-day average"], ["day", "Daily"]])}</div><h5>Calories</h5><div class="chart-box"><canvas id="chNutr"></canvas></div><h5>Macros, grams</h5><div class="chart-box"><canvas id="chMacro"></canvas></div>`);
   return `<div class="stack">${week}${det}${eat}${card("Recipes", "", `<p class="lede">Your analyzed recipes, filterable by meal type.</p><a href="https://claude.ai/code/artifact/f7578491-c080-44eb-b485-5ce2b62a432e" style="color:var(--acc);text-decoration:underline">Open the recipe library</a>`)}</div>`;
 }
 
@@ -246,7 +253,7 @@ const _draw = window.drawCharts;
 window.lineChart = (id, labels, datasets, opts = {}) => {
   destroyChart(id); const el = document.getElementById(id); if (!el) return;
   const tick = { color: css("--text-2"), font: { size: 11 } };
-  state.charts[id] = new Chart(el, { type: "line", data: { labels, datasets: datasets.map((d) => ({ borderWidth: 2, ...d })) }, options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false }, scales: { x: { ticks: { ...tick, maxRotation: 0, autoSkip: true, maxTicksLimit: innerWidth < 760 ? 5 : 8 }, grid: { display: false } }, y: { min: opts.yMin, max: opts.yMax, ticks: { ...tick, maxTicksLimit: 5 }, grid: { color: css("--border") } } }, plugins: { legend: { display: datasets.length > 1, labels: { color: css("--text-2"), boxWidth: 10, font: { size: 11 } } } } } });
+  state.charts[id] = new Chart(el, { type: "line", data: { labels, datasets: datasets.map((d) => ({ borderWidth: 2, ...d })) }, options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false }, scales: { x: { ticks: { ...tick, maxRotation: 0, autoSkip: true, maxTicksLimit: innerWidth < 760 ? 5 : 8 }, grid: { display: false } }, y: { min: opts.yMin, max: opts.yMax, ticks: { ...tick, maxTicksLimit: 5 }, grid: { color: css("--border") } } }, plugins: { legend: { display: datasets.length > 1, labels: { color: css("--text-2"), usePointStyle: true, pointStyle: "line", pointStyleWidth: 20, font: { size: 12 } } } } } });
 };
 window.barChart = (id, labels, data, colors) => {
   destroyChart(id); const el = document.getElementById(id); if (!el) return;
@@ -256,10 +263,13 @@ window.barChart = (id, labels, data, colors) => {
 window.drawCharts = (key, day) => {
   if (key !== "nutrition") return _draw(key, day);
   // Calories and grams sit on different scales, so they get separate charts.
-  const rows = excludeUntracked(state.index.days), T = state.index.profile_targets, l = rows.map((r) => r.date.slice(5)), S = (label, k, c) => ({ label, data: rows.map((r) => r[k]), borderColor: c, backgroundColor: c, pointRadius: 0, tension: .2 });
+  const T = state.index.profile_targets, t = dnum(state.current), all = excludeUntracked(state.index.days).filter((r) => r.date <= state.current);
+  const rows = all.filter((r) => dnum(r.date) > t - NX.fr), l = rows.map((r) => short(r.date));
+  const daily = (k) => rows.map((r) => r[k]), week = (k) => rows.map((r) => Math.round(avg(all.filter((x) => dnum(x.date) <= dnum(r.date) && dnum(x.date) > dnum(r.date) - 7).map((x) => x[k]))));
+  const vals = NX.fm === "avg" ? week : daily, S = (label, data, c, o = {}) => ({ label, data, borderColor: c, backgroundColor: c, pointRadius: 0, tension: .25, ...o });
   const dark = /night|kinetic/.test(document.documentElement.dataset.theme), c = dark ? ["#338ced", "#e76624", "#00a888", "#d28e05"] : ["#257de0", "#f47230", "#00b894", "#f2a600"];
-  lineChart("chNutr", l, [S("Calories", "calories", c[0]), { label: "Target", data: rows.map(() => T.calories_kcal), borderColor: css("--text-2"), backgroundColor: css("--text-2"), borderDash: [4, 4], pointRadius: 0 }]);
-  lineChart("chMacro", l, [S("Protein g", "protein_g", c[0]), S("Carbs g", "carbs_g", c[1]), S("Fat g", "fat_g", c[2]), S("Fiber g", "fiber_g", c[3])]);
+  lineChart("chNutr", l, [S(NX.fm === "avg" ? "7-day average" : "Calories", vals("calories"), c[0], { borderWidth: 2.5 }), ...(NX.fm === "avg" ? [S("Each day", daily("calories"), css("--text-3") + "77", { borderWidth: 1 })] : []), S("Target", rows.map(() => T.calories_kcal), css("--text-2"), { borderDash: [4, 4], borderWidth: 1.5 })]);
+  lineChart("chMacro", l, [S("Protein", vals("protein_g"), c[0]), S("Carbs", vals("carbs_g"), c[1]), S("Fat", vals("fat_g"), c[2]), S("Fiber", vals("fiber_g"), c[3])]);
 };
 window.renderCurrent = async (keep) => {
   const seq = ++NX.seq, el = document.getElementById("content"), y = scrollY; let day;
@@ -282,6 +292,9 @@ function go(to, push = true) {
 window.openDetail = (key) => go({ nutrition: "fuel", training: "train:Plan" }[key] || "body:" + Object.keys(BODY).find((k) => BODY[k] === key));
 window.closeDetail = () => {};
 document.addEventListener("click", (e) => {
+  if (e.target.id === "gymRetry") { startGym(); renderCurrent(true); return; }
+  const f = e.target.closest("[data-fr],[data-fm]");
+  if (f) { if (f.dataset.fr) NX.fr = +f.dataset.fr; else NX.fm = f.dataset.fm; f.parentElement.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === f)); drawCharts("nutrition"); return; }
   const g = e.target.closest("[data-go]"), l = e.target.closest("[data-lift]"), d = e.target.closest("[data-day]");
   if (g) go(g.dataset.go); else if (l) { NX.lift = l.dataset.lift; renderCurrent(true); } else if (d) { NX.tab = "today"; go("today"); setDate(d.dataset.day); }
 });
@@ -295,4 +308,4 @@ addEventListener("popstate", () => go(location.hash.slice(1) ? decodeURIComponen
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawViz, 120); });
 applyTheme(document.documentElement.dataset.theme); document.getElementById("themePick").value = document.documentElement.dataset.theme;
 if (location.hash) go(decodeURIComponent(location.hash.slice(1)), false);
-loadGym().then(() => { if (state.current) renderCurrent(); });
+startGym();

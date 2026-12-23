@@ -118,3 +118,9 @@ table.datatable.compact .orlist { display:none; }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
 .lifts .dl { font-size:12px; color:var(--text-2); }
 .copybtn, .rot { background:var(--surface-1); border-color:var(--border-strong); color:var(--text-1); }
+.chart-ctl { display:flex; flex-wrap:wrap; gap:8px; }
+.seg-ctl { display:flex; border:1px solid var(--border-strong); border-radius:var(--r-chip); overflow:hidden; }
+.seg-ctl button { border:0; background:none; color:var(--text-2); font-size:12.5px; font-weight:600; padding:9px 12px; cursor:pointer; }
+.seg-ctl button[aria-pressed=true] { background:var(--acc); color:var(--acc-ink); }
+.dpanel h5 { margin:18px 0 6px; font-size:13px; font-weight:600; color:var(--text-2); }
+.facts > :only-child { grid-column:1/-1; }
