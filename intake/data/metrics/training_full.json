@@ -1,5 +1,5 @@
 {
-  "now": 1798021206492,
+  "now": 1798026908352,
   "workouts": [
     {
       "datetime": "2026-12-23T06:20",
@@ -13497,40 +13497,40 @@
       "key": "chest",
       "label": "Chest",
       "section": "Chest",
-      "pct": 52,
-      "readyInHours": 33.3,
+      "pct": 51,
+      "readyInHours": 31.8,
       "ready": false
     },
     "back": {
       "key": "back",
       "label": "Back",
       "section": "Back",
-      "pct": 31,
-      "readyInHours": 2.3,
+      "pct": 30,
+      "readyInHours": 0.7,
       "ready": false
     },
     "shoulders": {
       "key": "shoulders",
       "label": "Shoulders",
       "section": "Shoulders",
-      "pct": 52,
-      "readyInHours": 21.6,
+      "pct": 50,
+      "readyInHours": 20,
       "ready": false
     },
     "biceps": {
       "key": "biceps",
       "label": "Biceps",
       "section": "Arms",
-      "pct": 37,
-      "readyInHours": 8.8,
+      "pct": 36,
+      "readyInHours": 7.3,
       "ready": false
     },
     "triceps": {
       "key": "triceps",
       "label": "Triceps",
       "section": "Arms",
-      "pct": 56,
-      "readyInHours": 25.1,
+      "pct": 54,
+      "readyInHours": 23.5,
       "ready": false
     },
     "forearms": {
@@ -13585,7 +13585,7 @@
       "key": "core",
       "label": "Core",
       "section": "Core",
-      "pct": 18,
+      "pct": 17,
       "readyInHours": 0,
       "ready": true
     },
@@ -13601,68 +13601,68 @@
   "sections": {
     "Chest": {
       "section": "Chest",
-      "pct": 52,
-      "readyInHours": 33.3,
+      "pct": 51,
+      "readyInHours": 31.8,
       "muscles": [
         {
           "key": "chest",
           "label": "Chest",
           "section": "Chest",
-          "pct": 52,
-          "readyInHours": 33.3,
+          "pct": 51,
+          "readyInHours": 31.8,
           "ready": false
         }
       ]
     },
     "Back": {
       "section": "Back",
-      "pct": 31,
-      "readyInHours": 2.3,
+      "pct": 30,
+      "readyInHours": 0.7,
       "muscles": [
         {
           "key": "back",
           "label": "Back",
           "section": "Back",
-          "pct": 31,
-          "readyInHours": 2.3,
+          "pct": 30,
+          "readyInHours": 0.7,
           "ready": false
         }
       ]
     },
     "Shoulders": {
       "section": "Shoulders",
-      "pct": 52,
-      "readyInHours": 21.6,
+      "pct": 50,
+      "readyInHours": 20,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
-          "pct": 52,
-          "readyInHours": 21.6,
+          "pct": 50,
+          "readyInHours": 20,
           "ready": false
         }
       ]
     },
     "Arms": {
       "section": "Arms",
-      "pct": 35,
-      "readyInHours": 25.1,
+      "pct": 34,
+      "readyInHours": 23.5,
       "muscles": [
         {
           "key": "triceps",
           "label": "Triceps",
           "section": "Arms",
-          "pct": 56,
-          "readyInHours": 25.1,
+          "pct": 54,
+          "readyInHours": 23.5,
           "ready": false
         },
         {
           "key": "biceps",
           "label": "Biceps",
           "section": "Arms",
-          "pct": 37,
-          "readyInHours": 8.8,
+          "pct": 36,
+          "readyInHours": 7.3,
           "ready": false
         },
         {
@@ -13724,14 +13724,14 @@
     },
     "Core": {
       "section": "Core",
-      "pct": 18,
+      "pct": 17,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "core",
           "label": "Core",
           "section": "Core",
-          "pct": 18,
+          "pct": 17,
           "readyInHours": 0,
           "ready": true
         }
@@ -15552,7 +15552,7 @@
     "fatigue": 0,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-23T10:20:06.492Z",
+    "readyAt": "2026-12-23T11:55:08.352Z",
     "neverLogged": false,
     "daysSince": 1.6,
     "suggestedExercises": [
@@ -15607,14 +15607,14 @@
       },
       {
         "section": "Pull",
-        "fatigue": 31,
-        "readyInHours": 2.3,
-        "daysSince": 1.1
+        "fatigue": 30,
+        "readyInHours": 0.7,
+        "daysSince": 1.2
       },
       {
         "section": "Push",
-        "fatigue": 52,
-        "readyInHours": 33.3,
+        "fatigue": 51,
+        "readyInHours": 31.8,
         "daysSince": 0.2
       }
     ],
