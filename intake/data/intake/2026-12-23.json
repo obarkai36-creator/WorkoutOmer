@@ -12,14 +12,14 @@
   "workout_today": true,
   "caffeine_shots": 5,
   "micros_sperm_priority": {
-    "zinc_mg": 22.8,
-    "selenium_mcg": 100,
-    "folate_mcg_dfe": 120,
+    "zinc_mg": 25.8,
+    "selenium_mcg": 160,
+    "folate_mcg_dfe": 270,
     "omega3_epa_dha_mg": 1000,
-    "vitamin_c_mg": 1010,
-    "vitamin_d_iu": 2000,
-    "vitamin_e_mg": 134,
-    "lycopene_mg": 6.5
+    "vitamin_c_mg": 1070,
+    "vitamin_d_iu": 2160,
+    "vitamin_e_mg": 139,
+    "lycopene_mg": 21.5
   },
   "steps": null,
   "status_note": "In progress. Slept 7.17h. Weigh-in 81.7 kg. Push done at 06:20.",
@@ -28,7 +28,9 @@
     "Creatine time not given, placed with the 07:30 yogurt.",
     "Lunch time not given, placed at 13:00.",
     "Burger: 200 g taken as the patty; a light sauce assumed; all estimates — send the place or a photo to refine.",
-    "Essential-5 logged at 11:15 was removed: not taken (user correction)."
+    "Essential-5 logged at 11:15 was removed: not taken (user correction).",
+    "Dinner time not given, placed at 19:00.",
+    "Shakshuka: ~5 g cooking oil assumed (not mentioned); large eggs."
   ],
   "items": [
     {
@@ -232,6 +234,87 @@
       "carbs_g": 25,
       "fat_g": 0.3,
       "fiber_g": 4.4
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Shakshuka: eggs",
+      "category": "food",
+      "qty": "4 large",
+      "kcal": 288,
+      "protein_g": 25.2,
+      "carbs_g": 1.6,
+      "fat_g": 19.2,
+      "fiber_g": 0,
+      "note": "~72 kcal per large egg. Credits ~60 mcg selenium, ~160 IU vit D, ~95 mcg folate."
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Shakshuka: tomatoes",
+      "category": "food",
+      "qty": "3 medium (~360 g)",
+      "kcal": 65,
+      "protein_g": 3.2,
+      "carbs_g": 14,
+      "fat_g": 0.7,
+      "fiber_g": 4.3,
+      "note": "Credits ~9 mg lycopene, ~50 mg vitamin C."
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Shakshuka: cherry tomatoes",
+      "category": "food",
+      "qty": "10 pieces",
+      "kcal": 26.5,
+      "protein_g": 1.37,
+      "carbs_g": 5.87,
+      "fat_g": 0.3,
+      "fiber_g": 1.8
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Shakshuka: passata",
+      "category": "food",
+      "qty": "1 spoon (~20 g)",
+      "kcal": 7,
+      "protein_g": 0.3,
+      "carbs_g": 1.5,
+      "fat_g": 0,
+      "fiber_g": 0.3
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Shakshuka: cooking oil",
+      "category": "food",
+      "qty": "~5 g",
+      "kcal": 45,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 5,
+      "fiber_g": 0,
+      "note": "oil not mentioned; 1 tsp assumed."
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Agami Pita Pro (whole spelt)",
+      "category": "food",
+      "qty": "2 units (136 g)",
+      "kcal": 280,
+      "protein_g": 30,
+      "carbs_g": 38,
+      "fat_g": 5,
+      "fiber_g": 18,
+      "note": "verified reference (agami_pita_pro_spelt)."
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Bulgarian cheese 5%",
+      "category": "food",
+      "qty": "30 g",
+      "kcal": 33,
+      "protein_g": 4.8,
+      "carbs_g": 0.3,
+      "fat_g": 1.5,
+      "fiber_g": 0
     }
   ]
 }
