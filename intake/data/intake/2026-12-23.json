@@ -24,7 +24,8 @@
   "steps": null,
   "status_note": "In progress. Slept 7.17h. Weigh-in 81.7 kg. Push done at 06:20.",
   "assumptions": [
-    "Cookie time not given, placed at 06:00."
+    "Cookie time not given, placed at 06:00.",
+    "Creatine time not given, placed with the 07:30 yogurt."
   ],
   "items": [
     {
@@ -60,6 +61,28 @@
       "fat_g": 5,
       "fiber_g": 1,
       "note": "verified per user 12-01: 90 kcal, 5 g protein. Time not given, placed at 06:00."
+    },
+    {
+      "time": "07:30",
+      "name": "Danone PRO yogurt",
+      "category": "food",
+      "qty": "1 cup",
+      "kcal": 112,
+      "protein_g": 20,
+      "carbs_g": 6,
+      "fat_g": 0.5,
+      "fiber_g": 0
+    },
+    {
+      "time": "07:30",
+      "name": "Creatine monohydrate",
+      "category": "supplement",
+      "qty": "5 g",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ]
 }
