@@ -1,5 +1,5 @@
 {
-  "now": 1798096874562,
+  "now": 1798107741757,
   "workouts": [
     {
       "datetime": "2026-12-23T06:20",
@@ -13497,15 +13497,15 @@
       "key": "chest",
       "label": "Chest",
       "section": "Chest",
-      "pct": 37,
-      "readyInHours": 12.3,
+      "pct": 35,
+      "readyInHours": 9.3,
       "ready": false
     },
     "back": {
       "key": "back",
       "label": "Back",
       "section": "Back",
-      "pct": 22,
+      "pct": 21,
       "readyInHours": 0,
       "ready": true
     },
@@ -13513,15 +13513,15 @@
       "key": "shoulders",
       "label": "Shoulders",
       "section": "Shoulders",
-      "pct": 30,
-      "readyInHours": 0.6,
-      "ready": false
+      "pct": 28,
+      "readyInHours": 0,
+      "ready": true
     },
     "biceps": {
       "key": "biceps",
       "label": "Biceps",
       "section": "Arms",
-      "pct": 22,
+      "pct": 20,
       "readyInHours": 0,
       "ready": true
     },
@@ -13529,15 +13529,15 @@
       "key": "triceps",
       "label": "Triceps",
       "section": "Arms",
-      "pct": 33,
-      "readyInHours": 4.1,
+      "pct": 31,
+      "readyInHours": 1,
       "ready": false
     },
     "forearms": {
       "key": "forearms",
       "label": "Forearms",
       "section": "Arms",
-      "pct": 6,
+      "pct": 5,
       "readyInHours": 0,
       "ready": true
     },
@@ -13585,7 +13585,7 @@
       "key": "core",
       "label": "Core",
       "section": "Core",
-      "pct": 9,
+      "pct": 8,
       "readyInHours": 0,
       "ready": true
     },
@@ -13593,7 +13593,7 @@
       "key": "cardio",
       "label": "Cardio",
       "section": "Cardio",
-      "pct": 6,
+      "pct": 5,
       "readyInHours": 0,
       "ready": true
     }
@@ -13601,29 +13601,29 @@
   "sections": {
     "Chest": {
       "section": "Chest",
-      "pct": 37,
-      "readyInHours": 12.3,
+      "pct": 35,
+      "readyInHours": 9.3,
       "muscles": [
         {
           "key": "chest",
           "label": "Chest",
           "section": "Chest",
-          "pct": 37,
-          "readyInHours": 12.3,
+          "pct": 35,
+          "readyInHours": 9.3,
           "ready": false
         }
       ]
     },
     "Back": {
       "section": "Back",
-      "pct": 22,
+      "pct": 21,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "back",
           "label": "Back",
           "section": "Back",
-          "pct": 22,
+          "pct": 21,
           "readyInHours": 0,
           "ready": true
         }
@@ -13631,37 +13631,37 @@
     },
     "Shoulders": {
       "section": "Shoulders",
-      "pct": 30,
-      "readyInHours": 0.6,
+      "pct": 28,
+      "readyInHours": 0,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
-          "pct": 30,
-          "readyInHours": 0.6,
-          "ready": false
+          "pct": 28,
+          "readyInHours": 0,
+          "ready": true
         }
       ]
     },
     "Arms": {
       "section": "Arms",
-      "pct": 20,
-      "readyInHours": 4.1,
+      "pct": 19,
+      "readyInHours": 1,
       "muscles": [
         {
           "key": "triceps",
           "label": "Triceps",
           "section": "Arms",
-          "pct": 33,
-          "readyInHours": 4.1,
+          "pct": 31,
+          "readyInHours": 1,
           "ready": false
         },
         {
           "key": "biceps",
           "label": "Biceps",
           "section": "Arms",
-          "pct": 22,
+          "pct": 20,
           "readyInHours": 0,
           "ready": true
         },
@@ -13669,7 +13669,7 @@
           "key": "forearms",
           "label": "Forearms",
           "section": "Arms",
-          "pct": 6,
+          "pct": 5,
           "readyInHours": 0,
           "ready": true
         }
@@ -13724,14 +13724,14 @@
     },
     "Core": {
       "section": "Core",
-      "pct": 9,
+      "pct": 8,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "core",
           "label": "Core",
           "section": "Core",
-          "pct": 9,
+          "pct": 8,
           "readyInHours": 0,
           "ready": true
         }
@@ -13739,14 +13739,14 @@
     },
     "Cardio": {
       "section": "Cardio",
-      "pct": 6,
+      "pct": 5,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "cardio",
           "label": "Cardio",
           "section": "Cardio",
-          "pct": 6,
+          "pct": 5,
           "readyInHours": 0,
           "ready": true
         }
@@ -15552,9 +15552,9 @@
     "fatigue": 0,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-24T07:21:14.562Z",
+    "readyAt": "2026-12-24T10:22:21.757Z",
     "neverLogged": false,
-    "daysSince": 2.4,
+    "daysSince": 2.6,
     "suggestedExercises": [
       {
         "name": "Outdoor Run",
@@ -15597,25 +15597,25 @@
         "section": "Legs",
         "fatigue": 0,
         "readyInHours": 0,
-        "daysSince": 11.9
+        "daysSince": 12.1
       },
       {
         "section": "Cardio",
         "fatigue": 0,
         "readyInHours": 0,
-        "daysSince": 2.4
+        "daysSince": 2.6
       },
       {
         "section": "Pull",
-        "fatigue": 22,
+        "fatigue": 21,
         "readyInHours": 0,
-        "daysSince": 2
+        "daysSince": 2.1
       },
       {
         "section": "Push",
-        "fatigue": 37,
-        "readyInHours": 12.3,
-        "daysSince": 1
+        "fatigue": 35,
+        "readyInHours": 9.3,
+        "daysSince": 1.2
       }
     ],
     "suggestedCount": 2,
@@ -15623,7 +15623,7 @@
     "typicalSessionSize": 1,
     "aerobicLast7": 3,
     "aerobicTarget": 3,
-    "daysSinceAerobic": 2.4
+    "daysSinceAerobic": 2.6
   },
   "alerts": [
     {
@@ -15651,7 +15651,7 @@
       24,
       27
     ],
-    "daysSinceLast": 1,
+    "daysSinceLast": 1.2,
     "total": 116
   },
   "relstrength": {
@@ -15718,7 +15718,7 @@
       "Z5": 0
     },
     "maxHr": 190,
-    "daysSinceLast": 2.4,
+    "daysSinceLast": 2.6,
     "recent": [
       {
         "t": 1797887280000,

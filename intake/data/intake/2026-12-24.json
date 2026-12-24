@@ -57,6 +57,94 @@
       "carbs_g": 5.1,
       "fat_g": 6.46,
       "fiber_g": 0.0
+    },
+    {
+      "time": "11:00",
+      "name": "Yellow cheese 9%",
+      "category": "food",
+      "qty": "1 slice (25 g)",
+      "kcal": 50,
+      "protein_g": 7.5,
+      "carbs_g": 0,
+      "fat_g": 2.25,
+      "fiber_g": 0,
+      "time_approx": true
+    },
+    {
+      "time": "11:00",
+      "name": "Cherry tomatoes",
+      "category": "food",
+      "qty": "2 pieces",
+      "kcal": 5.3,
+      "protein_g": 0.27,
+      "carbs_g": 1.17,
+      "fat_g": 0.06,
+      "fiber_g": 0.36,
+      "time_approx": true
+    },
+    {
+      "time": "12:15",
+      "name": "Lunch — salad: vegetables (cucumber, red onion, cherry tomatoes, white + red cabbage)",
+      "category": "food",
+      "qty": "~350 g (assumed)",
+      "kcal": 79,
+      "protein_g": 3.6,
+      "carbs_g": 18.2,
+      "fat_g": 0.5,
+      "fiber_g": 5,
+      "time_approx": true,
+      "note": "same breakdown as 2026-11-15. Credits ~4.5mg lycopene, ~75mg vitamin C, ~70mcg folate."
+    },
+    {
+      "time": "12:15",
+      "name": "Lunch — salad: roasted sweet potato + roasted cauliflower",
+      "category": "food",
+      "qty": "~80 g each (assumed)",
+      "kcal": 130,
+      "protein_g": 3.2,
+      "carbs_g": 24,
+      "fat_g": 4,
+      "fiber_g": 5,
+      "time_approx": true,
+      "note": "~4 g roasting oil assumed. Credits ~20mg vitamin C, ~20mcg folate."
+    },
+    {
+      "time": "12:15",
+      "name": "Lunch — salad: croutons",
+      "category": "food",
+      "qty": "~20 g (assumed)",
+      "kcal": 82,
+      "protein_g": 2.4,
+      "carbs_g": 14,
+      "fat_g": 2,
+      "fiber_g": 1,
+      "time_approx": true
+    },
+    {
+      "time": "12:15",
+      "name": "Lunch — salad: chicken breast",
+      "category": "food",
+      "qty": "2 portions (~200 g)",
+      "kcal": 330,
+      "protein_g": 62,
+      "carbs_g": 0,
+      "fat_g": 7.2,
+      "fiber_g": 0,
+      "time_approx": true,
+      "note": "Credits ~55mcg selenium, ~2mg zinc."
+    },
+    {
+      "time": "12:15",
+      "name": "Lunch — salad: pesto",
+      "category": "food",
+      "qty": "2 portions (~60 g)",
+      "kcal": 290,
+      "protein_g": 3,
+      "carbs_g": 3.6,
+      "fat_g": 30,
+      "fiber_g": 1,
+      "time_approx": true,
+      "note": "~30 g per portion (2026-11-15), all assumed eaten. Credits ~4mg vitamin E."
     }
   ],
   "sleep": {
@@ -69,16 +157,19 @@
   "workout_today": false,
   "caffeine_shots": 4,
   "micros_sperm_priority": {
-    "zinc_mg": 2.8,
-    "selenium_mcg": 0,
-    "folate_mcg_dfe": 120,
+    "zinc_mg": 4.8,
+    "selenium_mcg": 55,
+    "folate_mcg_dfe": 213,
     "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 10,
+    "vitamin_c_mg": 106,
     "vitamin_d_iu": 0,
-    "vitamin_e_mg": 0,
-    "lycopene_mg": 6.5
+    "vitamin_e_mg": 4,
+    "lycopene_mg": 11.9
   },
   "steps": null,
   "status_note": "In progress. Slept 7.75h.",
-  "assumptions": []
+  "assumptions": [
+    "Cheese + tomatoes time not given, placed at 11:00.",
+    "Lunch placed at 12:15 (receipt 11:49). Portions from the 2026-11-15 log of the same salad; both pesto portions assumed eaten, no bread."
+  ]
 }
