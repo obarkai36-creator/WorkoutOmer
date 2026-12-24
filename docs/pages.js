@@ -309,3 +309,4 @@ let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(dra
 applyTheme(document.documentElement.dataset.theme); document.getElementById("themePick").value = document.documentElement.dataset.theme;
 if (location.hash) go(decodeURIComponent(location.hash.slice(1)), false);
 startGym();
+startApp();

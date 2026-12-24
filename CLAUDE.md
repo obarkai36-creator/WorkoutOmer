@@ -76,6 +76,9 @@
 - Push/pull corrective bias only if `bal.pushPull` leaves 0.8-1.3.
 
 ## Site (`docs/`, GitHub Pages)
+- Live URL: https://obarkai36-creator.github.io/WorkoutOmer/ (Pages serves from
+  inside `docs/`: no `/docs/` in the URL, and repo-root files such as data.js and
+  runner/ are NOT published). Test locally with `docs/` as the server root.
 - Night design locked 2026-12-23 (per user): five pages (Today / Train / Fuel /
   Body / Progress), no modals, bottom tab bar on phones, theme picker with
   Night as default. `app.js` = data + detail panels; `pages.js`/`pages.css` =
@@ -83,7 +86,7 @@
   written by export_training_state.mjs; never fetch files outside docs/).
   A new Training panel needs a match in `TRAIN_GROUPS` (else it lands in Log).
 - Bump `?v=` in docs/index.html whenever app.js/pages.js/style.css/pages.css
-  change (currently `20261223-2`). Installable (manifest + network-first sw.js).
+  change (currently `20261224-1`). Installable (manifest + network-first sw.js).
   Previous design, still openable: docs/_archive/pre-night-2026-12-23/.
 - Never drop a panel just because its data is empty — show an empty state.
 - Copy button includes optional rows.

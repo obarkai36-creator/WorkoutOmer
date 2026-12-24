@@ -799,7 +799,8 @@ async function boot() {
   wireNav();
   setDate(state.latestDate);
 }
-boot().catch((err) => {
+// Called by pages.js once the page shell is in place, so data can never render first.
+window.startApp = () => boot().catch((err) => {
   document.getElementById("content").innerHTML = `<div class="empty-state">Failed to load dashboard data: ${err.message}</div>`;
 });
 
