@@ -195,8 +195,15 @@ const HEAT = {
 function heatCard() {
   const [, val, txt] = HEAT[NX.heat], weeks = innerWidth < 760 ? 18 : 26, t = dnum(state.current), dow = (new Date(t * DAYMS).getUTCDay()), first = t - dow - 7 * (weeks - 1);
   let cells = ""; for (let d = first; d <= t; d++) { const r = indexRow(dstr(d)), v = r ? val(r) : null; cells += r ? `<button data-day="${r.date}" data-tip="${short(r.date)}: ${txt(r)}" aria-label="${r.date}: ${txt(r)}" style="${v == null ? "opacity:.45" : v > 0 ? `background:color-mix(in srgb,var(--acc) ${Math.round(18 + v * v * 82)}%,var(--surface-inset))` : ""}"></button>` : "<span></span>"; }
+  // Month names sit over the week that contains the 1st (first column: the month it starts in).
+  let months = "", lastCol = -9; const mon = (n) => new Date(n * DAYMS).toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" });
+  for (let w = 0; w < weeks; w++) {
+    const s = first + 7 * w, one = [0, 1, 2, 3, 4, 5, 6].map((k) => s + k).find((n) => n <= t && dstr(n).endsWith("-01"));
+    const soon = w === 0 && !one && [1, 2].some((k) => [0, 1, 2, 3, 4, 5, 6].some((j) => dstr(s + 7 * k + j).endsWith("-01")));
+    if ((one || (w === 0 && !soon)) && w - lastCol > 2) { months += `<span style="grid-column:${w + 1}">${mon(one || s)}</span>`; lastCol = w; }
+  }
   const all = state.index.days.filter((r) => dnum(r.date) > t - 28 && r.date <= state.current).map(val).filter((v) => v != null);
-  return card("Consistency", `Last ${weeks} weeks, Sunday at the top. Stronger color means closer to target; faded means not logged. Tap a day to open it.`, `<select class="heat-pick" aria-label="What to show">${Object.entries(HEAT).map(([k, v]) => `<option value="${k}"${k === NX.heat ? " selected" : ""}>${v[0]}</option>`).join("")}</select><div class="facts" style="margin-top:12px">${fact(all.filter((v) => v >= 1).length, `of ${all.length}`, "days fully hit, last 28 logged")}</div><div class="heat" style="grid-template-columns:repeat(${weeks},1fr)">${cells}</div>`);
+  return card("Consistency", `Last ${weeks} weeks, one column per week. Stronger color means closer to target; faded means not logged. Tap a day to open it.`, `<select class="heat-pick" aria-label="What to show">${Object.entries(HEAT).map(([k, v]) => `<option value="${k}"${k === NX.heat ? " selected" : ""}>${v[0]}</option>`).join("")}</select><div class="facts" style="margin-top:12px">${fact(all.filter((v) => v >= 1).length, `of ${all.length}`, "days fully hit, last 28 logged")}</div><div class="heatwrap"><div class="heat-m" style="grid-template-columns:repeat(${weeks},1fr)">${months}</div><div class="heat-d">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((n) => `<span>${n}</span>`).join("")}</div><div class="heat" style="grid-template-columns:repeat(${weeks},1fr)">${cells}</div></div>`);
 }
 
 /* ---------- Fuel ---------- */
@@ -305,6 +312,27 @@ document.addEventListener("change", (e) => {
 });
 document.addEventListener("pointerover", (e) => { const c = e.target.closest("[data-tip]"), tip = document.getElementById("tip"); if (c) { tip.textContent = c.dataset.tip; tip.hidden = false; const r = c.getBoundingClientRect(); tip.style.left = Math.max(6, Math.min(innerWidth - tip.offsetWidth - 6, r.left - tip.offsetWidth / 2)) + "px"; tip.style.top = r.top - tip.offsetHeight - 8 + "px"; } else if (!e.target.closest(".viz")) tip.hidden = true; });
 addEventListener("popstate", () => go(location.hash.slice(1) ? decodeURIComponent(location.hash.slice(1)) : "today", false));
+/* ---------- automatic refresh: on returning to the page, and each minute while it is visible ---------- */
+let checking = false, checked = Date.now();
+async function refreshData() {
+  if (checking || document.hidden || !state.index || !state.current || Date.now() - checked < 5000) return;
+  checking = true; checked = Date.now();
+  try {
+    const idx = await fetchJson("data/index.json");
+    if (idx.generated === state.index.generated) return;
+    const latest = idx.latest_date || idx.days.at(-1).date, date = state.current === state.latestDate ? latest : state.current;
+    const [day, gym] = await Promise.all([fetchJson(`data/${date}.json`), fetchJson("data/training_history.json").catch(() => NX.gym)]);
+    const moved = state.current !== state.latestDate; // the user may have changed day meanwhile
+    state.index = idx; state.dates = idx.days.map((d) => d.date); state.latestDate = latest;
+    if (!moved) state.current = date;
+    state.cache = { [date]: day }; if (gym) { NX.gym = gym; NX.gymState = "ok"; }
+    const pick = document.getElementById("datePick"); pick.max = state.dates.at(-1); pick.value = state.current;
+    updateNavButtons(); await renderCurrent(true);
+  } catch (e) { /* offline: keep what is on screen and try again later */ }
+  finally { checking = false; }
+}
+document.addEventListener("visibilitychange", refreshData); addEventListener("focus", refreshData); addEventListener("pageshow", refreshData); addEventListener("online", refreshData);
+setInterval(refreshData, 60000);
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawViz, 120); });
 applyTheme(document.documentElement.dataset.theme); document.getElementById("themePick").value = document.documentElement.dataset.theme;
 if (location.hash) go(decodeURIComponent(location.hash.slice(1)), false);

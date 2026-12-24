@@ -167,6 +167,29 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "18:40",
+      "name": "Danone PRO yogurt",
+      "category": "food",
+      "qty": "1 cup",
+      "kcal": 112,
+      "protein_g": 20,
+      "carbs_g": 6,
+      "fat_g": 0.5,
+      "fiber_g": 0
+    },
+    {
+      "time": "18:40",
+      "name": "Fitness Chocolate breakfast cereal",
+      "category": "food",
+      "qty": "handful (~20 g)",
+      "kcal": 79,
+      "protein_g": 1.72,
+      "carbs_g": 13.9,
+      "fat_g": 1.44,
+      "fiber_g": 1.25,
+      "note": "label reference from 2026-07-31 (395kcal/100g); chocolate variety and ~20 g handful assumed."
     }
   ],
   "sleep": {
@@ -192,6 +215,7 @@
   "status_note": "In progress. Slept 7.75h. Sushi dinner planned; omega-3 capsule skipped on purpose (fish at dinner).",
   "assumptions": [
     "Cheese + tomatoes time not given, placed at 11:00.",
-    "Lunch placed at 12:15 (receipt 11:49). Portions from the 2026-11-15 log of the same salad; both pesto portions assumed eaten, no bread."
+    "Lunch placed at 12:15 (receipt 11:49). Portions from the 2026-11-15 log of the same salad; both pesto portions assumed eaten, no bread.",
+    "Fitness cereal: chocolate variety and ~20 g handful assumed."
   ]
 }

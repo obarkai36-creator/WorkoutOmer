@@ -86,7 +86,7 @@
   written by export_training_state.mjs; never fetch files outside docs/).
   A new Training panel needs a match in `TRAIN_GROUPS` (else it lands in Log).
 - Bump `?v=` in docs/index.html whenever app.js/pages.js/style.css/pages.css
-  change (currently `20261224-1`). Installable (manifest + network-first sw.js).
+  change (currently `20261224-2`). Installable (manifest + network-first sw.js).
   Previous design, still openable: docs/_archive/pre-night-2026-12-23/.
 - Never drop a panel just because its data is empty — show an empty state.
 - Copy button includes optional rows.

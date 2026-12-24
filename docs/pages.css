@@ -124,3 +124,6 @@ table.datatable.compact .orlist { display:none; }
 .seg-ctl button[aria-pressed=true] { background:var(--acc); color:var(--acc-ink); }
 .dpanel h5 { margin:18px 0 6px; font-size:13px; font-weight:600; color:var(--text-2); }
 .facts > :only-child { grid-column:1/-1; }
+.heatwrap { display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 8px; }
+.heat-m { grid-column:2; display:grid; gap:3px; height:16px; } .heat-m span { grid-row:1; white-space:nowrap; width:0; font-size:12px; line-height:16px; color:var(--text-2); }
+.heat-d { display:grid; grid-template-rows:repeat(7,1fr); gap:3px; } .heat-d span { font-size:11px; line-height:1; color:var(--text-2); display:flex; align-items:center; }
