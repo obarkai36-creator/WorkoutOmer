@@ -216,17 +216,20 @@
     "zinc_mg": 24.8,
     "selenium_mcg": 155,
     "folate_mcg_dfe": 213,
-    "omega3_epa_dha_mg": 0,
+    "omega3_epa_dha_mg": 1000,
     "vitamin_c_mg": 1106,
     "vitamin_d_iu": 2000,
     "vitamin_e_mg": 138,
     "lycopene_mg": 11.9
   },
   "steps": null,
-  "status_note": "In progress. Slept 7.75h. Sushi dinner planned; omega-3 capsule skipped on purpose (fish at dinner).",
+  "status_note": "In progress. Slept 7.75h. Food tracking stopped before dinner (sushi, not itemized); omega-3 met by the fish, per user.",
   "assumptions": [
     "Cheese + tomatoes time not given, placed at 11:00.",
     "Lunch placed at 12:15 (receipt 11:49). Portions from the 2026-11-15 log of the same salad; both pesto portions assumed eaten, no bread.",
-    "Fitness cereal: chocolate variety and ~20 g handful assumed."
-  ]
+    "Fitness cereal: chocolate variety and ~20 g handful assumed.",
+    "Omega-3: set to the 1000 mg target because the user confirmed plenty of fish at dinner; actual amount not measured."
+  ],
+  "exclude_from_monthly_macros": true,
+  "exclude_reason": "Food tracking stopped for the day before dinner, per user (sushi dinner not logged)."
 }
