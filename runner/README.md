@@ -36,6 +36,12 @@ iPhone: needs an Apple Developer account ($99/yr) + signing; not set up.
 Set in phone settings → Apps → Omer Runner: Location = **Allow all the time** /
 precise, Battery = **Unrestricted** (stops Android from killing the tracker).
 
+## Voice guide + pace per 500 m
+The voice guide says distance, pace since the last cue, average pace and how that compares with the goal
+range (no comparison on interval runs). The button on the main screen switches between every 500 m,
+every 1 km and off. Pace is kept for every 500 m (`segments` in the run file, `pace_segments` in
+workouts.json, listed in the log note) and shown live and under "This phone" → Pace details.
+
 ## Permissions
 - **Location** — requested on first Start (needs HTTPS, provided by GitHub Pages).
 - **Internet** — for syncing; the app shell itself works offline.

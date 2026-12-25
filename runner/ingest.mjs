@@ -62,7 +62,10 @@ for (const f of files) {
   const cal = kg ? calCtx.estimateCalories({ distanceKm: r.distanceKm, durationMin: r.durationMin, elevationGainM: r.elevationGainM, weightKg: kg }) : null;
   if (cal) ex.kcal = cal.kcal;
   const splits = Array.isArray(r.splitsMin) && r.splitsMin.length ? ` · splits ${r.splitsMin.map(pace).join(", ")}` : "";
-  const note = `${r.activity === "walk" ? "Walk" : "Run"} — ${ex.distanceKm} km @ ${pace(r.avgPaceMinKm)}/km (Omer Runner, auto-logged)${cal ? ` · ~${cal.kcal} kcal (net ${cal.netKcal}; ACSM ${cal.gait}, ${cal.grade}% grade, ${kg} kg)` : ""}${splits}`;
+  // Pace for every 500 m (from app build 15 on): kept in the metrics entry; the full record stays in runner/runs/.
+  const segs = Array.isArray(r.segments) ? r.segments.filter((x) => x && x.km > 0 && x.pace > 0 && x.pace < 60 && x.toKm > 0) : [];
+  const segNote = segs.length ? ` · per 500 m ${segs.map((x) => pace(x.pace) + (x.km < 0.5 ? ` (last ${x.km} km)` : "")).join(", ")}` : "";
+  const note = `${r.activity === "walk" ? "Walk" : "Run"} — ${ex.distanceKm} km @ ${pace(r.avgPaceMinKm)}/km (Omer Runner, auto-logged)${cal ? ` · ~${cal.kcal} kcal (net ${cal.netKcal}; ACSM ${cal.gait}, ${cal.grade}% grade, ${kg} kg)` : ""}${splits}${segNote}`;
   const exStr = "{ " + Object.entries(ex).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join(", ") + " }";
   const block =
     `  // ${r.datetime.slice(0, 10)} — ${name} auto-logged by Omer Runner\n` +
@@ -91,6 +94,7 @@ for (const f of files) {
     intensity: r.activity === "walk" ? "easy" : "moderate",
     notes: `${ex.distanceKm} km · ${pace(r.avgPaceMinKm)}/km${ex.elevationGainM ? ` · +${ex.elevationGainM} m` : ""}`,
     ...(cal ? { kcal: cal.kcal, net_kcal: cal.netKcal, weight_kg_used: kg } : {}),
+    ...(segs.length ? { pace_segments: segs.map((x) => ({ to_km: +x.toKm, km: +x.km, pace_min_km: +x.pace, gain_m: +x.gainM || 0 })) } : {}),
     _source: "omer-runner", run_id: r.id,
   });
   ledger.ingested.push(r.id);

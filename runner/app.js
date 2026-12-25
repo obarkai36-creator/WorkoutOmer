@@ -46,7 +46,8 @@
   /* ---------- recording ---------- */
   function newSession() {
     return { type, startedAt: Date.now(), segStart: Date.now(), movingMs: 0, distM: 0, gainM: 0,
-             last: null, lastAlt: null, recent: [], splits: [], splitStartMs: 0 };
+             last: null, lastAlt: null, recent: [], splits: [], splitStartMs: 0,
+             segs: [], segStartMs: 0, segGain: 0, lastMs: 0, cueKm: 0, cueMs: 0 };
   }
   const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   // Native plugins must be registered through @capacitor/core (www/capacitor.js); Capacitor.Plugins alone is empty.
@@ -54,6 +55,58 @@
   const BG = isNative ? reg("BackgroundGeolocation") : null;
   const LN = isNative ? reg("LocalNotifications") : null;
   let bgWatcher = null;
+
+  /* ---------- voice guide: distance + pace only ---------- */
+  const SEG_KM = 0.5;                 // pace is kept for every 500 m
+  const TTS = isNative ? reg("TextToSpeech") : null; // Android's WebView has no speechSynthesis
+  const voiceKm = () => { const v = load("runner.voiceKm", 0.5); return [0, 0.5, 1].includes(v) ? v : 0.5; };
+  function say(text) {
+    const fail = (e) => { $("voiceOut").textContent = "Voice unavailable: " + ((e && e.message) || "no speech engine on this phone"); };
+    $("voiceOut").textContent = "";
+    try {
+      if (TTS) TTS.speak({ text, lang: "en-US", rate: 1, queueStrategy: 1 }).catch(fail); // 1 = queue, don't cut off the last cue
+      else if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; window.speechSynthesis.speak(u); }
+      else fail();
+    } catch (e) { fail(e); }
+  }
+  const sayPace = (m) => { let a = Math.floor(m), x = Math.round((m - a) * 60); if (x === 60) { a++; x = 0; } return `${a} minute${a === 1 ? "" : "s"}${x ? " " + x : ""}`; };
+  const sayKm = (km) => `${+km.toFixed(1)} kilometer${km === 1 ? "" : "s"}`;
+  function cue(km, pace, avg) {
+    const g = type === "run" ? goal() : null, r = g && g.kind !== "quality" ? g.paceRange : null; // interval runs change pace on purpose
+    let t = `${sayKm(km)}. Pace, ${sayPace(pace)}. Average, ${sayPace(avg)}.`;
+    if (r) t += pace < r[0] ? " Faster than target." : pace > r[1] ? " Slower than target." : " On target.";
+    if (g && !g.durationGoalMin && km >= g.distanceKm && km - voiceKm() < g.distanceKm) t += " Goal distance reached.";
+    say(t);
+  }
+  function renderVoice() { const v = voiceKm(); $("voice").textContent = v ? `🔊 Voice guide: every ${v === 1 ? "1 km" : "500 m"}` : "🔇 Voice guide: off"; }
+  $("voice").onclick = () => { const o = [0.5, 1, 0], v = o[(o.indexOf(voiceKm()) + 1) % 3]; save("runner.voiceKm", v);
+    if (s) { s.cueKm = Math.floor(s.distM / 1000 / (v || 1)) * (v || 1); s.cueMs = null; }
+    renderVoice(); if (v) say(`Voice guide, every ${v === 1 ? "kilometer" : "500 meters"}.`); };
+
+  /* Called after every accepted GPS step: closes each 500 m / 1 km mark passed. The time at the
+   * mark is interpolated by distance, so a late GPS fix doesn't blur the paces. */
+  function closeMarks(prevM, prevMs, nowMs) {
+    const at = (m) => prevMs + (nowMs - prevMs) * (m - prevM) / (s.distM - prevM);
+    while (s.distM >= (s.splits.length + 1) * 1000) { const t = at((s.splits.length + 1) * 1000); s.splits.push(+((t - s.splitStartMs) / 60000).toFixed(2)); s.splitStartMs = t; }
+    if (!s.segs) return;               // session started in an older app version
+    while (s.distM >= (s.segs.length + 1) * SEG_KM * 1000) {
+      const toKm = (s.segs.length + 1) * SEG_KM, t = at(toKm * 1000);
+      s.segs.push({ toKm, km: SEG_KM, min: +((t - s.segStartMs) / 60000).toFixed(3), pace: +((t - s.segStartMs) / 60000 / SEG_KM).toFixed(2), gainM: Math.round(s.gainM - s.segGain) });
+      s.segStartMs = t; s.segGain = s.gainM;
+    }
+    const v = voiceKm(), k = v && Math.floor(s.distM / 1000 / v + 1e-9) * v;
+    if (v && k > s.cueKm) { // speak once, for the latest mark only
+      const t = at(k * 1000), from = s.cueMs == null ? null : s.cueMs, avg = t / 60000 / k;
+      cue(k, from == null ? s.segs[Math.round(k / SEG_KM) - 1].pace : (t - from) / 60000 / (k - s.cueKm), avg);
+      s.cueKm = k; s.cueMs = t;
+    }
+  }
+  const segsOf = (r) => r.segments?.length ? r.segments : (r.splitsMin || []).map((m, i) => ({ toKm: i + 1, km: 1, pace: m })); // runs saved before 500 m paces
+  function segTable(segs) {
+    if (!segs.length) return "";
+    const ps = segs.map((x) => x.pace), lo = Math.min(...ps), hi = Math.max(...ps);
+    return `<div class="segs">${segs.map((x) => `<span>${+(x.toKm - x.km).toFixed(2)}–${+x.toKm.toFixed(2)} km</span><i><u style="width:${Math.round(hi > lo ? 35 + 65 * (hi - x.pace) / (hi - lo) : 100)}%"></u></i><b>${fmtP(x.pace)}</b>`).join("")}</div>`;
+  }
 
   function onPos(p) {
     const { latitude: lat, longitude: lon, accuracy, altitude, altitudeAccuracy } = p.coords;
@@ -64,6 +117,7 @@
       const d = hav(s.last, pt), dt = (pt.t - s.last.t) / 1000;
       if (d < MIN_STEP_M) return;
       if (dt > 0 && d / dt > MAX_SPEED_MS) { s.last = pt; return; }
+      const prevM = s.distM, prevMs = s.lastMs ?? 0, nowMs = movingMs();
       s.distM += d;
       s.recent.push({ d, t: pt.t }); s.recent = s.recent.filter((r) => pt.t - r.t < 30000);
       // Elevation gain with a 3 m hysteresis so GPS altitude noise doesn't add phantom climbing.
@@ -71,13 +125,12 @@
         if (s.lastAlt == null || altitude < s.lastAlt) s.lastAlt = altitude;
         else if (altitude - s.lastAlt >= 3) { s.gainM += altitude - s.lastAlt; s.lastAlt = altitude; }
       }
-      // km splits
-      const km = Math.floor(s.distM / 1000);
-      if (km > s.splits.length) { const now = movingMs(); s.splits.push(+((now - s.splitStartMs) / 60000).toFixed(2)); s.splitStartMs = now; }
+      closeMarks(prevM, prevMs, nowMs);
     }
-    s.last = pt;
-    save(LS.live, { ...s, type, state });
+    s.last = pt; s.lastMs = movingMs();
+    save(LS.live, { ...s, movingMs: s.lastMs, type, state }); // keep the running time too, so a resumed session stays correct
   }
+  let segShown = -1;
   function render() {
     if (!s) return;
     const ms = movingMs(), km = s.distM / 1000;
@@ -89,6 +142,7 @@
     $("elev").textContent = Math.round(s.gainM);
     const kg = weightKg(), cal = kg && km > 0.05 ? estimateCalories({ distanceKm: km, durationMin: ms / 60000, elevationGainM: s.gainM, weightKg: kg }) : null;
     $("kcal").textContent = cal ? cal.kcal : 0;
+    const n = (s.segs || []).length; if (n !== segShown) { segShown = n; $("liveSegs").innerHTML = n ? `<div class="lbl">Pace per 500 m (longer bar = faster)</div>` + segTable(s.segs) : ""; $("liveSegs").classList.toggle("hidden", !n); }
     renderGoal(km, rd > 20 ? (30 / 60) / (rd / 1000) : null, ms);
   }
   async function lock() { try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {} }
@@ -132,7 +186,8 @@
   }
   $("start").onclick = () => {
     if (!startWatch()) return;
-    s = newSession(); state = "running"; goalHit = false; lock();
+    s = newSession(); state = "running"; goalHit = false; segShown = -1; lock();
+    if (voiceKm()) say(type === "run" ? "Run started." : "Walk started.");
     tick = setInterval(render, 1000); setButtons(); render();
   };
   $("pause").onclick = () => {
@@ -148,6 +203,10 @@
     localStorage.removeItem(LS.live);
     const km = s.distM / 1000;
     if (km < 0.1) { alert("Under 100 m recorded — not saved."); s = null; setButtons(); return; }
+    // Close the last stretch: a full km when it rounds to one (5.996 km is logged as 6.00), and the final part-500 m.
+    if (+km.toFixed(2) >= s.splits.length + 1) s.splits.push(+((s.movingMs - s.splitStartMs) / 60000).toFixed(2));
+    if (s.segs) { const done = s.segs.length * SEG_KM, rest = km - done, min = (s.movingMs - s.segStartMs) / 60000;
+      if (rest >= 0.05) s.segs.push({ toKm: +km.toFixed(2), km: +rest.toFixed(2), min: +min.toFixed(3), pace: +(min / rest).toFixed(2), gainM: Math.round(s.gainM - s.segGain) }); }
     const start = new Date(s.startedAt), mov = s.movingMs / 60000;
     const run = {
       id: "run-" + localStamp(start).replace(/[-:T]/g, "") + "-" + Math.random().toString(36).slice(2, 6),
@@ -160,6 +219,7 @@
       avgPaceMinKm: +(mov / km).toFixed(2),
       elevationGainM: Math.round(s.gainM),
       splitsMin: s.splits,
+      ...(s.segs?.length ? { segments: s.segs } : {}), // pace for every 500 m; distances and times only, never positions
       source: isNative ? "omer-runner-native" : "omer-runner",
     };
     s = null; setButtons();
@@ -255,7 +315,8 @@
   function renderHist() {
     $("history").innerHTML = load(LS.hist, []).map((r) =>
       `<li><div><b>${r.activity === "walk" ? "🚶 Walk" : "🏃 Run"}</b> ${r.distanceKm} km · ${fmtP(r.avgPaceMinKm)}/km<br>
-       <span class="lbl">${r.datetime.replace("T", " ")} · ${fmtT(r.durationMin * 60000)}</span></div>
+       <span class="lbl">${r.datetime.replace("T", " ")} · ${fmtT(r.durationMin * 60000)}</span>
+       ${segsOf(r).length ? `<details><summary>Pace details</summary>${segTable(segsOf(r))}</details>` : ""}</div>
        <span class="pill ${r.synced ? "ok" : "q"}">${r.synced ? "synced" : "queued"}</span></li>`).join("") ||
       `<li class="lbl">No sessions yet.</li>`;
   }
@@ -273,7 +334,7 @@
   };
 
   /* ---------- boot ---------- */
-  refreshWeight(); renderPlan(); refreshPlan();
+  refreshWeight(); renderPlan(); refreshPlan(); renderVoice();
   // Native app: check for a newer build and offer a one-tap update.
   async function checkUpdate() {
     if (!isNative || !window.RUNNER_BUILD) return;
