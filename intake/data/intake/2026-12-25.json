@@ -24,6 +24,84 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "10:30",
+      "name": "Creatine monohydrate",
+      "category": "supplement",
+      "qty": "5 g",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "10:30",
+      "name": "Agami Pita Pro (whole spelt)",
+      "category": "food",
+      "qty": "2 units (136 g)",
+      "kcal": 280,
+      "protein_g": 30,
+      "carbs_g": 38,
+      "fat_g": 5,
+      "fiber_g": 18,
+      "note": "verified reference (agami_pita_pro_spelt)."
+    },
+    {
+      "time": "10:30",
+      "name": "Yellow cheese 9%",
+      "category": "food",
+      "qty": "4 slices",
+      "kcal": 200,
+      "protein_g": 30,
+      "carbs_g": 0,
+      "fat_g": 9,
+      "fiber_g": 0
+    },
+    {
+      "time": "10:30",
+      "name": "Simfonia cheese spread",
+      "category": "food",
+      "qty": "40 g",
+      "kcal": 43.2,
+      "protein_g": 3.92,
+      "carbs_g": 1.84,
+      "fat_g": 2,
+      "fiber_g": 0
+    },
+    {
+      "time": "10:30",
+      "name": "Bulgarian cheese 5%",
+      "category": "food",
+      "qty": "40 g",
+      "kcal": 44,
+      "protein_g": 6.4,
+      "carbs_g": 0.4,
+      "fat_g": 2,
+      "fiber_g": 0
+    },
+    {
+      "time": "10:30",
+      "name": "Cherry tomatoes",
+      "category": "food",
+      "qty": "30 pieces",
+      "kcal": 79.5,
+      "protein_g": 4.12,
+      "carbs_g": 17.62,
+      "fat_g": 0.9,
+      "fiber_g": 5.4
+    },
+    {
+      "time": "10:30",
+      "name": "Olive oil spray",
+      "category": "food",
+      "qty": "5 sprays (~2.5 g)",
+      "kcal": 22.5,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 2.5,
+      "fiber_g": 0
     }
   ],
   "sleep": {
@@ -36,16 +114,18 @@
   "workout_today": true,
   "caffeine_shots": 2,
   "micros_sperm_priority": {
-    "zinc_mg": 2.8,
-    "selenium_mcg": 0,
-    "folate_mcg_dfe": 100,
+    "zinc_mg": 8.3,
+    "selenium_mcg": 27,
+    "folate_mcg_dfe": 196,
     "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 0,
+    "vitamin_c_mg": 55,
     "vitamin_d_iu": 0,
-    "vitamin_e_mg": 0,
-    "lycopene_mg": 0
+    "vitamin_e_mg": 2.8,
+    "lycopene_mg": 13.1
   },
   "steps": null,
   "status_note": "In progress. Slept 6.75h. Long run 6 km in 38:59 (08:25), conversational, no shin pain, muscles a little sore; plank skipped.",
-  "assumptions": []
+  "assumptions": [
+    "10:30 meal micros (zinc, selenium, folate, vitamins C/E, lycopene) are generic estimates for spelt pita, cheese and tomatoes."
+  ]
 }
