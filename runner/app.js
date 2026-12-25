@@ -206,13 +206,26 @@
 
   /* ---------- link to the main workout log: next-run goal + logged history ---------- */
   const goal = () => load("runner.plan", null)?.nextRun || null;
+  // The raw file server can serve a copy up to 5 min old, so ask the GitHub API first and use raw as the fallback.
+  let planBusy = false;
   async function refreshPlan() {
-    try {
-      const c = cfg(), r = await fetch(`https://raw.githubusercontent.com/${c.repo}/${c.branch}/runner/plan.json?t=${Date.now()}`, { cache: "no-store" });
-      if (r.ok) save("runner.plan", await r.json());
-    } catch {}
-    renderPlan();
+    if (planBusy) return;
+    planBusy = true; planNote("Checking for a new goal…");
+    const c = cfg(), get = async (url, headers) => {
+      const ac = new AbortController(), t = setTimeout(() => ac.abort(), 10000);
+      try { const r = await fetch(url, { cache: "no-store", headers, signal: ac.signal }); if (!r.ok) throw new Error("HTTP " + r.status); const p = await r.json(); if (!p.nextRun) throw new Error("bad plan"); return p; }
+      finally { clearTimeout(t); }
+    };
+    const api = `https://api.github.com/repos/${c.repo}/contents/runner/plan.json?ref=${encodeURIComponent(c.branch)}`, raw = { Accept: "application/vnd.github.raw+json" };
+    const tries = [...(c.token ? [[api, { ...raw, Authorization: "Bearer " + c.token }]] : []), [api, raw], [`https://raw.githubusercontent.com/${c.repo}/${c.branch}/runner/plan.json?t=${Date.now()}`]];
+    let ok = false, err = "";
+    for (const [u, h] of tries) { try { save("runner.plan", await get(u, h)); ok = true; break; } catch (e) { err = e.message; } }
+    planBusy = false; renderPlan();
+    const p = load("runner.plan", null), when = p && new Date(p.generatedAt).toLocaleString([], { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    planNote(ok ? `Goal from ${when} · tap to refresh` : `⚠ Couldn't refresh (${err})${when ? ` · showing the goal from ${when}` : ""} · tap to retry`);
   }
+  const planNote = (t) => { $("goalNote").textContent = t; };
+  $("goalNote").onclick = refreshPlan;
   function renderPlan() {
     const p = load("runner.plan", null);
     if (!p) { $("goalMain").textContent = "Goal unavailable offline — connect once to load it."; return; }
