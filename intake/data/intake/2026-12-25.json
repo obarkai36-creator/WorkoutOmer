@@ -125,6 +125,42 @@
       "fat_g": 5,
       "fiber_g": 1,
       "note": "verified per user 12-01: 90 kcal, 5 g protein per single cookie."
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Sea bream with butter",
+      "category": "food",
+      "qty": "220 g cooked + 10 g butter",
+      "kcal": 369,
+      "protein_g": 52.9,
+      "carbs_g": 0,
+      "fat_g": 18,
+      "fiber_g": 0,
+      "note": "same cooked bream rate as 2026-11-28 (~135kcal/24g protein/4.5g fat per 100g; cooked weight assumed) + 10 g butter. Credits ~1,340mg EPA+DHA (rate used 2026-12-05)."
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Cheese & spinach pashtida (recipe library)",
+      "category": "food",
+      "qty": "400 g",
+      "kcal": 472,
+      "protein_g": 46.5,
+      "carbs_g": 18.1,
+      "fat_g": 24.7,
+      "fiber_g": 2.5,
+      "note": "cheese_pashtida_spinach, no-pasta version assumed. Scaled from the batch total (1,015 kcal / 100 g protein) over ~860 g baked: ingredients weigh ~925 g raw, so the card slice weight (190 g x 8 = 1,520 g) is not possible."
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Salad (lettuce, 30 cherry tomatoes, 100 g mozzarella, olive oil, balsamic glaze, maple)",
+      "category": "food",
+      "qty": "0.6 of the salad",
+      "kcal": 298.5,
+      "protein_g": 14.1,
+      "carbs_g": 30.6,
+      "fat_g": 14.5,
+      "fiber_g": 4.5,
+      "note": "whole salad ~498 kcal: 1 small lettuce heart ~100 g (17), 30 cherry tomatoes (79.5), 100 g mozzarella 18% fat (~242, 18 g protein), 5 g olive oil (45), 30 g balsamic glaze (~75), 15 g maple (39)."
     }
   ],
   "sleep": {
@@ -137,18 +173,19 @@
   "workout_today": true,
   "caffeine_shots": 4,
   "micros_sperm_priority": {
-    "zinc_mg": 8.3,
-    "selenium_mcg": 27,
-    "folate_mcg_dfe": 196,
-    "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 55,
-    "vitamin_d_iu": 0,
-    "vitamin_e_mg": 2.8,
-    "lycopene_mg": 13.1
+    "zinc_mg": 14.8,
+    "selenium_mcg": 152,
+    "folate_mcg_dfe": 446,
+    "omega3_epa_dha_mg": 1340,
+    "vitamin_c_mg": 90,
+    "vitamin_d_iu": 300,
+    "vitamin_e_mg": 5.3,
+    "lycopene_mg": 21.0
   },
   "steps": null,
   "status_note": "In progress. Slept 6.75h. Long run 6 km in 38:59 (08:25), conversational, no shin pain, muscles a little sore; plank skipped.",
   "assumptions": [
-    "10:30 meal micros (zinc, selenium, folate, vitamins C/E, lycopene) are generic estimates for spelt pita, cheese and tomatoes."
+    "10:30 meal micros (zinc, selenium, folate, vitamins C/E, lycopene) are generic estimates for spelt pita, cheese and tomatoes.",
+    "Dinner: bream weight taken as cooked; pashtida taken as the no-pasta version, ~860 g baked batch; mozzarella 18% fat with ~18 g protein per 100 g; dinner micros are estimates."
   ]
 }
