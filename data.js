@@ -285,7 +285,7 @@ const RUN_PLAN = {
     { name: "Build", until: "2027-01-18",
       easy: { text: "Easy run 30-35 min continuous", plan: "?km*30-35min easy" },
       quality: { text: "Intervals: 5 × 3 min at ~6:00/km, 2 min easy jog between", plan: "?km*5×3min@6:00" },
-      long: { text: "Long run 6 → 7.5 km at 6:45-7:00/km (+0.5 km/week)", plan: "6-7.5km*6:45-7:00/km" } },
+      long: { text: "Long run 6.5 km at 6:45-7:00/km (6 km done 12-25; +0.5 km/week up to 7.5 km)", plan: "6.5km*6:45-7:00/km" } },
     { name: "Specific", until: "2027-02-15",
       easy: { text: "Easy run 35-40 min", plan: "?km*35-40min easy" },
       quality: { text: "Alternate weeks: tempo 20-25 min at ~6:15/km, or 6 × 800 m at ~5:40/km", plan: "?km*tempo 20-25min@6:15" },
@@ -465,7 +465,7 @@ const SNAPSHOT = [
 const WORKOUTS = [
   // 2026-12-25 — Outdoor Run auto-logged by Omer Runner
   {
-    datetime: "2026-12-25T08:25", runId: "run-202612250825-2bky", note: "Run — 6 km @ 6:30/km (Omer Runner, auto-logged) · ~547 kcal (net 491; ACSM running, 0.1% grade, 81.7 kg) · splits 6:36, 6:34, 6:45, 6:38, 6:24",
+    datetime: "2026-12-25T08:25", runId: "run-202612250825-2bky", note: "Run — 6 km @ 6:30/km (Omer Runner, auto-logged) · ~547 kcal (net 491; ACSM running, 0.1% grade, 81.7 kg) · splits 6:36, 6:34, 6:45, 6:38, 6:24, last km ~6:02 (derived from the total) · plank skipped",
     exercises: [
       { name: "Outdoor Run", distanceKm: 6, durationMin: 38.98, elevationGainM: 3, kcal: 547 },
     ],
