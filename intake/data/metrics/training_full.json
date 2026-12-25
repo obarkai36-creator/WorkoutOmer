@@ -1,6 +1,36 @@
 {
-  "now": 1798179417790,
+  "now": 1798182308181,
   "workouts": [
+    {
+      "datetime": "2026-12-25T08:25",
+      "runId": "run-202612250825-2bky",
+      "note": "Run — 6 km @ 6:30/km (Omer Runner, auto-logged) · ~547 kcal (net 491; ACSM running, 0.1% grade, 81.7 kg) · splits 6:36, 6:34, 6:45, 6:38, 6:24",
+      "exercises": [
+        {
+          "name": "Outdoor Run",
+          "distanceKm": 6,
+          "durationMin": 38.98,
+          "elevationGainM": 3,
+          "kcal": 547,
+          "load": 350.82,
+          "top1RM": 0,
+          "topWeight": 0,
+          "muscles": {
+            "cardio": 350.82,
+            "quads": 105.246,
+            "calves": 105.246
+          },
+          "kind": "aerobic"
+        }
+      ],
+      "t": 1798187100000,
+      "muscleLoad": {
+        "cardio": 350.82,
+        "quads": 105.246,
+        "calves": 105.246
+      },
+      "isAerobic": true
+    },
     {
       "datetime": "2026-12-23T06:20",
       "note": "Push day (06:20), cable session, no run logged. Low-to-High Cable Press 14kg each side×4×9 (new PR). Standing Cable Chest Press 18kg each side×4×9 (new PR). Mid Cable Fly 18kg each side×4×10 (new PR). Cable Shoulder Press 14kg each side×2×8 then 18kg each side×2×10 (new PR). Cable Lateral Raise 14kg each arm×4×6 (new PR). Overhead Cable Triceps Extension 14kg×1×10 then 18kg×3×10 (new PR). V-Bar Triceps Pushdown 58.5kg×4×8 (new exercise, first logged). Cable Front Raise 18kg×4×8 (ties best). Core: Dead Bug BW×4×7 each side (new PR).",
@@ -13529,7 +13559,7 @@
       "key": "triceps",
       "label": "Triceps",
       "section": "Arms",
-      "pct": 19,
+      "pct": 18,
       "readyInHours": 0,
       "ready": true
     },
@@ -13545,7 +13575,7 @@
       "key": "quads",
       "label": "Quads",
       "section": "Legs",
-      "pct": 0,
+      "pct": 1,
       "readyInHours": 0,
       "ready": true
     },
@@ -13577,7 +13607,7 @@
       "key": "calves",
       "label": "Calves",
       "section": "Legs",
-      "pct": 0,
+      "pct": 2,
       "readyInHours": 0,
       "ready": true
     },
@@ -13593,9 +13623,9 @@
       "key": "cardio",
       "label": "Cardio",
       "section": "Cardio",
-      "pct": 3,
-      "readyInHours": 0,
-      "ready": true
+      "pct": 47,
+      "readyInHours": 13.6,
+      "ready": false
     }
   },
   "sections": {
@@ -13653,7 +13683,7 @@
           "key": "triceps",
           "label": "Triceps",
           "section": "Arms",
-          "pct": 19,
+          "pct": 18,
           "readyInHours": 0,
           "ready": true
         },
@@ -13677,14 +13707,22 @@
     },
     "Legs": {
       "section": "Legs",
-      "pct": 0,
+      "pct": 1,
       "readyInHours": 0,
       "muscles": [
+        {
+          "key": "calves",
+          "label": "Calves",
+          "section": "Legs",
+          "pct": 2,
+          "readyInHours": 0,
+          "ready": true
+        },
         {
           "key": "quads",
           "label": "Quads",
           "section": "Legs",
-          "pct": 0,
+          "pct": 1,
           "readyInHours": 0,
           "ready": true
         },
@@ -13711,14 +13749,6 @@
           "pct": 0,
           "readyInHours": 0,
           "ready": true
-        },
-        {
-          "key": "calves",
-          "label": "Calves",
-          "section": "Legs",
-          "pct": 0,
-          "readyInHours": 0,
-          "ready": true
         }
       ]
     },
@@ -13739,16 +13769,16 @@
     },
     "Cardio": {
       "section": "Cardio",
-      "pct": 3,
-      "readyInHours": 0,
+      "pct": 47,
+      "readyInHours": 13.6,
       "muscles": [
         {
           "key": "cardio",
           "label": "Cardio",
           "section": "Cardio",
-          "pct": 3,
-          "readyInHours": 0,
-          "ready": true
+          "pct": 47,
+          "readyInHours": 13.6,
+          "ready": false
         }
       ]
     }
@@ -14010,7 +14040,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Low-to-High Cable Press",
@@ -14032,7 +14062,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Mid Cable Fly",
@@ -14053,7 +14083,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Machine Incline Press",
@@ -14497,7 +14527,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Cable Lateral Raise",
@@ -14517,7 +14547,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Cable Front Raise",
@@ -14537,7 +14567,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Machine Shoulder Press",
@@ -14925,7 +14955,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "V-Bar Triceps Pushdown",
@@ -14945,7 +14975,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Cable Bar Pushdown",
@@ -15364,7 +15394,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Plank",
@@ -15537,73 +15567,280 @@
         "label": "This wk",
         "stress": 509,
         "sessions": 5,
-        "acwr": 0.79
+        "acwr": 0.9
       }
     ],
-    "acute": 59.98,
-    "chronic": 76,
-    "acwr": 0.79,
-    "acwrZone": "detraining",
-    "sessions28": 16
+    "acute": 71.68,
+    "chronic": 79.23,
+    "acwr": 0.9,
+    "acwrZone": "ok",
+    "sessions28": 17
   },
   "recommendation": {
-    "section": "Cardio",
+    "section": "Legs",
     "program": "Push / Pull / Legs + Cardio",
-    "fatigue": 0,
+    "fatigue": 1,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-25T06:16:57.790Z",
+    "readyAt": "2026-12-25T07:05:08.181Z",
     "neverLogged": false,
-    "daysSince": 3.4,
+    "daysSince": 12.9,
     "suggestedExercises": [
       {
-        "name": "Outdoor Run",
-        "region": "Run — Build phase · 10K in 60-65 min (~6:00-6:30/km) by end of Feb 2027",
+        "name": "Hack Squat",
+        "region": "Quads — compound",
         "alternatives": [
-          "Treadmill Run"
+          {
+            "name": "Leg Press",
+            "best": "132kg × 4×12",
+            "target": {
+              "status": "progress",
+              "text": "+5kg (reset to 4×8)",
+              "note": "You're at 12 reps on 132kg × 4×12 — step the weight up ~5kg and reset to 4×8.",
+              "plan": "137kg*4*8"
+            },
+            "isNew": false
+          },
+          {
+            "name": "Angled Leg Press",
+            "best": "202kg setup (70kg each side + 62kg frame) × 4×8",
+            "target": {
+              "status": "progress",
+              "text": "+1 rep (aim 4×9)",
+              "note": "Add 1 rep per set at the same weight — aim for 4×9 from 202kg setup (70kg each side + 62kg frame) × 4×8.",
+              "plan": "202kg setup*4*9"
+            },
+            "isNew": false
+          }
         ],
-        "best": "",
-        "best1RM": 0,
+        "optional": false,
+        "best": "Bodyweight + 42.6kg frame + 40kg plates (20kg each side) × 4×8",
+        "best1RM": 207.1,
         "iso": false,
-        "run": "long",
         "target": {
-          "status": "run",
-          "text": "Long run 6 → 7.5 km at 6:45-7:00/km (+0.5 km/week)",
-          "plan": "6-7.5km*6:45-7:00/km"
+          "status": "progress",
+          "text": "+1 rep (aim 4×9)",
+          "note": "Add 1 rep per set at the same weight — aim for 4×9 from Bodyweight + 42.6kg frame + 40kg plates (20kg each side) × 4×8.",
+          "plan": "Bodyweight + 42.6kg frame + 40kg plates*4*9"
         }
       },
       {
-        "name": "Plank",
+        "name": "Dumbbell RDL",
+        "region": "Hamstrings — hip hinge",
+        "alternatives": [],
+        "optional": false,
+        "best": "22kg each × 4×8 (44kg total)",
+        "best1RM": 55.7,
+        "iso": false,
+        "target": {
+          "status": "progress",
+          "text": "+1 rep (aim 4×9)",
+          "note": "Add 1 rep per set at the same weight — aim for 4×9 from 22kg each × 4×8 (44kg total).",
+          "plan": "22kg each*4*9"
+        }
+      },
+      {
+        "name": "Heels-Elevated Goblet Squat",
+        "region": "Quads — rectus femoris (extension)",
+        "alternatives": [
+          {
+            "name": "Leg Extensions",
+            "best": "111kg × 4×12",
+            "target": {
+              "status": "progress",
+              "text": "+5kg (reset to 4×8)",
+              "note": "You're at 12 reps on 111kg × 4×12 — step the weight up ~5kg and reset to 4×8.",
+              "plan": "116kg*4*8"
+            },
+            "isNew": false
+          }
+        ],
+        "optional": false,
+        "best": "20kg × 3×8",
+        "best1RM": 25.3,
+        "iso": false,
+        "target": {
+          "status": "progress",
+          "text": "+1 rep (aim 3×9)",
+          "note": "Add 1 rep per set at the same weight — aim for 3×9 from 20kg × 3×8.",
+          "plan": "20kg*3*9"
+        }
+      },
+      {
+        "name": "Leg Curls",
+        "region": "Hamstrings — knee flexion",
+        "alternatives": [],
+        "optional": false,
+        "best": "111kg × 4×12",
+        "best1RM": 155.4,
+        "iso": false,
+        "target": {
+          "status": "rebuild",
+          "text": "Rebuild to best (111kg × 4×12)",
+          "note": "Last session came in under your best (111kg × 4×12) — rebuild to that before pushing further.",
+          "plan": "111kg*4*12"
+        }
+      },
+      {
+        "name": "Glute Bridge",
+        "region": "Glutes — max",
+        "alternatives": [
+          {
+            "name": "Hip Thrust",
+            "best": "40kg each side × 4×6 (80kg total)",
+            "target": {
+              "status": "progress",
+              "text": "+1 rep (aim 4×7)",
+              "note": "Add 1 rep per set at the same weight — aim for 4×7 from 40kg each side × 4×6 (80kg total).",
+              "plan": "40kg each side*4*7"
+            },
+            "isNew": false
+          },
+          {
+            "name": "Glute Extension",
+            "best": "59kg × 2×6 each",
+            "target": {
+              "status": "progress",
+              "text": "+1 rep (aim 2×7)",
+              "note": "Add 1 rep per set at the same weight — aim for 2×7 from 59kg × 2×6 each.",
+              "plan": "59kg*2*7"
+            },
+            "isNew": false
+          }
+        ],
+        "optional": false,
+        "best": "BW × 2×12",
+        "best1RM": 109.2,
+        "iso": false,
+        "target": {
+          "status": "progress",
+          "text": "+2.5kg (reset to 2×8)",
+          "note": "You're at 12 reps on BW × 2×12 — step the weight up ~2.5kg and reset to 2×8.",
+          "plan": "BW*2*8"
+        }
+      },
+      {
+        "name": "Dumbbell Calf Raise",
+        "region": "Calves — gastrocnemius",
+        "alternatives": [
+          {
+            "name": "Standing Calf Raises (Frame)",
+            "best": "73.5kg × 4×11",
+            "target": {
+              "status": "progress",
+              "text": "+1 rep (aim 4×12)",
+              "note": "Add 1 rep per set at the same weight — aim for 4×12 from 73.5kg × 4×11.",
+              "plan": "73.5kg*4*12"
+            },
+            "isNew": false
+          }
+        ],
+        "optional": false,
+        "best": "24kg each × 4×12",
+        "best1RM": 67.2,
+        "iso": false,
+        "target": {
+          "status": "rebuild",
+          "text": "Rebuild to best (24kg each × 4×12)",
+          "note": "Last session came in under your best (24kg each × 4×12) — rebuild to that before pushing further.",
+          "plan": "24kg each*4*12"
+        }
+      },
+      {
+        "name": "Calf Raises Machine",
+        "region": "Calves — soleus (bent knee)",
+        "alternatives": [],
+        "optional": true,
+        "best": "81kg × 4×11 (inc. frame)",
+        "best1RM": 110.7,
+        "iso": false,
+        "target": {
+          "status": "rebuild",
+          "text": "Rebuild to best (81kg × 4×11 (inc. frame))",
+          "note": "Last session came in under your best (81kg × 4×11 (inc. frame)) — rebuild to that before pushing further.",
+          "plan": "81kg*4*11"
+        }
+      },
+      {
+        "name": "Inner Thigh",
+        "region": "Adductors / glute med (alternate)",
+        "alternatives": [
+          {
+            "name": "Outer Thigh",
+            "best": "79kg × 4×12",
+            "target": {
+              "status": "progress",
+              "text": "+2.5kg (reset to 4×8)",
+              "note": "You're at 12 reps on 79kg × 4×12 — step the weight up ~2.5kg and reset to 4×8.",
+              "plan": "81.5kg*4*8"
+            },
+            "isNew": false
+          },
+          {
+            "name": "Dumbbell Sumo Squat",
+            "best": "26kg × 4×10",
+            "target": {
+              "status": "progress",
+              "text": "+1 rep (aim 4×11)",
+              "note": "Add 1 rep per set at the same weight — aim for 4×11 from 26kg × 4×10.",
+              "plan": "26kg*4*11"
+            },
+            "isNew": false
+          }
+        ],
+        "optional": true,
+        "best": "79kg × 3×9",
+        "best1RM": 102.7,
+        "iso": false,
+        "target": {
+          "status": "progress",
+          "text": "+1 rep (aim 3×10)",
+          "note": "Add 1 rep per set at the same weight — aim for 3×10 from 79kg × 3×9.",
+          "plan": "79kg*3*10"
+        }
+      },
+      {
+        "name": "Back Extension (45°)",
+        "region": "Lower back — spinal erectors",
+        "alternatives": [],
+        "optional": true,
+        "best": "BW × 4×8",
+        "best1RM": 101.9,
+        "iso": false,
+        "target": {
+          "status": "progress",
+          "text": "+1 rep (aim 4×9)",
+          "note": "Add 1 rep per set at the same weight — aim for 4×9 from BW × 4×8.",
+          "plan": "BW*4*9"
+        }
+      },
+      {
+        "name": "Hanging Knee Raise",
         "region": "Core (rotating)",
         "alternatives": [],
         "optional": false,
-        "best": "BW × 3×50s",
-        "best1RM": 0,
-        "iso": true,
+        "best": "BW × 4×9",
+        "best1RM": 104.3,
+        "iso": false,
         "target": {
           "status": "progress",
-          "text": "+5s (aim 3×55s)",
-          "note": "Add 5s per set from your best (BW × 3×50s) — aim for 3×55s.",
-          "plan": "BW*3*55s"
+          "text": "+1 rep (aim 4×10)",
+          "note": "Add 1 rep per set at the same weight — aim for 4×10 from BW × 4×9.",
+          "plan": "BW*4*10"
         },
         "core": true
       }
     ],
     "guidance": [
-      "Long-run day of the 4-day week (10K plan)."
+      "Quads are outpacing hamstrings 2.78× — do the RDL and leg curl slots first.",
+      "Each row is one muscle region; the listed exercise is this week's rotation pick — alternatives rotate in on later sessions. Optional rows fill the session if time allows."
     ],
     "ranked": [
       {
         "section": "Legs",
-        "fatigue": 0,
+        "fatigue": 1,
         "readyInHours": 0,
         "daysSince": 12.9
-      },
-      {
-        "section": "Cardio",
-        "fatigue": 0,
-        "readyInHours": 0,
-        "daysSince": 3.4
       },
       {
         "section": "Pull",
@@ -15616,21 +15853,22 @@
         "fatigue": 25,
         "readyInHours": 0,
         "daysSince": 2
+      },
+      {
+        "section": "Cardio",
+        "fatigue": 0,
+        "readyInHours": 0,
+        "daysSince": -0.1
       }
     ],
-    "suggestedCount": 2,
-    "totalAvailable": 2,
-    "typicalSessionSize": 1,
-    "aerobicLast7": 3,
+    "suggestedCount": 7,
+    "totalAvailable": 10,
+    "typicalSessionSize": 6,
+    "aerobicLast7": 4,
     "aerobicTarget": 3,
-    "daysSinceAerobic": 3.4
+    "daysSinceAerobic": -0.1
   },
   "alerts": [
-    {
-      "level": "low",
-      "title": "Load dropped off",
-      "detail": "Load ratio 0.79 (<0.8). A normal training week will bring this back up."
-    },
     {
       "level": "ok",
       "title": "No major red flags",
@@ -15644,7 +15882,7 @@
   "timing": {
     "avgGap": 2.6,
     "longestGap": 35.7,
-    "perWeek": 4,
+    "perWeek": 4.3,
     "avgHour": 13,
     "todPref": "afternoon",
     "dow": [
@@ -15653,11 +15891,11 @@
       17,
       10,
       10,
-      24,
+      25,
       27
     ],
-    "daysSinceLast": 2,
-    "total": 116
+    "daysSinceLast": -0.1,
+    "total": 117
   },
   "relstrength": {
     "bodyweightKg": 81.7,
@@ -15706,15 +15944,15 @@
   },
   "aerobic": {
     "any": true,
-    "count": 57,
-    "km7": 15.4,
-    "km28": 37.9,
-    "totalKm": 231.2,
+    "count": 58,
+    "km7": 21.4,
+    "km28": 43.9,
+    "totalKm": 237.2,
     "longest": 13.35,
     "avgHr": 142,
     "bestPace": 3.152635719905586,
-    "avgPace": 9.951294019987586,
-    "paceTrend": 0.34,
+    "avgPace": 9.88848261356357,
+    "paceTrend": 1.78,
     "zones": {
       "Z1": 0,
       "Z2": 2,
@@ -15723,8 +15961,16 @@
       "Z5": 0
     },
     "maxHr": 190,
-    "daysSinceLast": 3.4,
+    "daysSinceLast": -0.1,
     "recent": [
+      {
+        "t": 1798187100000,
+        "name": "Outdoor Run",
+        "distanceKm": 6,
+        "durationMin": 38.98,
+        "avgHr": null,
+        "pace": 6.496666666666666
+      },
       {
         "t": 1797887280000,
         "name": "Outdoor Run",
@@ -15756,14 +16002,6 @@
         "durationMin": 45,
         "avgHr": null,
         "pace": 4.5
-      },
-      {
-        "t": 1796987700000,
-        "name": "Outdoor Run",
-        "distanceKm": 5,
-        "durationMin": 33.2,
-        "avgHr": null,
-        "pace": 6.640000000000001
       }
     ]
   },
