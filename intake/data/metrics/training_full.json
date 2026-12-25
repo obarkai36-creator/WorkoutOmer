@@ -1,5 +1,5 @@
 {
-  "now": 1798191671140,
+  "now": 1798198907795,
   "workouts": [
     {
       "datetime": "2026-12-25T08:25",
@@ -13527,7 +13527,7 @@
       "key": "chest",
       "label": "Chest",
       "section": "Chest",
-      "pct": 24,
+      "pct": 23,
       "readyInHours": 0,
       "ready": true
     },
@@ -13543,7 +13543,7 @@
       "key": "shoulders",
       "label": "Shoulders",
       "section": "Shoulders",
-      "pct": 16,
+      "pct": 15,
       "readyInHours": 0,
       "ready": true
     },
@@ -13559,7 +13559,7 @@
       "key": "triceps",
       "label": "Triceps",
       "section": "Arms",
-      "pct": 17,
+      "pct": 16,
       "readyInHours": 0,
       "ready": true
     },
@@ -13607,7 +13607,7 @@
       "key": "calves",
       "label": "Calves",
       "section": "Legs",
-      "pct": 2,
+      "pct": 1,
       "readyInHours": 0,
       "ready": true
     },
@@ -13615,7 +13615,7 @@
       "key": "core",
       "label": "Core",
       "section": "Core",
-      "pct": 4,
+      "pct": 3,
       "readyInHours": 0,
       "ready": true
     },
@@ -13623,22 +13623,22 @@
       "key": "cardio",
       "label": "Cardio",
       "section": "Cardio",
-      "pct": 45,
-      "readyInHours": 12.3,
+      "pct": 42,
+      "readyInHours": 10.3,
       "ready": false
     }
   },
   "sections": {
     "Chest": {
       "section": "Chest",
-      "pct": 24,
+      "pct": 23,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "chest",
           "label": "Chest",
           "section": "Chest",
-          "pct": 24,
+          "pct": 23,
           "readyInHours": 0,
           "ready": true
         }
@@ -13661,14 +13661,14 @@
     },
     "Shoulders": {
       "section": "Shoulders",
-      "pct": 16,
+      "pct": 15,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
-          "pct": 16,
+          "pct": 15,
           "readyInHours": 0,
           "ready": true
         }
@@ -13683,7 +13683,7 @@
           "key": "triceps",
           "label": "Triceps",
           "section": "Arms",
-          "pct": 17,
+          "pct": 16,
           "readyInHours": 0,
           "ready": true
         },
@@ -13707,20 +13707,20 @@
     },
     "Legs": {
       "section": "Legs",
-      "pct": 1,
+      "pct": 0,
       "readyInHours": 0,
       "muscles": [
         {
-          "key": "calves",
-          "label": "Calves",
+          "key": "quads",
+          "label": "Quads",
           "section": "Legs",
-          "pct": 2,
+          "pct": 1,
           "readyInHours": 0,
           "ready": true
         },
         {
-          "key": "quads",
-          "label": "Quads",
+          "key": "calves",
+          "label": "Calves",
           "section": "Legs",
           "pct": 1,
           "readyInHours": 0,
@@ -13754,14 +13754,14 @@
     },
     "Core": {
       "section": "Core",
-      "pct": 4,
+      "pct": 3,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "core",
           "label": "Core",
           "section": "Core",
-          "pct": 4,
+          "pct": 3,
           "readyInHours": 0,
           "ready": true
         }
@@ -13769,15 +13769,15 @@
     },
     "Cardio": {
       "section": "Cardio",
-      "pct": 45,
-      "readyInHours": 12.3,
+      "pct": 42,
+      "readyInHours": 10.3,
       "muscles": [
         {
           "key": "cardio",
           "label": "Cardio",
           "section": "Cardio",
-          "pct": 45,
-          "readyInHours": 12.3,
+          "pct": 42,
+          "readyInHours": 10.3,
           "ready": false
         }
       ]
@@ -15535,14 +15535,14 @@
     "weeks": [
       {
         "label": "-5w",
-        "stress": 634,
-        "sessions": 3,
+        "stress": 897,
+        "sessions": 4,
         "acwr": 1.41
       },
       {
         "label": "-4w",
-        "stress": 717,
-        "sessions": 4,
+        "stress": 454,
+        "sessions": 3,
         "acwr": 0.81
       },
       {
@@ -15553,14 +15553,14 @@
       },
       {
         "label": "-2w",
-        "stress": 275,
-        "sessions": 2,
+        "stress": 324,
+        "sessions": 3,
         "acwr": 0.99
       },
       {
         "label": "-1w",
-        "stress": 731,
-        "sessions": 5,
+        "stress": 681,
+        "sessions": 4,
         "acwr": 0.98
       },
       {
@@ -15579,12 +15579,12 @@
   "recommendation": {
     "section": "Legs",
     "program": "Push / Pull / Legs + Cardio",
-    "fatigue": 1,
+    "fatigue": 0,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-25T09:41:11.140Z",
+    "readyAt": "2026-12-25T11:41:47.795Z",
     "neverLogged": false,
-    "daysSince": 13,
+    "daysSince": 13.1,
     "suggestedExercises": [
       {
         "name": "Hack Squat",
@@ -15838,21 +15838,21 @@
     "ranked": [
       {
         "section": "Legs",
-        "fatigue": 1,
+        "fatigue": 0,
         "readyInHours": 0,
-        "daysSince": 13
+        "daysSince": 13.1
       },
       {
         "section": "Pull",
         "fatigue": 14,
         "readyInHours": 0,
-        "daysSince": 3.1
+        "daysSince": 3.2
       },
       {
         "section": "Push",
-        "fatigue": 24,
+        "fatigue": 23,
         "readyInHours": 0,
-        "daysSince": 2.1
+        "daysSince": 2.2
       },
       {
         "section": "Cardio",
