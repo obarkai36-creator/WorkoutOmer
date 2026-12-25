@@ -60,6 +60,7 @@ function baselineDone(kind) {          // same rule as engine.js recommendSessio
   const start = Date.parse((RP.start || "2026-01-01") + "T00:00:00");
   return a.workouts.some((w) => {
     if (w.t < start || !w.isAerobic) return false;
+    if (kind === "easy" && w.exercises.some((x) => RUNS.has(x.name) && x.durationMin >= 30)) return true;
     const days = new Set(w.exercises.filter((x) => x.kind === "strength").map((x) => exDay[x.name]).filter(Boolean));
     return kind === "long" ? days.size === 0 : days.has(kind === "easy" ? "Push" : "Pull");
   });
@@ -90,7 +91,8 @@ if (RP && P) {
   const justDone = lastRunW && now - lastRunW.t < 3 * DAY ? lastKind : null;   // don't repeat a run type done in the last 3 days
   for (let k = 0; k < order.length; k++, i = (i + 1) % order.length) {
     const rk = P.days[order[i]].run;
-    if (rk && rk !== justDone) { kind = rk; break; }
+    // The next session always keeps its own run (same as the site); only later days skip a repeat.
+    if (rk && ((k === 0 && recSec) || rk !== justDone)) { kind = rk; break; }
   }
   const g = upcoming.find((u) => u.kind === kind);
   type = g.label; planText = g.text;

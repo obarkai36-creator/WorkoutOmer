@@ -869,6 +869,8 @@ function programRecommendation(data, workouts, sectionFat, now, bal, trends) {
     const start = Date.parse((RP.start || "2026-01-01") + "T00:00:00");
     const doneType = workouts.some((w) => {
       if (w.t < start || !w.isAerobic) return false;
+      // Any single run of 30+ min already proves the easy baseline (30 min continuous).
+      if (day.run === "easy" && w.exercises.some((x) => /\bRun$/.test(x.name) && x.durationMin >= 30)) return true;
       const days = new Set(w.exercises.filter((x) => x.kind === "strength").map((x) => exDay[x.name]).filter(Boolean));
       if (day.run === "long") return days.size === 0;
       return days.has(day.run === "easy" ? "Push" : "Pull");
