@@ -465,7 +465,7 @@ const SNAPSHOT = [
 const WORKOUTS = [
   // 2026-12-25 — Outdoor Run auto-logged by Omer Runner
   {
-    datetime: "2026-12-25T08:25", runId: "run-202612250825-2bky", note: "Run — 6 km @ 6:30/km (Omer Runner, auto-logged) · ~547 kcal (net 491; ACSM running, 0.1% grade, 81.7 kg) · splits 6:36, 6:34, 6:45, 6:38, 6:24, last km ~6:02 (derived from the total) · plank skipped",
+    datetime: "2026-12-25T08:25", runId: "run-202612250825-2bky", note: "Run — 6 km @ 6:30/km (Omer Runner, auto-logged) · ~547 kcal (net 491; ACSM running, 0.1% grade, 81.7 kg) · splits 6:36, 6:34, 6:45, 6:38, 6:24, last km ~6:02 (derived from the total) · plank skipped · felt great: conversational, manageable pace; right shin fine, no pain; muscles a little sore after",
     exercises: [
       { name: "Outdoor Run", distanceKm: 6, durationMin: 38.98, elevationGainM: 3, kcal: 547 },
     ],

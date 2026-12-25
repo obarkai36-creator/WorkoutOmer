@@ -62,7 +62,7 @@
   Build→01-18, Specific→02-15, Taper→02-28); Push = easy run after lifting,
   Pull = quality run, Cardio = long run, Legs none. Baselines: quality 2 km
   in 11:35 (11-28); long 6.0 km in 38:59 (12-25); right shin got sore on the
-  treadmill 12-05 — watch it. Next long run 6.5 km, +0.5 km/week (keep `RUN_PLAN` Build long text in step).
+  treadmill 12-05 (pain-free on the 12-25 6 km outdoors) — watch it. Next long run 6.5 km, +0.5 km/week (keep `RUN_PLAN` Build long text in step).
 - Barbell lifts (SNAPSHOT `bar:`) are logged/prescribed PER SIDE; store
   total = 2×side + bar. Bare numbers for these lifts = per side.
 - Every time training comes up, list the next session from
