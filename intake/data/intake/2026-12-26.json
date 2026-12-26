@@ -24,6 +24,42 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Sea bream with butter",
+      "category": "food",
+      "qty": "220 g cooked + 10 g butter",
+      "kcal": 369,
+      "protein_g": 52.9,
+      "carbs_g": 0,
+      "fat_g": 18,
+      "fiber_g": 0,
+      "note": "same cooked bream rate as 2026-11-28 (~135kcal/24g protein/4.5g fat per 100g; cooked weight assumed) + 10 g butter. Credits ~1,340mg EPA+DHA (rate used 2026-12-05)."
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Cheese & spinach pashtida (recipe library)",
+      "category": "food",
+      "qty": "260 g",
+      "kcal": 306.8,
+      "protein_g": 30.2,
+      "carbs_g": 11.8,
+      "fat_g": 16.1,
+      "fiber_g": 1.6,
+      "note": "cheese_pashtida_spinach, no-pasta version assumed. Scaled from the batch total (1,015 kcal / 100 g protein) over ~860 g baked: ingredients weigh ~925 g raw, so the card slice weight (190 g x 8 = 1,520 g) is not possible."
+    },
+    {
+      "time": "13:00",
+      "name": "Lunch — Salad (lettuce, 30 cherry tomatoes, 100 g mozzarella, olive oil, balsamic glaze, maple)",
+      "category": "food",
+      "qty": "0.6 of the salad",
+      "kcal": 298.5,
+      "protein_g": 14.1,
+      "carbs_g": 30.6,
+      "fat_g": 14.5,
+      "fiber_g": 4.5,
+      "note": "whole salad ~498 kcal: 1 small lettuce heart ~100 g (17), 30 cherry tomatoes (79.5), 100 g mozzarella 18% fat (~242, 18 g protein), 5 g olive oil (45), 30 g balsamic glaze (~75), 15 g maple (39)."
     }
   ],
   "sleep": {
@@ -36,18 +72,20 @@
   "workout_today": false,
   "caffeine_shots": 2,
   "micros_sperm_priority": {
-    "zinc_mg": 2.8,
-    "selenium_mcg": 0,
-    "folate_mcg_dfe": 100,
-    "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 0,
-    "vitamin_d_iu": 0,
-    "vitamin_e_mg": 0,
-    "lycopene_mg": 0
+    "zinc_mg": 7.9,
+    "selenium_mcg": 113,
+    "folate_mcg_dfe": 292,
+    "omega3_epa_dha_mg": 1340,
+    "vitamin_c_mg": 35,
+    "vitamin_d_iu": 300,
+    "vitamin_e_mg": 2.2,
+    "lycopene_mg": 7.9
   },
   "steps": null,
   "status_note": "In progress. Slept 8.75h.",
-  "assumptions": [],
+  "assumptions": [
+    "Lunch: read as the whole 12-25 dinner again (sea bream 220 g + 10 g butter, 0.6 of the salad) with 260 g of the pashtida instead of 400 g; same rates as that dinner, micros estimated."
+  ],
   "planned_workout": {
     "section": "Walk + home core (about 20 min)",
     "note": "No gym session today, per user. Walk 30-45 min first, then 3 rounds of the six exercises in order: ~10 s to change exercise, 60 s rest between rounds. Mat only.",
