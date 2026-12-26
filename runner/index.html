@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#0c1118">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Omer Runner</title>
@@ -11,62 +11,121 @@
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
-  :root { --bg:#0f1115; --card:#1a1d24; --mut:#8b93a3; --fg:#f3f5f8; --acc:#ff6b35; --ok:#3ecf8e; --warn:#f5b942; }
+  /* Matches the WorkoutOmer site's "night" theme (docs/pages.css). */
+  :root { --bg:#0c1118; --s1:#151c27; --s2:#1b2431; --inset:#232e3e; --border:rgba(190,210,240,.11); --border-strong:rgba(190,210,240,.22);
+          --t1:#eaf0fa; --t2:#aab7cc; --t3:#93a1b8; --acc:#4b9bf0; --acc-ink:#07121f; --good:#4ade80; --warn:#fbbf24; --bad:#f87171;
+          --hero:#1a2b45; --hero-ink:#f3f7ff; --hero-soft:#a9bddb; --r-card:18px; --r-chip:12px; --r-pill:999px;
+          --fg:var(--t1); --mut:var(--t2); --card:var(--s1); --ok:var(--good); color-scheme:dark; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;
-         padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 16px); }
-  header { display:flex; justify-content:space-between; align-items:center; padding:14px 0; }
-  h1 { font-size:20px; margin:0; } button { font:inherit; }
-  .ghost { background:none; border:1px solid #333a46; color:var(--fg); border-radius:10px; padding:6px 12px; }
-  .seg { display:flex; background:var(--card); border-radius:12px; padding:4px; margin-bottom:14px; }
-  .seg button { flex:1; border:0; background:none; color:var(--mut); padding:10px; border-radius:9px; }
-  .seg button.on { background:var(--acc); color:#fff; font-weight:600; }
-  .big { text-align:center; background:var(--card); border-radius:16px; padding:18px; margin-bottom:12px; }
-  .big .v { font-size:56px; font-weight:700; font-variant-numeric:tabular-nums; } .lbl { color:var(--mut); font-size:13px; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
-  .grid .big .v { font-size:30px; }
-  .ctl { display:flex; gap:12px; margin:16px 0; }
-  .ctl button { flex:1; border:0; border-radius:16px; padding:20px; font-size:20px; font-weight:700; color:#fff; }
-  #start { background:var(--acc); } #pause { background:#3a4150; } #finish { background:var(--ok); color:#06210f; }
-  .status { font-size:13px; color:var(--mut); text-align:center; min-height:18px; }
-  .pill { display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; background:#2a2f3a; }
-  .pill.ok { background:#123d2a; color:var(--ok); } .pill.q { background:#3d3112; color:var(--warn); }
-  ul { list-style:none; padding:0; margin:0; } li { background:var(--card); border-radius:12px; padding:12px; margin-bottom:8px; display:flex; justify-content:space-between; gap:8px; }
-  .goal { background:linear-gradient(135deg,#2a1a12,#1a1d24); border:1px solid #4a2a1a; border-radius:16px; padding:14px; margin-bottom:12px; }
-  .goal b { color:var(--acc); } .goal ul { margin:6px 0 0; padding-left:18px; list-style:disc; } .goal li { display:list-item; background:none; padding:0; margin:2px 0; color:var(--mut); font-size:13px; }
-  .bar { height:8px; background:#2a2f3a; border-radius:99px; margin:10px 0 4px; overflow:hidden; } .bar div { height:100%; width:0; background:var(--acc); transition:width .5s; }
+  body { margin:0; background:var(--bg); color:var(--t1); font:15px/1.45 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px); -webkit-tap-highlight-color:transparent; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  header { display:flex; align-items:center; gap:12px; padding:16px 0 14px; }
+  .mark { width:40px; height:40px; border-radius:11px; background:var(--acc); display:grid; place-items:center; flex:none; }
+  .mark svg { width:24px; height:24px; }
+  .ttl { flex:1; min-width:0; } h1 { font-size:20px; font-weight:750; letter-spacing:-.02em; margin:0; line-height:1.15; }
+  .sub { font-size:13px; color:var(--t2); }
+  .iconbtn { width:40px; height:40px; border-radius:var(--r-pill); border:1px solid var(--border-strong); background:var(--s1); display:grid; place-items:center; }
+  .iconbtn svg { width:20px; height:20px; }
+  .ghost { background:var(--s1); border:1px solid var(--border-strong); border-radius:var(--r-pill); padding:9px 16px; font-size:14px; font-weight:600; }
+  .card { background:var(--s1); border:1px solid var(--border); border-radius:var(--r-card); padding:16px 18px; margin-bottom:12px; }
+  .lbl { color:var(--t2); font-size:13px; }
+  .k { font-size:13px; color:var(--t2); }
   .hidden { display:none !important; }
-  label { display:block; margin:12px 0 4px; color:var(--mut); font-size:13px; }
-  input { width:100%; padding:12px; border-radius:10px; border:1px solid #333a46; background:#11141a; color:var(--fg); font:inherit; }
-  .segs { display:grid; grid-template-columns:auto 1fr auto; gap:6px 10px; align-items:center; margin-top:8px; font-size:14px; font-variant-numeric:tabular-nums; }
-  .segs span { color:var(--mut); } .segs i { height:8px; border-radius:99px; background:#2a2f3a; overflow:hidden; } .segs u { display:block; height:100%; background:var(--acc); border-radius:99px; }
-  #liveSegs { background:var(--card); border-radius:16px; padding:14px; margin-bottom:12px; }
-  #history li > div { flex:1; } summary { color:var(--mut); font-size:13px; padding:8px 0 2px; cursor:pointer; } #history .pill { align-self:flex-start; }
-  #voice { width:100%; padding:12px; margin-bottom:4px; }
-  .note { color:var(--mut); font-size:13px; }
+
+  /* Run / Walk pills */
+  .seg { display:flex; gap:6px; margin-bottom:12px; }
+  .seg button { flex:1; border:1px solid var(--border); background:var(--s1); color:var(--t2); border-radius:var(--r-pill); padding:10px; font-size:14px; font-weight:650; }
+  .seg button.on { background:var(--acc); color:var(--acc-ink); border-color:var(--acc); }
+  .seg button:disabled { opacity:.55; }
+
+  /* Next-run hero */
+  .goal { background:var(--hero); color:var(--hero-ink); border-radius:var(--r-card); padding:20px 22px; margin-bottom:12px; }
+  .goal .k { color:var(--hero-soft); }
+  .goal .gt { font-size:38px; font-weight:750; letter-spacing:-.03em; line-height:1.05; margin:4px 0 8px; }
+  .goal .aim { font-size:17px; font-weight:550; line-height:1.35; }
+  .goal .ready { font-size:13.5px; color:var(--hero-soft); margin-top:6px; line-height:1.5; }
+  .goal details { margin-top:12px; border-top:1px solid rgba(255,255,255,.1); padding-top:8px; }
+  .goal summary { color:var(--hero-soft); font-size:13.5px; font-weight:600; padding:4px 0; list-style:none; }
+  .goal summary::after { content:" ›"; } .goal details[open] summary::after { content:" ˅"; }
+  .goal .why { font-size:13.5px; color:var(--hero-ink); margin:6px 0; }
+  .goal ul { margin:6px 0 0; padding-left:18px; } .goal li { color:var(--hero-soft); font-size:13px; margin:3px 0; }
+  .goal li b { color:var(--hero-ink); }
+  #goalNote { display:block; width:100%; margin-top:10px; padding:4px 0; border:0; background:none; color:var(--hero-soft); font-size:12.5px; text-align:left; }
+
+  /* Interval timer switch + live box */
+  #ivArm { display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:var(--s1); border:1px solid var(--border); border-radius:var(--r-card); padding:13px 16px; margin-bottom:12px; }
+  .sw { width:40px; height:24px; border-radius:99px; background:var(--inset); position:relative; flex:none; transition:background .2s; }
+  .sw::after { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:var(--t2); transition:all .2s; }
+  .sw.on { background:var(--acc); } .sw.on::after { left:19px; background:#fff; }
+  #ivArm b { display:block; font-size:14.5px; } #ivArm small { color:var(--t2); font-size:12.5px; line-height:1.4; display:block; }
+  #ivLive { background:var(--hero); border-radius:var(--r-card); padding:16px; margin-bottom:12px; text-align:center; }
+  #ivLive .lbl { color:var(--hero-soft); } #ivLeft { font-size:48px; font-weight:750; letter-spacing:-.03em; font-variant-numeric:tabular-nums; line-height:1.1; }
+
+  /* Stats */
+  .dist { padding:18px 20px; }
+  .dist .v { font-size:64px; font-weight:750; letter-spacing:-.04em; line-height:1; font-variant-numeric:tabular-nums; }
+  .dist .v small, .st .v small { font-size:15px; font-weight:500; color:var(--t2); letter-spacing:0; margin-left:5px; }
+  .bar { height:7px; background:var(--inset); border-radius:99px; margin:14px 0 6px; overflow:hidden; } .bar div { height:100%; width:0; background:var(--acc); border-radius:99px; transition:width .5s; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+  .st { background:var(--s1); border:1px solid var(--border); border-radius:var(--r-card); padding:13px 15px; min-width:0; }
+  .st .n { font-size:13px; color:var(--t2); }
+  .st .v { font-size:27px; font-weight:750; letter-spacing:-.02em; line-height:1.25; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .st.wide { grid-column:span 2; }
+  .chips { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px; }
+  #voice { padding:8px 14px; font-size:13px; }
+  .status { font-size:13px; color:var(--t2); min-height:18px; }
+  #gps { font-size:12.5px; }
+
+  /* Controls */
+  .ctl { display:flex; gap:10px; margin:14px 0; }
+  .ctl button { flex:1; border:0; border-radius:var(--r-pill); padding:18px; font-size:18px; font-weight:750; letter-spacing:-.01em; }
+  #start { background:var(--acc); color:var(--acc-ink); } #pause { background:var(--s2); color:var(--t1); border:1px solid var(--border-strong); } #finish { background:var(--good); color:#06210f; }
+  #sync { text-align:center; }
+
+  /* Lists */
+  h3 { font-size:15px; font-weight:650; margin:22px 0 10px; display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  ul { list-style:none; padding:0; margin:0; background:var(--s1); border:1px solid var(--border); border-radius:var(--r-card); overflow:hidden; }
+  li { padding:12px 16px; display:flex; justify-content:space-between; gap:10px; border-top:1px solid var(--border); }
+  li:first-child { border-top:0; } li > div { flex:1; min-width:0; }
+  li .t { font-weight:650; } li .m { color:var(--t2); font-size:13px; } li .r { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  li .r b { display:block; } li.empty { color:var(--t2); font-size:13.5px; }
+  .pill { display:inline-block; padding:2px 9px; border-radius:99px; font-size:11.5px; font-weight:650; background:var(--inset); color:var(--t2); }
+  .pill.ok { background:rgba(74,222,128,.13); color:var(--good); } .pill.q { background:rgba(251,191,36,.14); color:var(--warn); }
+  summary { color:var(--t2); font-size:13px; padding:6px 0 2px; }
+  .segs { display:grid; grid-template-columns:auto 1fr auto; gap:6px 10px; align-items:center; margin-top:8px; font-size:13.5px; font-variant-numeric:tabular-nums; }
+  .segs span { color:var(--t2); } .segs i { height:7px; border-radius:99px; background:var(--inset); overflow:hidden; } .segs u { display:block; height:100%; background:var(--acc); border-radius:99px; }
+  #liveSegs { background:var(--s1); border:1px solid var(--border); border-radius:var(--r-card); padding:14px 16px; margin-bottom:12px; }
+
+  /* Settings */
+  label { display:block; margin:14px 0 6px; color:var(--t2); font-size:13px; }
+  input { width:100%; padding:12px 14px; border-radius:var(--r-chip); border:1px solid var(--border-strong); background:var(--bg); color:var(--t1); font:inherit; }
+  .note { color:var(--t2); font-size:13px; line-height:1.5; }
+  #save { background:var(--acc); color:var(--acc-ink); } #back { background:var(--s2); color:var(--t1); border:1px solid var(--border-strong); }
 </style>
 </head>
 <body>
-<header><h1>🏃 Omer Runner</h1><button class="ghost" id="btnSettings">Settings</button></header>
+<header><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#07121f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.5" r="2"/><path d="M8 21l3-6 3 2 1 5M6 12l3-4 4 1 3 4 3 1M11 15l2-6"/></svg></div><div class="ttl"><h1>Omer Runner</h1><div class="sub" id="hdrSub">10K plan · auto-logs to WorkoutOmer</div></div><button class="iconbtn" id="btnSettings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 
 <a id="update" class="hidden" href="https://github.com/obarkai36-creator/WorkoutOmer/releases/download/runner-android-latest/omer-runner.apk"
    style="display:block;background:var(--acc);color:#fff;text-decoration:none;border-radius:12px;padding:12px;margin-bottom:12px;font-weight:600;text-align:center"></a>
 <section id="viewMain">
   <div class="seg" id="typeSeg"><button data-t="run" class="on">Run</button><button data-t="walk">Walk</button></div>
-  <div class="goal" id="goal"><div class="lbl">Next run goal</div><div id="goalMain">Loading from your workout log…</div>
-    <button id="goalNote" type="button" style="display:block;width:100%;margin-top:8px;padding:10px 0;border:0;background:none;color:inherit;opacity:.8;font:inherit;font-size:13px;text-align:left"></button></div>
-  <button class="ghost hidden" id="ivArm" type="button" style="display:block;width:100%;margin-bottom:12px;text-align:left"></button>
-  <div class="goal hidden" id="ivLive" style="text-align:center"><div class="lbl" id="ivPhase"></div><div class="v" id="ivLeft" style="font-size:44px;font-weight:700;font-variant-numeric:tabular-nums"></div><div class="lbl" id="ivInfo"></div></div>
-  <div class="big"><div class="v" id="dist">0.00</div><div class="lbl">km</div>
+  <div class="goal" id="goal"><div class="k">Next run</div><div id="goalMain">Loading from your workout log…</div>
+    <button id="goalNote" type="button"></button></div>
+  <button class="hidden" id="ivArm" type="button"></button>
+  <div class="hidden" id="ivLive"><div class="lbl" id="ivPhase"></div><div id="ivLeft"></div><div class="lbl" id="ivInfo"></div></div>
+  <div class="card dist"><div class="k">Distance</div><div class="v"><span id="dist">0.00</span><small>km</small></div>
     <div class="bar"><div id="goalBar"></div></div><div class="lbl" id="goalLive"></div></div>
   <div class="grid">
-    <div class="big"><div class="v" id="time">0:00</div><div class="lbl">moving time</div></div>
-    <div class="big"><div class="v" id="pace">–:––</div><div class="lbl">avg pace /km</div></div>
-    <div class="big"><div class="v" id="cur">–:––</div><div class="lbl">current pace /km</div></div>
-    <div class="big"><div class="v" id="elev">0</div><div class="lbl">elev gain m</div></div>
-    <div class="big" style="grid-column:span 2"><div class="v" id="kcal">0</div><div class="lbl">kcal (ACSM · weight + speed + incline)</div></div>
+    <div class="st"><div class="n">Moving time</div><div class="v" id="time">0:00</div></div>
+    <div class="st"><div class="n">Avg pace</div><div class="v"><span id="pace">–:––</span><small>/km</small></div></div>
+    <div class="st"><div class="n">Current pace</div><div class="v"><span id="cur">–:––</span><small>/km</small></div></div>
+    <div class="st"><div class="n">Elevation gain</div><div class="v"><span id="elev">0</span><small>m</small></div></div>
+    <div class="st wide"><div class="n">Calories · weight, speed + incline</div><div class="v"><span id="kcal">0</span><small>kcal</small></div></div>
   </div>
-  <button class="ghost" id="voice" type="button"></button><div class="status" id="voiceOut"></div>
+  <div class="chips"><button class="ghost" id="voice" type="button"></button><div class="status" id="voiceOut"></div></div>
   <div class="status" id="gps">GPS idle</div>
   <div class="ctl">
     <button id="start">Start</button>
@@ -75,13 +134,13 @@
   </div>
   <div class="status" id="sync"></div>
   <div id="liveSegs" class="hidden"></div>
-  <h3>This phone</h3>
+  <h3>On this phone</h3>
   <ul id="history"></ul>
   <h3>Workout log <span class="lbl" id="logStats"></span></h3>
   <ul id="logHist"></ul>
 </section>
 
-<section id="viewSettings" class="hidden">
+<section id="viewSettings" class="hidden card">
   <p class="note">Finished runs are committed to the repo as <code>runner/runs/&lt;id&gt;.json</code>. A GitHub Action
   then logs them into the workout dashboard (<code>data.js</code>) and the intake training metrics automatically.</p>
   <label>GitHub token (fine-grained, this repo only, <b>Contents: Read and write</b>)</label>
@@ -91,7 +150,7 @@
   <label>Body weight kg (blank = latest weigh-in from your workout log)</label><input id="weight" inputmode="decimal">
   <p class="note">The token stays only on this phone (local storage). Only run summaries (distance, time, pace per 500 m) are uploaded — never the GPS
   track — because the repo is public and a route would reveal where you live.</p>
-  <div class="ctl"><button id="save" style="background:var(--acc)">Save</button><button id="back" style="background:#3a4150">Back</button></div>
+  <div class="ctl"><button id="save">Save</button><button id="back">Back</button></div>
   <button class="ghost" id="test">Test connection</button> <span class="status" id="testOut"></span>
 </section>
 

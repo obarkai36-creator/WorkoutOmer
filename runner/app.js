@@ -79,7 +79,7 @@
     if (g && !g.durationGoalMin && km >= g.distanceKm && km - voiceKm() < g.distanceKm) t += " Goal distance reached.";
     say(t);
   }
-  function renderVoice() { const v = voiceKm(); $("voice").textContent = v ? `🔊 Voice guide: every ${v === 1 ? "1 km" : "500 m"}` : "🔇 Voice guide: off"; }
+  function renderVoice() { const v = voiceKm(); $("voice").textContent = v ? `🔊 Voice · every ${v === 1 ? "1 km" : "500 m"}` : "🔇 Voice off"; }
   $("voice").onclick = () => { const o = [0.5, 1, 0], v = o[(o.indexOf(voiceKm()) + 1) % 3]; save("runner.voiceKm", v);
     if (s) { s.cueKm = Math.floor(s.distM / 1000 / (v || 1)) * (v || 1); s.cueMs = null; }
     renderVoice(); if (v) say(`Voice guide, every ${v === 1 ? "kilometer" : "500 meters"}.`); };
@@ -134,7 +134,7 @@
     const w = ivWorkout(), b = $("ivArm");
     if (!w || state !== "idle" || type !== "run") { b.classList.add("hidden"); return; }
     b.classList.remove("hidden");
-    b.innerHTML = ivArmed() ? `⏱ <b>Interval timer ON</b> — ${ivLabel(w)}<br><span class="lbl">tap to turn off</span>` : `⏱ Interval timer off — tap to use it for: ${ivLabel(w)}`;
+    b.innerHTML = `<span class="sw${ivArmed() ? " on" : ""}"></span><div><b>Interval timer</b><small>${ivLabel(w)}</small></div>`;
   }
   $("ivArm").onclick = () => { save("runner.ivArmed", !ivArmed()); renderIvArm(); };
   function ivPhases(w) {
@@ -371,6 +371,7 @@
     const p = load("runner.plan", null), when = p && new Date(p.generatedAt).toLocaleString([], { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
     planNote(ok ? `Goal from ${when} · tap to refresh` : `⚠ Couldn't refresh (${err})${when ? ` · showing the goal from ${when}` : ""} · tap to retry`);
   }
+  if (window.RUNNER_BUILD) $("hdrSub").textContent = `10K plan · build ${window.RUNNER_BUILD}`;
   const planNote = (t) => { $("goalNote").textContent = t; };
   $("goalNote").onclick = refreshPlan;
   function renderPlan() {
@@ -378,16 +379,21 @@
     const p = load("runner.plan", null);
     if (!p) { $("goalMain").textContent = "Goal unavailable offline — connect once to load it."; return; }
     const g = p.nextRun, nb = g.notBefore ? `<br><span class="lbl">Legs recovered after ${new Date(g.notBefore).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" })}</span>` : "";
-    const up = (p.upcoming || []).filter((u) => u.kind !== g.kind).map((u) => `<li><b style="color:var(--fg)">${u.label}</b> (${u.day} day): ${u.text}</li>`).join("");
-    $("goalMain").innerHTML = `<b>${g.type}</b> · ${g.goalText || g.distanceKm + " km @ " + g.targetPace}<br>
-      <span class="lbl">pace ${g.paceRangeText} · HR ≤ ${g.hrCap} · next lift: ${g.liftingNext}</span>${nb}
-      ${g.planText ? `<div style="margin-top:6px;font-size:14px">${g.planText}</div>` : ""}
-      <ul>${g.why.map((w) => `<li>${w}</li>`).join("")}</ul>
-      ${up ? `<div class="lbl" style="margin-top:8px">Other runs this phase</div><ul>${up}</ul>` : ""}`;
+    const up = (p.upcoming || []).filter((u) => u.kind !== g.kind).map((u) => `<li><b>${u.label}</b> (${u.day} day): ${u.text}</li>`).join("");
+    $("goalMain").innerHTML = `<div class="gt">${g.type}</div>
+      <div class="aim">${g.goalText || g.distanceKm + " km @ " + g.targetPace}</div>
+      <div class="ready">Pace ${g.paceRangeText} · HR ≤ ${g.hrCap} · next lift ${g.liftingNext}${nb}</div>
+      <details><summary>Why this run</summary>
+        ${g.planText ? `<div class="why">${g.planText}</div>` : ""}
+        <ul>${g.why.map((w) => `<li>${w}</li>`).join("")}</ul>
+        ${up ? `<div class="why" style="margin-top:10px">Other runs this phase</div><ul>${up}</ul>` : ""}
+      </details>`;
     const st = p.stats;
-    $("logStats").textContent = `· ${st.km28} km / 28 d · ${st.runsThisWeek}/${st.weeklyTarget} this week`;
-    $("logHist").innerHTML = p.recent.map((r) => `<li><div><b>${/Walk/.test(r.name) ? "🚶" : "🏃"} ${r.name}</b> ${r.km} km · ${r.pace}<br>
-      <span class="lbl">${r.date} · ${fmtT(r.min * 60000)}${r.kcal ? ` · ${r.kcal} kcal` : ""}${r.hr ? ` · ${r.hr} bpm` : ""}</span></div></li>`).join("");
+    $("logStats").textContent = `${st.km28} km in 28 days · ${st.runsThisWeek}/${st.weeklyTarget} this week`;
+    const day = (d) => new Date(d + "T12:00").toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
+    $("logHist").innerHTML = p.recent.map((r) => `<li><div><div class="t">${r.name}</div>
+      <div class="m">${day(r.date)} · ${fmtT(r.min * 60000)}${r.kcal ? ` · ${r.kcal} kcal` : ""}${r.hr ? ` · ${r.hr} bpm` : ""}</div></div>
+      <div class="r"><b>${r.km} km</b><span class="m">${r.pace}</span></div></li>`).join("") || `<li class="empty">No runs logged yet.</li>`;
   }
   let goalHit = false;
   function renderGoal(km, paceNow, ms) {
@@ -402,11 +408,11 @@
 
   function renderHist() {
     $("history").innerHTML = load(LS.hist, []).map((r) =>
-      `<li><div><b>${r.activity === "walk" ? "🚶 Walk" : "🏃 Run"}</b> ${r.distanceKm} km · ${fmtP(r.avgPaceMinKm)}/km<br>
-       <span class="lbl">${r.datetime.replace("T", " ")} · ${fmtT(r.durationMin * 60000)}</span>
+      `<li><div><div class="t">${r.activity === "walk" ? "Walk" : "Run"} · ${r.distanceKm} km</div>
+       <div class="m">${new Date(r.datetime).toLocaleString([], { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · ${fmtT(r.durationMin * 60000)} · ${fmtP(r.avgPaceMinKm)}/km</div>
        ${segsOf(r).length ? `<details><summary>Pace details</summary>${segTable(segsOf(r))}</details>` : ""}</div>
-       <span class="pill ${r.synced ? "ok" : "q"}">${r.synced ? "synced" : "queued"}</span></li>`).join("") ||
-      `<li class="lbl">No sessions yet.</li>`;
+       <div class="r"><span class="pill ${r.synced ? "ok" : "q"}">${r.synced ? "Synced" : "Queued"}</span></div></li>`).join("") ||
+      `<li class="empty">No sessions recorded on this phone yet.</li>`;
   }
 
   /* ---------- settings ---------- */
