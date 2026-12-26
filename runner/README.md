@@ -68,3 +68,13 @@ overrides on top: long gap since last run, leg fatigue, high load ratio.
 Everything works on branch claude/session-continuity-test-nez2sf (the live log). The app shows the goal, a live progress bar with pace cues (vibrates at the
 goal distance), and your last 12 logged runs/walks. The unified daily dashboard
 shows the same "Next run goal" line.
+
+## Interval timer (quality runs)
+Read from the plan's quality-run text (e.g. "5 × 3 min at ~6:00/km, 2 min easy jog between"
+or "6-8 × (2 min run / 1 min walk)" → lower rep count), plus a 5 min warm-up and cool-down
+unless the text gives them. ON by default when the next goal is the quality run; a tap on
+the "⏱ Interval timer" button overrides it until the run is finished. Voice + vibration at
+every change, a 10 s warning before each interval, halfway pace, each interval's pace and
+the average; the regular distance cues pause meanwhile. Runs on moving time and is driven by
+GPS fixes too, so it keeps going with the screen locked. Results are saved with the run
+(`intervals`) and logged in data.js / workouts.json.

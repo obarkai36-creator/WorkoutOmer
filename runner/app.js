@@ -72,6 +72,7 @@
   const sayPace = (m) => { let a = Math.floor(m), x = Math.round((m - a) * 60); if (x === 60) { a++; x = 0; } return `${a} minute${a === 1 ? "" : "s"}${x ? " " + x : ""}`; };
   const sayKm = (km) => `${+km.toFixed(1)} kilometer${km === 1 ? "" : "s"}`;
   function cue(km, pace, avg) {
+    if (s && s.iv && !s.iv.done) return; // the interval timer does the talking
     const g = type === "run" ? goal() : null, r = g && g.kind !== "quality" ? g.paceRange : null; // interval runs change pace on purpose
     let t = `${sayKm(km)}. Pace, ${sayPace(pace)}. Average, ${sayPace(avg)}.`;
     if (r) t += pace < r[0] ? " Faster than target." : pace > r[1] ? " Slower than target." : " On target.";
@@ -108,9 +109,91 @@
     return `<div class="segs">${segs.map((x) => `<span>${+(x.toKm - x.km).toFixed(2)}–${+x.toKm.toFixed(2)} km</span><i><u style="width:${Math.round(hi > lo ? 35 + 65 * (hi - x.pace) / (hi - lo) : 100)}%"></u></i><b>${fmtP(x.pace)}</b>`).join("")}</div>`;
   }
 
+  /* ---------- interval timer (quality runs) ----------
+   * Built from the plan text, e.g. "Intervals: 5 × 3 min at ~6:00/km, 2 min easy jog between" or
+   * "Run/walk 6-8 × (2 min run / 1 min walk)". Runs on moving time (pauses freeze it) and is
+   * driven by both the 1 s tick and every GPS fix, so it keeps going with the screen off. */
+  function parseIntervals(text) {
+    if (!text) return null;
+    const m = /(\d+)(?:\s*[-–]\s*\d+)?\s*[×x]\s*\(?\s*(\d+(?:\.\d+)?)\s*min/i.exec(text); if (!m) return null;
+    const rest = text.slice(m.index + m[0].length), rec = /(\d+(?:\.\d+)?)\s*min/i.exec(rest);
+    const pc = /(?:@|at)\s*~?(\d:\d\d)/i.exec(text), wu = /(\d+)\s*min[^.,;]*warm/i.exec(text), cd = /(\d+)\s*min[^.,;]*cool/i.exec(text);
+    const toMin = (t) => { const [a, b] = t.split(":").map(Number); return a + b / 60; };
+    return { reps: +m[1], workMin: +m[2], recMin: rec ? +rec[1] : 2, pace: pc ? toMin(pc[1]) : null,
+             wuMin: wu ? +wu[1] : 5, cdMin: cd ? +cd[1] : 5 };
+  }
+  function ivWorkout() {             // the plan's quality session (next goal if it is one, else from "other runs")
+    const p = load("runner.plan", null); if (!p) return null;
+    const q = p.nextRun?.kind === "quality" ? p.nextRun.planText : (p.upcoming || []).find((u) => u.kind === "quality")?.text;
+    return parseIntervals(q);
+  }
+  // Default: ON when the next goal is the quality run; a tap overrides it until the next run is finished.
+  const ivArmed = () => { const v = load("runner.ivArmed", null); return v == null ? load("runner.plan", null)?.nextRun?.kind === "quality" : v; };
+  function ivLabel(w) { return `${w.reps} × ${w.workMin} min${w.pace ? ` @ ${fmtP(w.pace)}/km` : ""}, ${w.recMin} min easy between · ${w.wuMin} min warm-up, ${w.cdMin} min cool-down`; }
+  function renderIvArm() {
+    const w = ivWorkout(), b = $("ivArm");
+    if (!w || state !== "idle" || type !== "run") { b.classList.add("hidden"); return; }
+    b.classList.remove("hidden");
+    b.innerHTML = ivArmed() ? `⏱ <b>Interval timer ON</b> — ${ivLabel(w)}<br><span class="lbl">tap to turn off</span>` : `⏱ Interval timer off — tap to use it for: ${ivLabel(w)}`;
+  }
+  $("ivArm").onclick = () => { save("runner.ivArmed", !ivArmed()); renderIvArm(); };
+  function ivPhases(w) {
+    const ph = [{ kind: "warm", min: w.wuMin, label: "Warm-up" }];
+    for (let i = 1; i <= w.reps; i++) {
+      ph.push({ kind: "work", n: i, min: w.workMin, label: `Interval ${i} of ${w.reps}` });
+      if (i < w.reps) ph.push({ kind: "rec", n: i, min: w.recMin, label: "Recover" });
+    }
+    ph.push({ kind: "cool", min: w.cdMin, label: "Cool-down" });
+    return ph;
+  }
+  const buzz = (p) => navigator.vibrate?.(p);
+  const mins = (n) => `${n} minute${n === 1 ? "" : "s"}`;
+  function ivStart(w) {
+    s.iv = { w, ph: ivPhases(w), i: 0, t0: 0, m0: 0, half: false, warned: false, res: [], done: false };
+    say(`Interval workout. ${w.reps} times ${mins(w.workMin)}. Warm-up, ${mins(w.wuMin)}, easy.`);
+  }
+  function ivTick() {
+    const v = s && s.iv; if (!v || v.done || state !== "running") return;
+    const now = movingMs(), p = v.ph[v.i], left = p.min * 60000 - (now - v.t0), next = v.ph[v.i + 1];
+    if (p.kind === "work" && !v.half && left <= p.min * 30000) {
+      v.half = true; const km = (s.distM - v.m0) / 1000;
+      if (km > 0.03) say(`Halfway. Pace, ${sayPace((now - v.t0) / 60000 / km)}.`);
+    }
+    if (next && next.kind === "work" && !v.warned && left <= 10000) { v.warned = true; say("10 seconds."); buzz(200); }
+    if (left > 0) return;
+    // close this phase
+    if (p.kind === "work") {
+      const km = (s.distM - v.m0) / 1000, min = (now - v.t0) / 60000;
+      v.res.push({ n: p.n, min: +min.toFixed(2), km: +km.toFixed(3), pace: km > 0 ? +(min / km).toFixed(2) : null });
+    }
+    const last = v.res[v.res.length - 1];
+    v.i++; v.t0 = now; v.m0 = s.distM; v.half = false; v.warned = false;
+    const q = v.ph[v.i];
+    if (!q) { v.done = true; say("Workout complete. Keep moving easy, or finish when ready."); buzz([300, 150, 300, 150, 300]); return; }
+    if (q.kind === "work") { say(`${q.label}. Go!${v.w.pace ? ` Target, ${sayPace(v.w.pace)}.` : ""}`); buzz([500]); }
+    else if (q.kind === "rec") { say(`Interval ${p.n} done.${last?.pace ? ` Pace, ${sayPace(last.pace)}.` : ""} Recover, ${mins(q.min)}, easy.`); buzz([200, 100, 200]); }
+    else if (q.kind === "cool") {
+      const ps = v.res.filter((r) => r.pace), avg = ps.length ? ps.reduce((a, r) => a + r.pace, 0) / ps.length : null;
+      say(`Last interval done.${last?.pace ? ` Pace, ${sayPace(last.pace)}.` : ""}${avg ? ` Interval average, ${sayPace(avg)}.` : ""} Cool-down, ${mins(q.min)}.`); buzz([200, 100, 200]);
+    }
+  }
+  function renderIv() {
+    const v = s && s.iv, box = $("ivLive");
+    if (!v) { box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    if (v.done) { $("ivPhase").textContent = "Interval workout complete"; $("ivLeft").textContent = "✓";
+      $("ivInfo").textContent = v.res.map((r) => `#${r.n} ${fmtP(r.pace)}`).join(" · "); return; }
+    const p = v.ph[v.i], now = movingMs(), left = Math.max(0, p.min * 60000 - (now - v.t0)), km = (s.distM - v.m0) / 1000;
+    $("ivPhase").textContent = p.label + (p.kind === "work" && v.w.pace ? ` · target ${fmtP(v.w.pace)}/km` : "");
+    $("ivLeft").textContent = fmtT(left);
+    $("ivInfo").textContent = (p.kind === "work" && km > 0.03 ? `this interval ${fmtP((now - v.t0) / 60000 / km)}/km` : "")
+      + (v.res.length ? `${p.kind === "work" && km > 0.03 ? " · " : ""}done: ${v.res.map((r) => fmtP(r.pace)).join(", ")}` : "");
+  }
+
   function onPos(p) {
     const { latitude: lat, longitude: lon, accuracy, altitude, altitudeAccuracy } = p.coords;
     $("gps").textContent = `${BG ? "Background GPS" : "GPS"} ±${Math.round(accuracy)} m`;
+    ivTick();
     if (state !== "running" || accuracy > MAX_ACC_M) return;
     const pt = { lat, lon, t: p.timestamp };
     if (s.last) {
@@ -144,6 +227,7 @@
     $("kcal").textContent = cal ? cal.kcal : 0;
     const n = (s.segs || []).length; if (n !== segShown) { segShown = n; $("liveSegs").innerHTML = n ? `<div class="lbl">Pace per 500 m (longer bar = faster)</div>` + segTable(s.segs) : ""; $("liveSegs").classList.toggle("hidden", !n); }
     renderGoal(km, rd > 20 ? (30 / 60) / (rd / 1000) : null, ms);
+    ivTick(); renderIv();
   }
   async function lock() { try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {} }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && state === "running") lock(); });
@@ -187,7 +271,9 @@
   $("start").onclick = () => {
     if (!startWatch()) return;
     s = newSession(); state = "running"; goalHit = false; segShown = -1; lock();
-    if (voiceKm()) say(type === "run" ? "Run started." : "Walk started.");
+    const w = type === "run" && ivArmed() ? ivWorkout() : null;
+    if (w) ivStart(w); else if (voiceKm()) say(type === "run" ? "Run started." : "Walk started.");
+    renderIvArm();
     tick = setInterval(render, 1000); setButtons(); render();
   };
   $("pause").onclick = () => {
@@ -219,17 +305,18 @@
       avgPaceMinKm: +(mov / km).toFixed(2),
       elevationGainM: Math.round(s.gainM),
       splitsMin: s.splits,
-      ...(s.segs?.length ? { segments: s.segs } : {}), // pace for every 500 m; distances and times only, never positions
+      ...(s.segs?.length ? { segments: s.segs } : {}),
+      ...(s.iv?.res?.length ? { intervals: { workout: ivLabel(s.iv.w), reps: s.iv.res } } : {}), // pace for every 500 m; distances and times only, never positions
       source: isNative ? "omer-runner-native" : "omer-runner",
     };
-    s = null; setButtons();
+    s = null; setButtons(); localStorage.removeItem("runner.ivArmed"); renderIv(); renderIvArm();
     const q = load(LS.q, []); q.push(run); save(LS.q, q);
     const h = load(LS.hist, []); h.unshift({ ...run, synced: false }); save(LS.hist, h.slice(0, 30));
     renderHist(); sync();
     setTimeout(refreshPlan, 120000); // ingest + replan run in CI, then pull the new goal
   };
   document.querySelectorAll("#typeSeg button").forEach((b) => b.onclick = () => {
-    type = b.dataset.t; document.querySelectorAll("#typeSeg button").forEach((x) => x.classList.toggle("on", x === b));
+    type = b.dataset.t; document.querySelectorAll("#typeSeg button").forEach((x) => x.classList.toggle("on", x === b)); renderIvArm();
   });
 
   /* ---------- sync to GitHub ---------- */
@@ -287,6 +374,7 @@
   const planNote = (t) => { $("goalNote").textContent = t; };
   $("goalNote").onclick = refreshPlan;
   function renderPlan() {
+    setTimeout(renderIvArm, 0);
     const p = load("runner.plan", null);
     if (!p) { $("goalMain").textContent = "Goal unavailable offline — connect once to load it."; return; }
     const g = p.nextRun, nb = g.notBefore ? `<br><span class="lbl">Legs recovered after ${new Date(g.notBefore).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" })}</span>` : "";
