@@ -19,7 +19,12 @@ Rules:
 `--check` validates only (no move, no regenerate, no report) — for a local dry run.
 
 Exit code 0 = nothing failed (including "inbox empty"); 1 = at least one reject.
-Prints one summary line per file, and writes intake/inbox/last_ingest.json.
+Prints one summary line per file, and writes intake/inbox/last_ingest.json (last
+run only). Every ingested recipe is also added to intake/inbox/pending_sync.json,
+which accumulates across runs until the "sync" step clears it:
+
+`--synced <id> [<id> ...]` removes those ids from pending_sync.json. Run it only
+after both artifacts are republished and the daily-session trigger has fired.
 """
 import glob
 import json
@@ -31,6 +36,8 @@ from datetime import date
 HERE = os.path.dirname(os.path.abspath(__file__))
 INBOX = os.path.join(HERE, "inbox")
 RECIPES = os.path.join(HERE, "recipes")
+PENDING = os.path.join(INBOX, "pending_sync.json")
+NOT_RECIPES = {"last_ingest.json", "pending_sync.json"}
 
 REQUIRED = ["id", "name", "source", "servings", "serving_desc", "serving_g",
             "ingredients", "per_serving", "analysis", "adopted", "meal_type",
@@ -72,10 +79,37 @@ def check(r, path):
     return errs
 
 
+def load_pending():
+    if not os.path.exists(PENDING):
+        return []
+    with open(PENDING, encoding="utf-8") as fh:
+        return json.load(fh)["pending"]
+
+
+def save_pending(entries):
+    with open(PENDING, "w", encoding="utf-8") as fh:
+        json.dump({"pending": entries}, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+
+def mark_synced(ids):
+    pending = load_pending()
+    unknown = set(ids) - {e["id"] for e in pending}
+    if not ids or unknown:
+        print("nothing cleared — " + (f"not pending: {sorted(unknown)}" if unknown else "give at least one id"))
+        return 1
+    left = [e for e in pending if e["id"] not in ids]
+    save_pending(left)
+    print(f"cleared {len(pending) - len(left)}, still pending: {[e['id'] for e in left]}")
+    return 0
+
+
 def main():
+    if "--synced" in sys.argv:
+        return mark_synced(sys.argv[sys.argv.index("--synced") + 1:])
     check_only = "--check" in sys.argv
     files = sorted(f for f in glob.glob(os.path.join(INBOX, "*.json"))
-                   if os.path.basename(f) != "last_ingest.json")
+                   if os.path.basename(f) not in NOT_RECIPES)
     report = {"date": date.today().isoformat(), "ingested": [], "rejected": []}
     if not files:
         print("inbox empty — nothing to ingest")
@@ -110,7 +144,8 @@ def main():
         ps = r["per_serving"]
         entry = {"id": r["id"], "name": r["name"], "meal_type": r["meal_type"],
                  "adopted": r["adopted"], "replaced": bool(replaced),
-                 "kcal": ps["kcal"], "protein_g": ps["protein_g"]}
+                 "serving_g": r["serving_g"],
+                 **{k: ps[k] for k in ("kcal", "protein_g", "carbs_g", "fat_g", "fiber_g")}}
         report["ingested"].append(entry)
         print(f"INGESTED {r['id']} ({'replaced' if replaced else 'new'}, "
               f"{'adopted' if r['adopted'] else 'reference'}): "
@@ -118,6 +153,9 @@ def main():
     if check_only:
         return 1 if report["rejected"] else 0
     if report["ingested"]:
+        new_ids = {e["id"] for e in report["ingested"]}
+        save_pending([e for e in load_pending() if e["id"] not in new_ids]
+                     + [{**e, "ingested_on": report["date"]} for e in report["ingested"]])
         for gen in ("generate_recipe_card.py", "generate_library_he.py"):
             subprocess.run([sys.executable, os.path.join(HERE, gen)], check=True)
     json.dump(report, open(os.path.join(INBOX, "last_ingest.json"), "w", encoding="utf-8"),

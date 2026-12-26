@@ -61,7 +61,9 @@
     inbox recipes carry their own Hebrew `he` block (the Hebrew generator reads it).
     The Action can't republish the artifacts or fire the daily trigger — when the
     user says "sync", pull trunk, republish both artifacts and fire the trigger for
-    whatever `intake/inbox/last_ingest.json` lists. Prompt + contract:
+    EVERY recipe in `intake/inbox/pending_sync.json` (not `last_ingest.json`, which
+    holds only the last run). Only after all of that succeeds, clear those ids with
+    `python3 intake/ingest_inbox.py --synced <id> ...`, commit and push. Prompt + contract:
     `intake/inbox/README.md`.
 
   - **Link backlog (added 2026-12-14):** when the user drops recipe links "for

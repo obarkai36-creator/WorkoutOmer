@@ -12,6 +12,7 @@ on:
     paths:
       - "intake/inbox/*.json"
       - "!intake/inbox/last_ingest.json"
+      - "!intake/inbox/pending_sync.json"
   workflow_dispatch:
 
 permissions:

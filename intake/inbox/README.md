@@ -10,7 +10,13 @@ Action (`.github/workflows/recipe_inbox.yml`) does the rest:
 4. commits the result back to trunk.
 
 A rejected file stays here with `<id>.error.txt` saying why; fix it and push
-again. `last_ingest.json` records the last run.
+again. `last_ingest.json` records the last run
+only. `pending_sync.json` accumulates every ingested recipe until a sync clears it.
+
+**Sync** (needs the Artifact and fire_trigger tools): pull trunk, republish both
+artifacts, fire the daily trigger for everything in `pending_sync.json`, then run
+`python3 intake/ingest_inbox.py --synced <id> ...` for exactly the ids reported,
+commit and push. If any step fails, don't clear; the next sync picks them up.
 
 **The file contract** is the normal recipe schema (`intake/recipes/SCHEMA.md`),
 plus:
