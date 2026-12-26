@@ -12,7 +12,7 @@
 - The user sends the whole day in ONE chat message at day's end (often from a
   phone widget). Log everything in that message in one pass: one export +
   commit + push for the batch, close out the day (EOD), then reply with a short
-  summary (day totals vs targets, missing supplements, next workout).
+  summary (day totals vs targets, missing supplements; no next workout, see Training).
 - The earlier backlog setups are retired: the Google Doc was trashed, the
   Claude Doc backlog was deleted (2026-12-19), and both scheduled batch tasks are disabled.
 - Occasional mid-day messages are still logged live as before.
@@ -65,8 +65,8 @@
   treadmill 12-05 (pain-free on the 12-25 6 km outdoors) — watch it. Next long run 6.5 km, +0.5 km/week (keep `RUN_PLAN` Build long text in step).
 - Barbell lifts (SNAPSHOT `bar:`) are logged/prescribed PER SIDE; store
   total = 2×side + bar. Bare numbers for these lifts = per side.
-- Every time training comes up, list the next session from
-  `training_full.json` recommendation with each target.
+- Do NOT add the "next workout" to replies (2026-12-26, per user). List it, from the
+  `training_full.json` recommendation with each target, only when the user asks for it.
 - Ad-hoc adjusted plans → day file `planned_workout` {section, note,
   exercises:[{name,last,target,reasoning}]}. Once done: `completed: true` + `done` per
   exercise (the site then shows it as Completed; the regular cycle stays the next session).
