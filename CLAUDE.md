@@ -98,6 +98,9 @@
   check git status, commit, push, send the file.
 - Standing permission to suggest deloads and food/caffeine/alcohol changes.
 - Warn before uploads near the ~32MB request cap.
+- Library foods: new recipes land on the default branch first. BEFORE logging anything "from the
+  library", run `git fetch origin claude/epic-bardeen-4l8r4c && git checkout FETCH_HEAD -- intake/recipes`
+  (check `git diff --stat HEAD FETCH_HEAD -- intake/recipes` for local-only edits first). "Latest" = newest `created`.
 - Recipes: `intake/recipes/<id>.json` (schema in SCHEMA.md), both lenses
   (him / her_preconception), cooking_guide for cook-yourself recipes,
   regenerate `generate_recipe_card.py` and republish the library artifact
