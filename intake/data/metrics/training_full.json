@@ -1,6 +1,128 @@
 {
-  "now": 1798290035208,
+  "now": 1798290597264,
   "workouts": [
+    {
+      "datetime": "2026-12-26T15:05",
+      "timeUnknown": true,
+      "note": "Home core circuit after the walk (mat only, clock time not given, placeholder 15:05): 2 of the 3 planned rounds, per user 'plenty'. Per round, planned amounts assumed: Standing Cross-Body Knee Drive 12 each side, Dead Bug 8 each side, Side Plank 30s each side, Bird Dog 8 each side, Slow Bicycle Crunch 10 each side, Plank 45s.",
+      "exercises": [
+        {
+          "name": "Standing Cross-Body Knee Drive",
+          "sets": [
+            {
+              "reps": 12
+            },
+            {
+              "reps": 12
+            }
+          ],
+          "load": 1960.8000000000002,
+          "top1RM": 114.38,
+          "topWeight": 81.7,
+          "muscles": {
+            "core": 1960.8000000000002
+          },
+          "kind": "strength"
+        },
+        {
+          "name": "Dead Bug",
+          "sets": [
+            {
+              "reps": 8
+            },
+            {
+              "reps": 8
+            }
+          ],
+          "load": 1307.2,
+          "top1RM": 103.48666666666666,
+          "topWeight": 81.7,
+          "muscles": {
+            "core": 1307.2
+          },
+          "kind": "strength"
+        },
+        {
+          "name": "Side Plank",
+          "sets": [
+            {
+              "seconds": 30
+            },
+            {
+              "seconds": 30
+            }
+          ],
+          "load": 4902,
+          "top1RM": 0,
+          "topWeight": 81.7,
+          "muscles": {
+            "core": 4902
+          },
+          "kind": "strength"
+        },
+        {
+          "name": "Bird Dog",
+          "sets": [
+            {
+              "reps": 8
+            },
+            {
+              "reps": 8
+            }
+          ],
+          "load": 1307.2,
+          "top1RM": 103.48666666666666,
+          "topWeight": 81.7,
+          "muscles": {
+            "core": 1307.2,
+            "glutes": 392.16
+          },
+          "kind": "strength"
+        },
+        {
+          "name": "Slow Bicycle Crunch",
+          "sets": [
+            {
+              "reps": 10
+            },
+            {
+              "reps": 10
+            }
+          ],
+          "load": 1634,
+          "top1RM": 108.93333333333334,
+          "topWeight": 81.7,
+          "muscles": {
+            "core": 1634
+          },
+          "kind": "strength"
+        },
+        {
+          "name": "Plank",
+          "sets": [
+            {
+              "seconds": 45
+            },
+            {
+              "seconds": 45
+            }
+          ],
+          "load": 7353,
+          "top1RM": 0,
+          "topWeight": 81.7,
+          "muscles": {
+            "core": 7353
+          },
+          "kind": "strength"
+        }
+      ],
+      "t": 1798297500000,
+      "muscleLoad": {
+        "core": 18464.2,
+        "glutes": 392.16
+      },
+      "isAerobic": false
+    },
     {
       "datetime": "2026-12-26T14:35",
       "runId": "run-202612261435-hyqj",
@@ -13549,7 +13671,7 @@
     "glutes": 9433.6,
     "adductors": 2653,
     "calves": 7650,
-    "core": 17800,
+    "core": 18464.2,
     "cardio": 783
   },
   "fatigue": {
@@ -13621,7 +13743,7 @@
       "key": "glutes",
       "label": "Glutes",
       "section": "Legs",
-      "pct": 0,
+      "pct": 4,
       "readyInHours": 0,
       "ready": true
     },
@@ -13645,16 +13767,16 @@
       "key": "core",
       "label": "Core",
       "section": "Core",
-      "pct": 1,
-      "readyInHours": 0,
-      "ready": true
+      "pct": 100,
+      "readyInHours": 36.4,
+      "ready": false
     },
     "cardio": {
       "key": "cardio",
       "label": "Cardio",
       "section": "Cardio",
       "pct": 47,
-      "readyInHours": 13.4,
+      "readyInHours": 13.3,
       "ready": false
     }
   },
@@ -13737,9 +13859,17 @@
     },
     "Legs": {
       "section": "Legs",
-      "pct": 0,
+      "pct": 1,
       "readyInHours": 0,
       "muscles": [
+        {
+          "key": "glutes",
+          "label": "Glutes",
+          "section": "Legs",
+          "pct": 4,
+          "readyInHours": 0,
+          "ready": true
+        },
         {
           "key": "quads",
           "label": "Quads",
@@ -13765,14 +13895,6 @@
           "ready": true
         },
         {
-          "key": "glutes",
-          "label": "Glutes",
-          "section": "Legs",
-          "pct": 0,
-          "readyInHours": 0,
-          "ready": true
-        },
-        {
           "key": "adductors",
           "label": "Adductors",
           "section": "Legs",
@@ -13784,30 +13906,30 @@
     },
     "Core": {
       "section": "Core",
-      "pct": 1,
-      "readyInHours": 0,
+      "pct": 100,
+      "readyInHours": 36.4,
       "muscles": [
         {
           "key": "core",
           "label": "Core",
           "section": "Core",
-          "pct": 1,
-          "readyInHours": 0,
-          "ready": true
+          "pct": 100,
+          "readyInHours": 36.4,
+          "ready": false
         }
       ]
     },
     "Cardio": {
       "section": "Cardio",
       "pct": 47,
-      "readyInHours": 13.4,
+      "readyInHours": 13.3,
       "muscles": [
         {
           "key": "cardio",
           "label": "Cardio",
           "section": "Cardio",
           "pct": 47,
-          "readyInHours": 13.4,
+          "readyInHours": 13.3,
           "ready": false
         }
       ]
@@ -15424,7 +15546,68 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": false
+        "inToday": true
+      },
+      {
+        "name": "Bird Dog",
+        "section": "Core",
+        "iso": false,
+        "muscles": [
+          "core",
+          "glutes"
+        ],
+        "latestText": "BW × 2×8 each side (first logged)",
+        "bestText": "BW × 2×8 each side",
+        "latestVol": 1307,
+        "bestVol": 1307,
+        "pct": 100,
+        "latest1RM": 103.5,
+        "best1RM": 103.5,
+        "metric": "1RM",
+        "isPR": true,
+        "belowPR": false,
+        "gap": 0,
+        "inToday": true
+      },
+      {
+        "name": "Slow Bicycle Crunch",
+        "section": "Core",
+        "iso": false,
+        "muscles": [
+          "core"
+        ],
+        "latestText": "BW × 2×10 each side (first logged)",
+        "bestText": "BW × 2×10 each side",
+        "latestVol": 1634,
+        "bestVol": 1634,
+        "pct": 100,
+        "latest1RM": 108.9,
+        "best1RM": 108.9,
+        "metric": "1RM",
+        "isPR": true,
+        "belowPR": false,
+        "gap": 0,
+        "inToday": true
+      },
+      {
+        "name": "Standing Cross-Body Knee Drive",
+        "section": "Core",
+        "iso": false,
+        "muscles": [
+          "core"
+        ],
+        "latestText": "BW × 2×12 each side (first logged)",
+        "bestText": "BW × 2×12 each side",
+        "latestVol": 1961,
+        "bestVol": 1961,
+        "pct": 100,
+        "latest1RM": 114.4,
+        "best1RM": 114.4,
+        "metric": "1RM",
+        "isPR": true,
+        "belowPR": false,
+        "gap": 0,
+        "inToday": true
       },
       {
         "name": "Plank",
@@ -15444,7 +15627,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": false
+        "inToday": true
       },
       {
         "name": "VKR",
@@ -15504,7 +15687,7 @@
         "isPR": false,
         "belowPR": true,
         "gap": 1942,
-        "inToday": false
+        "inToday": true
       },
       {
         "name": "Hanging Knee Raise",
@@ -15554,8 +15737,8 @@
       "Arms": 47761.9,
       "Shoulders": 24301.899999999998,
       "Back": 21783.140000000003,
-      "Legs": 65272.44,
-      "Core": 26009.2
+      "Legs": 65664.6,
+      "Core": 30911.2
     },
     "pushPull": 1.26,
     "quadHam": 2.78,
@@ -15565,54 +15748,54 @@
     "weeks": [
       {
         "label": "-5w",
-        "stress": 824,
+        "stress": 819,
         "sessions": 4,
         "acwr": 1.58
       },
       {
         "label": "-4w",
-        "stress": 461,
+        "stress": 457,
         "sessions": 3,
         "acwr": 1.24
       },
       {
         "label": "-3w",
-        "stress": 563,
+        "stress": 561,
         "sessions": 3,
         "acwr": 0.98
       },
       {
         "label": "-2w",
-        "stress": 556,
+        "stress": 554,
         "sessions": 4,
         "acwr": 1.33
       },
       {
         "label": "-1w",
-        "stress": 573,
+        "stress": 570,
         "sessions": 5,
         "acwr": 0.98
       },
       {
         "label": "This wk",
-        "stress": 432,
+        "stress": 431,
         "sessions": 4,
-        "acwr": 0.81
+        "acwr": 1.05
       }
     ],
-    "acute": 61.16,
-    "chronic": 75.8,
-    "acwr": 0.81,
+    "acute": 87.08,
+    "chronic": 82.72,
+    "acwr": 1.05,
     "acwrZone": "ok",
-    "sessions28": 17
+    "sessions28": 18
   },
   "recommendation": {
     "section": "Legs",
     "program": "Push / Pull / Legs + Cardio",
-    "fatigue": 0,
+    "fatigue": 1,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-26T13:00:35.208Z",
+    "readyAt": "2026-12-26T13:09:57.264Z",
     "neverLogged": false,
     "daysSince": 14.2,
     "suggestedExercises": [
@@ -15845,18 +16028,18 @@
         }
       },
       {
-        "name": "Pallof Press",
+        "name": "Side Plank",
         "region": "Core (rotating)",
         "alternatives": [],
         "optional": false,
-        "best": "18kg × 4×9",
-        "best1RM": 23.4,
-        "iso": false,
+        "best": "BW × 2×30s each side",
+        "best1RM": 0,
+        "iso": true,
         "target": {
-          "status": "progress",
-          "text": "+1 rep (aim 4×10)",
-          "note": "Add 1 rep per set at the same weight — aim for 4×10 from 18kg × 4×9.",
-          "plan": "18kg*4*10"
+          "status": "rebuild",
+          "text": "Rebuild to best (BW × 2×30s each side)",
+          "note": "Last session came in under your best (BW × 2×30s each side) — rebuild to that before pushing further.",
+          "plan": "BW*2*30s"
         },
         "core": true
       }
@@ -15868,7 +16051,7 @@
     "ranked": [
       {
         "section": "Legs",
-        "fatigue": 0,
+        "fatigue": 1,
         "readyInHours": 0,
         "daysSince": 14.2
       },
@@ -15900,6 +16083,11 @@
   },
   "alerts": [
     {
+      "level": "low",
+      "title": "Core fatigued (100%)",
+      "detail": "Recovers in ~36.4h. Avoid loading it hard before then — you trained it most recently."
+    },
+    {
       "level": "ok",
       "title": "No major red flags",
       "detail": "Nothing acutely concerning. The notes below are housekeeping, not warnings."
@@ -15912,7 +16100,7 @@
   "timing": {
     "avgGap": 2.6,
     "longestGap": 35.7,
-    "perWeek": 4.3,
+    "perWeek": 4.5,
     "avgHour": 13,
     "todPref": "afternoon",
     "dow": [
@@ -15922,10 +16110,10 @@
       10,
       10,
       25,
-      28
+      29
     ],
     "daysSinceLast": -0.1,
-    "total": 118
+    "total": 119
   },
   "relstrength": {
     "bodyweightKg": 81.7,

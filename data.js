@@ -223,6 +223,9 @@ const EXERCISE_LIBRARY = {
   "Pallof Press":           { kind: "strength", muscles: { core: 1.0 } }, // anti-rotation (obliques)
   "Side Plank":             { kind: "strength", iso: true, bodyweight: true, muscles: { core: 1.0 } }, // lateral (obliques/QL)
   "Dead Bug":               { kind: "strength", bodyweight: true, muscles: { core: 1.0 } }, // anti-extension / deep core
+  "Bird Dog":               { kind: "strength", bodyweight: true, muscles: { core: 1.0, glutes: 0.3 } }, // back of the core
+  "Slow Bicycle Crunch":    { kind: "strength", bodyweight: true, muscles: { core: 1.0 } }, // flexion + rotation
+  "Standing Cross-Body Knee Drive": { kind: "strength", bodyweight: true, muscles: { core: 1.0 } }, // standing obliques
 
   // Cardio
   "Outdoor Run":            { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.3, calves: 0.3 } },
@@ -303,7 +306,7 @@ const PROGRAM = {
   sessionsPerWeek: 4,
   queue: { since: "2026-12-19", order: ["Pull", "Push", "Cardio", "Legs"] }, // per user 2026-12-19: next sessions in this order
   targetExercises: 6, // trimmed 8 -> 6 on 2026-11-27 (per user) to make room for the 10K plan runs; 1 core + the run on Push/Pull
-  coreRotation: [["Plank"], ["Hanging Knee Raise"], ["Pallof Press"], ["VKR"], ["Cable Crunch"], ["Side Plank"], ["VKR to Sides"], ["Dead Bug"]], // 1 per session since 2026-11-27 (10K plan)
+  coreRotation: [["Plank"], ["Hanging Knee Raise"], ["Pallof Press"], ["VKR"], ["Cable Crunch"], ["Side Plank"], ["VKR to Sides"], ["Dead Bug"], ["Bird Dog"], ["Slow Bicycle Crunch"], ["Standing Cross-Body Knee Drive"]], // 1 per session since 2026-11-27 (10K plan)
   days: {
     Push: { run: "easy", slots: [
       { region: "Chest — upper (clavicular head)", options: ["Incline Bench Press", "Incline Smith Machine Press", "Incline Dumbbell Bench Press", "Low-to-High Cable Press", "Machine Incline Press"] },
@@ -414,6 +417,10 @@ const SNAPSHOT = [
   { name: "Dumbbell Calf Raise", section: "Legs", latest: { sets: 4, reps: 8, weight: 52, text: "26kg each × 4×8 (heavier, fewer reps)" }, best: { sets: 4, reps: 12, weight: 48, text: "24kg each × 4×12" } },
   { name: "Heels-Elevated Goblet Squat", section: "Legs", latest: { sets: 3, reps: 8, weight: 20, text: "20kg × 3×8 (first logged)" }, best: { sets: 3, reps: 8, weight: 20, text: "20kg × 3×8" } },
   { name: "Dead Bug", section: "Core", latest: { sets: 4, reps: 7, weight: 82.1, text: "BW × 4×7 each side (new PR)" }, best: { sets: 4, reps: 7, weight: 82.1, text: "BW × 4×7 each side (new PR)" } },
+  // 2026-12-26 home circuit: Plank / Side Plank / Dead Bug rows above keep their gym-set numbers (the circuit was lighter on purpose).
+  { name: "Bird Dog", section: "Core", latest: { sets: 2, reps: 8, weight: 81.7, text: "BW × 2×8 each side (first logged)" }, best: { sets: 2, reps: 8, weight: 81.7, text: "BW × 2×8 each side" } },
+  { name: "Slow Bicycle Crunch", section: "Core", latest: { sets: 2, reps: 10, weight: 81.7, text: "BW × 2×10 each side (first logged)" }, best: { sets: 2, reps: 10, weight: 81.7, text: "BW × 2×10 each side" } },
+  { name: "Standing Cross-Body Knee Drive", section: "Core", latest: { sets: 2, reps: 12, weight: 81.7, text: "BW × 2×12 each side (first logged)" }, best: { sets: 2, reps: 12, weight: 81.7, text: "BW × 2×12 each side" } },
   { name: "Leg Press", section: "Legs", latest: { sets: 4, reps: 12, weight: 132, text: "132kg × 4×12 (ties best, rebuilt)" }, best: { sets: 4, reps: 12, weight: 132, text: "132kg × 4×12" } },
   // NOTE: 11 Jul (202kg) is the first entry counting the full setup total
   // (plates each side x2 + sled/frame weight). Earlier entries (e.g. 131kg)
@@ -463,6 +470,19 @@ const SNAPSHOT = [
  * log real timestamps. Today's session time is set to this morning.
  */
 const WORKOUTS = [
+  // 26 Dec — Home core circuit (after the walk, clock time not given)
+  {
+    datetime: "2026-12-26T15:05", timeUnknown: true, note: "Home core circuit after the walk (mat only, clock time not given, placeholder 15:05): 2 of the 3 planned rounds, per user 'plenty'. Per round, planned amounts assumed: Standing Cross-Body Knee Drive 12 each side, Dead Bug 8 each side, Side Plank 30s each side, Bird Dog 8 each side, Slow Bicycle Crunch 10 each side, Plank 45s.",
+    exercises: [
+      { name: "Standing Cross-Body Knee Drive", sets: [ { reps: 12 }, { reps: 12 } ] },
+      { name: "Dead Bug", sets: [ { reps: 8 }, { reps: 8 } ] },
+      { name: "Side Plank", sets: [ { seconds: 30 }, { seconds: 30 } ] },
+      { name: "Bird Dog", sets: [ { reps: 8 }, { reps: 8 } ] },
+      { name: "Slow Bicycle Crunch", sets: [ { reps: 10 }, { reps: 10 } ] },
+      { name: "Plank", sets: [ { seconds: 45 }, { seconds: 45 } ] },
+    ],
+  },
+
   // 2026-12-26 — Outdoor Walk auto-logged by Omer Runner
   {
     datetime: "2026-12-26T14:35", runId: "run-202612261435-hyqj", note: "Walk — 2.59 km @ 9:41/km (Omer Runner, auto-logged) · ~169 kcal (net 133; ACSM walking, 1.4% grade, 81.7 kg) · splits 9:44, 9:41 · per 500 m 9:49, 9:40, 9:39, 9:43, 9:34, 9:55 (last 0.09 km)",
