@@ -423,6 +423,15 @@ function renderNutritionDetail(day) {
 function plannedWorkoutPanel(day) {
   const pw = day.planned_workout;
   if (!pw) return "";
+  if (pw.completed) return `
+    <div class="dpanel span"><h4>Completed <span class="tag">✓ done</span></h4>
+      <div class="bignum" style="color:${HUES.training.b}">${pw.section || ""}</div>
+      ${pw.note ? `<div class="metric-note" style="margin-top:6px">${pw.note}</div>` : ""}
+      <div class="scrollbox" style="margin-top:12px;max-height:none"><table class="datatable">
+        <thead><tr><th>Exercise</th><th>Done</th></tr></thead>
+        <tbody>${(pw.exercises || []).map((e) => `<tr><td>✓ ${e.name}</td><td><b>${e.done || e.target || ""}</b></td></tr>`).join("")}</tbody>
+      </table></div>
+    </div>`;
   const rows = (pw.exercises || []).map((e) => `
     <tr><td>${e.name}</td><td>${e.last || ""}</td><td><b>${e.target || ""}</b></td><td class="small muted">${e.reasoning || ""}</td></tr>`).join("");
   return `

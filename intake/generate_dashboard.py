@@ -514,6 +514,16 @@ def build_planned_workout_panel(planned):
     fatigue) made in conversation with the user."""
     if not planned:
         return ""
+    if planned.get("completed"):
+        done = "".join(f"<tr><td>✓ {e.get('name','')}</td><td><b>{e.get('done') or e.get('target','')}</b></td></tr>"
+                       for e in planned.get("exercises", []))
+        return f"""
+    <div class="panel span">
+      <h2>Completed <span class="muted">(done)</span></h2>
+      <div class="tr-line"><b>{planned.get('section','')}</b></div>
+      <div class='tr-line'>{planned.get('note','')}</div>
+      <table><thead><tr><th>Exercise</th><th>Done</th></tr></thead><tbody>{done}</tbody></table>
+    </div>"""
     rows = "".join(
         f"""<tr>
           <td>{e.get('name','')}</td>

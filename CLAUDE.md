@@ -68,7 +68,8 @@
 - Every time training comes up, list the next session from
   `training_full.json` recommendation with each target.
 - Ad-hoc adjusted plans → day file `planned_workout` {section, note,
-  exercises:[{name,last,target,reasoning}]}.
+  exercises:[{name,last,target,reasoning}]}. Once done: `completed: true` + `done` per
+  exercise (the site then shows it as Completed; the regular cycle stays the next session).
 - Form rebuild (2026-12-22, per user): Incline DB Curl and Incline Hammer Curl
   stay at 16kg each until the user says otherwise. SNAPSHOT `stayAtWeight`
   makes the target repeat the latest session; remove it to resume progression.
@@ -86,7 +87,7 @@
   written by export_training_state.mjs; never fetch files outside docs/).
   A new Training panel needs a match in `TRAIN_GROUPS` (else it lands in Log).
 - Bump `?v=` in docs/index.html whenever app.js/pages.js/style.css/pages.css
-  change (currently `20261224-2`). Installable (manifest + network-first sw.js).
+  change (currently `20261226-1`). Installable (manifest + network-first sw.js).
   Previous design, still openable: docs/_archive/pre-night-2026-12-23/.
 - Never drop a panel just because its data is empty — show an empty state.
 - Copy button includes optional rows.
