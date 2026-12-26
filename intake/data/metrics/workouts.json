@@ -2,18 +2,17 @@
   "_note": "Training sessions (manually mirrored from ../data.js) + a live report_snapshot computed by sync_training_snapshot.mjs from ../data.js + ../engine.js — run that script after editing data.js so this stays correlated with the workout dashboard.",
   "report_snapshot": {
     "report_date": "2026-12-26",
-    "latest_session": "Run — 6 km @ 6:30/km (Omer Runner, auto-logged) · ~547 kcal (net 491; ACSM running, 0.1% grade, 81.7 kg) · splits 6:36, 6:34, 6:45, 6:38, 6:24, last km ~6:02 (derived from the total) · plank skipped · felt great: conversational, manageable pace; right shin fine, no pain; muscles a little sore after",
-    "sessions_logged": 117,
-    "sessions_per_week": 4,
+    "latest_session": "Walk — 2.59 km @ 9:41/km (Omer Runner, auto-logged) · ~169 kcal (net 133; ACSM walking, 1.4% grade, 81.7 kg) · splits 9:44, 9:41 · per 500 m 9:49, 9:40, 9:39, 9:43, 9:34, 9:55 (last 0.09 km)",
+    "sessions_logged": 118,
+    "sessions_per_week": 4.3,
     "typical_time": "afternoon",
-    "aerobic_28d_km": 40.8,
-    "aerobic_sessions_28d": 9,
+    "aerobic_28d_km": 43.4,
+    "aerobic_sessions_28d": 10,
     "avg_pace": "9:53/km",
     "avg_hr": 142,
-    "acwr": 0.73,
+    "acwr": 0.81,
     "recommended_next": "Legs day",
     "alerts": [
-      "Load ratio 0.73 (<0.8). A normal training week will bring this back up.",
       "Nothing acutely concerning. The notes below are housekeeping, not warnings."
     ],
     "next_run": "Easy run 35 min (~4.9 km) @ 7:08/km"
@@ -850,6 +849,56 @@
       "weight_kg_used": 81.7,
       "_source": "omer-runner",
       "run_id": "run-202612250825-2bky"
+    },
+    {
+      "date": "2026-12-26",
+      "type": "Outdoor Walk",
+      "duration_min": 25,
+      "intensity": "easy",
+      "notes": "2.59 km · 9:41/km · +37 m",
+      "kcal": 169,
+      "net_kcal": 133,
+      "weight_kg_used": 81.7,
+      "pace_segments": [
+        {
+          "to_km": 0.5,
+          "km": 0.5,
+          "pace_min_km": 9.82,
+          "gain_m": 20
+        },
+        {
+          "to_km": 1,
+          "km": 0.5,
+          "pace_min_km": 9.66,
+          "gain_m": 3
+        },
+        {
+          "to_km": 1.5,
+          "km": 0.5,
+          "pace_min_km": 9.65,
+          "gain_m": 3
+        },
+        {
+          "to_km": 2,
+          "km": 0.5,
+          "pace_min_km": 9.71,
+          "gain_m": 8
+        },
+        {
+          "to_km": 2.5,
+          "km": 0.5,
+          "pace_min_km": 9.56,
+          "gain_m": 0
+        },
+        {
+          "to_km": 2.59,
+          "km": 0.09,
+          "pace_min_km": 9.92,
+          "gain_m": 3
+        }
+      ],
+      "_source": "omer-runner",
+      "run_id": "run-202612261435-hyqj"
     }
   ]
 }
