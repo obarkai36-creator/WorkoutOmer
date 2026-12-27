@@ -160,6 +160,67 @@
       "carbs_g": 2.5,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Angel PRO Pita",
+      "category": "food",
+      "qty": "2 units (125 g)",
+      "kcal": 251.2,
+      "protein_g": 25.8,
+      "carbs_g": 28.4,
+      "fat_g": 2.4,
+      "fiber_g": 7.4,
+      "time_approx": true,
+      "note": "\"Pro pita dinner as logged multiple times\" per user, no amounts given: usual set as on 2026-12-17/22 (2 Angel PRO pitas, 4 yellow cheese, 40 g Simfonia, 30 g Bulgarian 5%, 30 cherry tomatoes). Time placeholder 19:00."
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Yellow cheese 9%",
+      "category": "food",
+      "qty": "4 slices",
+      "kcal": 200,
+      "protein_g": 30,
+      "carbs_g": 0,
+      "fat_g": 9,
+      "fiber_g": 0,
+      "time_approx": true
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Cherry tomatoes",
+      "category": "food",
+      "qty": "30 pieces",
+      "kcal": 79.5,
+      "protein_g": 4.11,
+      "carbs_g": 17.61,
+      "fat_g": 0.9,
+      "fiber_g": 5.4,
+      "time_approx": true
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Simfonia cheese spread",
+      "category": "food",
+      "qty": "40 g",
+      "kcal": 43.2,
+      "protein_g": 3.92,
+      "carbs_g": 1.84,
+      "fat_g": 2,
+      "fiber_g": 0,
+      "time_approx": true
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Bulgarian cheese 5%",
+      "category": "food",
+      "qty": "30 g",
+      "kcal": 33,
+      "protein_g": 4.8,
+      "carbs_g": 0.3,
+      "fat_g": 1.5,
+      "fiber_g": 0,
+      "time_approx": true
     }
   ],
   "sleep": {
@@ -172,18 +233,19 @@
   "workout_today": false,
   "caffeine_shots": 4,
   "micros_sperm_priority": {
-    "zinc_mg": 32.2,
-    "selenium_mcg": 176,
-    "folate_mcg_dfe": 437,
+    "zinc_mg": 38.2,
+    "selenium_mcg": 211,
+    "folate_mcg_dfe": 557,
     "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 1134,
+    "vitamin_c_mg": 1188,
     "vitamin_d_iu": 2000,
-    "vitamin_e_mg": 140.2,
-    "lycopene_mg": 30.5
+    "vitamin_e_mg": 142.4,
+    "lycopene_mg": 43.6
   },
   "steps": null,
   "status_note": "In progress. Slept 7h05m. Lunch ~12:00.",
   "assumptions": [
-    "Lunch pre-logged at 07:05-ish per user; no changes reported afterwards. Chicken balls taken as the homemade veg-loaded library recipe; lunch micros estimated."
+    "Lunch pre-logged at 07:05-ish per user; no changes reported afterwards. Chicken balls taken as the homemade veg-loaded library recipe; lunch micros estimated.",
+    "Dinner = usual Pro pita set (user gave no amounts); time placeholder 19:00; micros estimated."
   ]
 }
