@@ -1,5 +1,5 @@
 {
-  "now": 1798362547811,
+  "now": 1798375249283,
   "workouts": [
     {
       "datetime": "2026-12-26T15:05",
@@ -13679,7 +13679,7 @@
       "key": "chest",
       "label": "Chest",
       "section": "Chest",
-      "pct": 11,
+      "pct": 10,
       "readyInHours": 0,
       "ready": true
     },
@@ -13695,7 +13695,7 @@
       "key": "shoulders",
       "label": "Shoulders",
       "section": "Shoulders",
-      "pct": 5,
+      "pct": 4,
       "readyInHours": 0,
       "ready": true
     },
@@ -13719,7 +13719,7 @@
       "key": "forearms",
       "label": "Forearms",
       "section": "Arms",
-      "pct": 1,
+      "pct": 0,
       "readyInHours": 0,
       "ready": true
     },
@@ -13767,15 +13767,15 @@
       "key": "core",
       "label": "Core",
       "section": "Core",
-      "pct": 55,
-      "readyInHours": 18.3,
+      "pct": 49,
+      "readyInHours": 14.8,
       "ready": false
     },
     "cardio": {
       "key": "cardio",
       "label": "Cardio",
       "section": "Cardio",
-      "pct": 25,
+      "pct": 22,
       "readyInHours": 0,
       "ready": true
     }
@@ -13783,14 +13783,14 @@
   "sections": {
     "Chest": {
       "section": "Chest",
-      "pct": 11,
+      "pct": 10,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "chest",
           "label": "Chest",
           "section": "Chest",
-          "pct": 11,
+          "pct": 10,
           "readyInHours": 0,
           "ready": true
         }
@@ -13813,14 +13813,14 @@
     },
     "Shoulders": {
       "section": "Shoulders",
-      "pct": 5,
+      "pct": 4,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
-          "pct": 5,
+          "pct": 4,
           "readyInHours": 0,
           "ready": true
         }
@@ -13851,7 +13851,7 @@
           "key": "forearms",
           "label": "Forearms",
           "section": "Arms",
-          "pct": 1,
+          "pct": 0,
           "readyInHours": 0,
           "ready": true
         }
@@ -13906,29 +13906,29 @@
     },
     "Core": {
       "section": "Core",
-      "pct": 55,
-      "readyInHours": 18.3,
+      "pct": 49,
+      "readyInHours": 14.8,
       "muscles": [
         {
           "key": "core",
           "label": "Core",
           "section": "Core",
-          "pct": 55,
-          "readyInHours": 18.3,
+          "pct": 49,
+          "readyInHours": 14.8,
           "ready": false
         }
       ]
     },
     "Cardio": {
       "section": "Cardio",
-      "pct": 25,
+      "pct": 22,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "cardio",
           "label": "Cardio",
           "section": "Cardio",
-          "pct": 25,
+          "pct": 22,
           "readyInHours": 0,
           "ready": true
         }
@@ -15795,9 +15795,9 @@
     "fatigue": 1,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-27T09:09:07.811Z",
+    "readyAt": "2026-12-27T12:40:49.283Z",
     "neverLogged": false,
-    "daysSince": 15,
+    "daysSince": 15.2,
     "suggestedExercises": [
       {
         "name": "Hack Squat",
@@ -16053,25 +16053,25 @@
         "section": "Legs",
         "fatigue": 1,
         "readyInHours": 0,
-        "daysSince": 15
+        "daysSince": 15.2
       },
       {
         "section": "Pull",
         "fatigue": 6,
         "readyInHours": 0,
-        "daysSince": 5.1
+        "daysSince": 5.2
       },
       {
         "section": "Push",
-        "fatigue": 11,
+        "fatigue": 10,
         "readyInHours": 0,
-        "daysSince": 4.1
+        "daysSince": 4.3
       },
       {
         "section": "Cardio",
         "fatigue": 0,
         "readyInHours": 0,
-        "daysSince": 0.8
+        "daysSince": 0.9
       }
     ],
     "suggestedCount": 7,
@@ -16079,7 +16079,7 @@
     "typicalSessionSize": 6,
     "aerobicLast7": 3,
     "aerobicTarget": 3,
-    "daysSinceAerobic": 0.8
+    "daysSinceAerobic": 0.9
   },
   "alerts": [
     {
@@ -16107,7 +16107,7 @@
       25,
       29
     ],
-    "daysSinceLast": 0.8,
+    "daysSinceLast": 0.9,
     "total": 119
   },
   "relstrength": {
@@ -16174,7 +16174,7 @@
       "Z5": 0
     },
     "maxHr": 190,
-    "daysSinceLast": 0.8,
+    "daysSinceLast": 0.9,
     "recent": [
       {
         "t": 1798295700000,
