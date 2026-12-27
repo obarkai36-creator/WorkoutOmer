@@ -1,7 +1,7 @@
 {
   "_note": "Training sessions (manually mirrored from ../data.js) + a live report_snapshot computed by sync_training_snapshot.mjs from ../data.js + ../engine.js — run that script after editing data.js so this stays correlated with the workout dashboard.",
   "report_snapshot": {
-    "report_date": "2026-12-26",
+    "report_date": "2026-12-27",
     "latest_session": "Home core circuit after the walk (mat only, clock time not given, placeholder 15:05): 2 of the 3 planned rounds, per user 'plenty'. Per round, planned amounts assumed: Standing Cross-Body Knee Drive 12 each side, Dead Bug 8 each side, Side Plank 30s each side, Bird Dog 8 each side, Slow Bicycle Crunch 10 each side, Plank 45s.",
     "sessions_logged": 119,
     "sessions_per_week": 4.5,
@@ -10,10 +10,9 @@
     "aerobic_sessions_28d": 10,
     "avg_pace": "9:53/km",
     "avg_hr": 142,
-    "acwr": 1.05,
+    "acwr": 0.85,
     "recommended_next": "Legs day",
     "alerts": [
-      "Recovers in ~30.7h. Avoid loading it hard before then — you trained it most recently.",
       "Nothing acutely concerning. The notes below are housekeeping, not warnings."
     ],
     "next_run": "Easy run 35 min (~4.9 km) @ 7:08/km"
