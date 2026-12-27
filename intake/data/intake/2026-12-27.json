@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
   "day_number": 183,
-  "in_progress": true,
+  "in_progress": false,
   "items": [
     {
       "time": "07:05",
@@ -221,6 +221,28 @@
       "fat_g": 1.5,
       "fiber_g": 0,
       "time_approx": true
+    },
+    {
+      "time": "20:45",
+      "name": "Omega-3 fish oil (EPA/DHA)",
+      "qty": "1 serving",
+      "category": "supplement",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "22:00",
+      "name": "Creatine monohydrate",
+      "qty": "5 g",
+      "category": "supplement",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ],
   "sleep": {
@@ -230,22 +252,46 @@
     "quality": null,
     "notes": "7h05m (night of 2026-12-26) — within the 7-9h target band."
   },
-  "workout_today": false,
+  "workout_today": true,
   "caffeine_shots": 4,
   "micros_sperm_priority": {
     "zinc_mg": 38.2,
     "selenium_mcg": 211,
     "folate_mcg_dfe": 557,
-    "omega3_epa_dha_mg": 0,
+    "omega3_epa_dha_mg": 1000,
     "vitamin_c_mg": 1188,
     "vitamin_d_iu": 2000,
     "vitamin_e_mg": 142.4,
     "lycopene_mg": 43.6
   },
-  "steps": null,
-  "status_note": "In progress. Slept 7h05m. Lunch ~12:00.",
+  "steps": 6000,
+  "status_note": "Closed. Slept 7h05m. Pull (21:00), 5 PRs. Quality run moved to Tuesday.",
   "assumptions": [
     "Lunch pre-logged at 07:05-ish per user; no changes reported afterwards. Chicken balls taken as the homemade veg-loaded library recipe; lunch micros estimated.",
     "Dinner = usual Pro pita set (user gave no amounts); time placeholder 19:00; micros estimated."
-  ]
+  ],
+  "planned_workout": {
+    "section": "This week",
+    "note": "Quality run moved from today to Tuesday; tennis on Wednesday is projected.",
+    "exercises": [
+      {
+        "name": "Tue 29 Dec — Quality run",
+        "last": "",
+        "target": "5 × 3 min at ~6:00/km, 2 min easy between",
+        "reasoning": "Moved from the Pull day."
+      },
+      {
+        "name": "Wed 30 Dec — Tennis",
+        "last": "",
+        "target": "Projected",
+        "reasoning": "Counts as a cardio load, log it once played."
+      },
+      {
+        "name": "Thu 31 Dec — Push session",
+        "last": "",
+        "target": "See the Push targets",
+        "reasoning": "Next lifting session."
+      }
+    ]
+  }
 }

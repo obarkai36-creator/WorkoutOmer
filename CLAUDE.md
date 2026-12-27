@@ -58,6 +58,9 @@
   `PROGRAM.queue` {since, order:[...]} forces an ORDER of upcoming sessions
   (walks don't count as Cardio; only runs). Set 2026-12-27: Pull → Push →
   Cardio → Legs (Legs skipped 12-27, per user; cycle restarted at Pull).
+- Week of 12-27 (per user): Tue 12-29 quality run (standalone), Wed 12-30 tennis (projected),
+  Thu 12-31 Push. `RUN_PLAN.next` {kind, date, since, note} holds the runner app on a moved
+  run until a run is logged after `since`. Copy `planned_workout` into new day files until Thu.
 - 10K goal: 60-65 min by end of Feb 2027. `RUN_PLAN` in data.js (Base→12-21,
   Build→01-18, Specific→02-15, Taper→02-28); Push = easy run after lifting,
   Pull = quality run, Cardio = long run, Legs none. Baselines: quality 2 km

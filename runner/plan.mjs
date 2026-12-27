@@ -103,6 +103,9 @@ if (RP && P) {
     // The next session always keeps its own run (same as the site); only later days skip a repeat.
     if (rk && ((k === 0 && recSec) || rk !== justDone)) { kind = rk; break; }
   }
+  // Manually moved run (RUN_PLAN.next = { kind, date, since, note }): holds until a run is logged after `since`.
+  const moved = RP.next && !runs.some((r) => r.date > RP.next.since) ? RP.next : null;
+  if (moved) kind = moved.kind;
   const g = upcoming.find((u) => u.kind === kind);
   type = g.label; planText = g.text;
   lo = g.lo ?? pace + 0.3; hi = g.hi ?? pace + 0.7; p = (lo + hi) / 2;
@@ -111,7 +114,8 @@ if (RP && P) {
   if (iv) { minGoal = Math.round(iv.min); km = iv.km; }
   if (!km) km = typical;
   why.push(`10K plan · ${phase.name} phase (until ${phase.until}) · goal ${RP.goal}.`);
-  why.push(recSec && recSec !== g.day ? `Next lift is ${recSec} (no run); this run is for your ${g.day} day.` : `Scheduled with your ${g.day} day.`);
+  if (moved) why.push(`Planned for ${new Date(moved.date + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" })} (${moved.note}).`);
+  else why.push(recSec && recSec !== g.day ? `Next lift is ${recSec} (no run); this run is for your ${g.day} day.` : `Scheduled with your ${g.day} day.`);
 } else {
   type = "Easy run"; km = typical * 1.05; p = pace + 0.4; lo = p - 0.15; hi = p + 0.25;
 }
