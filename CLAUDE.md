@@ -56,8 +56,8 @@
   engine.js `programRecommendation()`). `PROGRAM.schedule`
   {"YYYY-MM-DD": day} forces a day (skipped once that day is logged).
   `PROGRAM.queue` {since, order:[...]} forces an ORDER of upcoming sessions
-  (walks don't count as Cardio; only runs). Set 2026-12-19: Pull → Push →
-  Cardio → Legs.
+  (walks don't count as Cardio; only runs). Set 2026-12-27: Pull → Push →
+  Cardio → Legs (Legs skipped 12-27, per user; cycle restarted at Pull).
 - 10K goal: 60-65 min by end of Feb 2027. `RUN_PLAN` in data.js (Base→12-21,
   Build→01-18, Specific→02-15, Taper→02-28); Push = easy run after lifting,
   Pull = quality run, Cardio = long run, Legs none. Baselines: quality 2 km
