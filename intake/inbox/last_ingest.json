@@ -1,14 +1,44 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-28",
   "ingested": [
     {
-      "id": "yogurt_pancakes_no_powder",
-      "name": "Protein yogurt pancakes, no protein powder (lidorbitton)",
-      "meal_type": "Snack",
+      "id": "go_yogurt_apple_cake",
+      "name": "Protein apple cake with GO yogurt (guy.shukrun)",
+      "meal_type": "Dessert",
       "adopted": false,
       "replaced": false,
-      "kcal": 270,
-      "protein_g": 21
+      "serving_g": 200,
+      "kcal": 257,
+      "protein_g": 21,
+      "carbs_g": 22.5,
+      "fat_g": 9,
+      "fiber_g": 1.5
+    },
+    {
+      "id": "one_pot_chicken_ptitim",
+      "name": "One-pot chicken with ptitim in red sauce (guy.shukrun)",
+      "meal_type": "Chicken",
+      "adopted": false,
+      "replaced": false,
+      "serving_g": 295,
+      "kcal": 395,
+      "protein_g": 37,
+      "carbs_g": 52,
+      "fat_g": 4,
+      "fiber_g": 3
+    },
+    {
+      "id": "rice_paper_cheese_burekas",
+      "name": "Crispy rice-paper cheese burekas (alonaeck_)",
+      "meal_type": "Other",
+      "adopted": false,
+      "replaced": false,
+      "serving_g": 255,
+      "kcal": 453,
+      "protein_g": 25,
+      "carbs_g": 57,
+      "fat_g": 14,
+      "fiber_g": 1
     }
   ],
   "rejected": []
