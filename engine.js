@@ -860,7 +860,12 @@ function programRecommendation(data, workouts, sectionFat, now, bal, trends) {
   // long run on the Cardio day), from the current RUN_PLAN phase.
   const RP = data.RUN_PLAN;
   let runRow = null;
-  if (RP && day.run) {
+  // Moved run (RUN_PLAN.next = { kind, date, since, note, day }): replaces the run on `day`
+  // until any run is logged after `since`.
+  const moved = RP && RP.next && RP.next.day === pick.section &&
+    !workouts.some((w) => String(w.datetime).slice(0, 10) > RP.next.since && w.exercises.some((x) => /\bRun$/.test(x.name)));
+  const runKind = moved ? RP.next.kind : day.run;
+  if (RP && runKind) {
     const today = new Date(now).toISOString().slice(0, 10);
     const phase = RP.phases.find((p) => today <= p.until) || RP.phases[RP.phases.length - 1];
     // Baseline test until a session of this run type has been logged since
@@ -870,15 +875,15 @@ function programRecommendation(data, workouts, sectionFat, now, bal, trends) {
     const doneType = workouts.some((w) => {
       if (w.t < start || !w.isAerobic) return false;
       // Any single run of 30+ min already proves the easy baseline (30 min continuous).
-      if (day.run === "easy" && w.exercises.some((x) => /\bRun$/.test(x.name) && x.durationMin >= 30)) return true;
+      if (runKind === "easy" && w.exercises.some((x) => /\bRun$/.test(x.name) && x.durationMin >= 30)) return true;
       const days = new Set(w.exercises.filter((x) => x.kind === "strength").map((x) => exDay[x.name]).filter(Boolean));
-      if (day.run === "long") return days.size === 0;
-      return days.has(day.run === "easy" ? "Push" : "Pull");
+      if (runKind === "long") return days.size === 0;
+      return days.has(runKind === "easy" ? "Push" : "Pull");
     });
-    const r = (!doneType && RP.baseline && RP.baseline[day.run]) || phase[day.run];
-    const label = { easy: "Easy run", quality: "Quality run", long: "Long run" }[day.run];
+    const r = (!doneType && RP.baseline && RP.baseline[runKind]) || phase[runKind];
+    const label = { easy: "Easy run", quality: "Quality run", long: "Long run" }[runKind];
     runRow = { name: day.cardio ? "Outdoor Run" : `${label} (after lifting)`, region: `Run — ${phase.name} phase · ${RP.goal}`,
-      alternatives: day.cardio ? ["Treadmill Run"] : [], best: "", best1RM: 0, iso: false, run: day.run,
+      alternatives: day.cardio ? ["Treadmill Run"] : [], best: "", best1RM: 0, iso: false, run: runKind,
       target: { status: "run", text: r.text, plan: r.plan } };
   }
   if (day.cardio && runRow) suggestedExercises = [runRow];
