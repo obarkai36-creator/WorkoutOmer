@@ -46,6 +46,63 @@
       "carbs_g": 8.81,
       "fat_g": 0.45,
       "fiber_g": 2.7
+    },
+    {
+      "time": "11:15",
+      "name": "Espresso",
+      "category": "drink",
+      "qty": "1 shot",
+      "kcal": 3,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch — Chicken balls (homemade, veg-loaded)",
+      "category": "food",
+      "qty": "125 g",
+      "kcal": 220.0,
+      "protein_g": 19.38,
+      "carbs_g": 10.0,
+      "fat_g": 10.88,
+      "fiber_g": 1.25,
+      "note": "Half of the 250 g chicken portion (even split assumed); homemade veg-loaded rate."
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch — Teriyaki chicken breast",
+      "category": "food",
+      "qty": "125 g",
+      "note": "Half of the 250 g chicken portion (even split assumed); same rate as 2026-11-18 (235 kcal/140 g).",
+      "kcal": 209.82,
+      "protein_g": 33.93,
+      "carbs_g": 8.04,
+      "fat_g": 4.02,
+      "fiber_g": 0.0
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch — Cheese & spinach pashtida (recipe library)",
+      "category": "food",
+      "qty": "250 g",
+      "kcal": 295,
+      "protein_g": 29.1,
+      "carbs_g": 11.3,
+      "fat_g": 15.4,
+      "fiber_g": 1.6
+    },
+    {
+      "time": "12:00",
+      "name": "Lunch — Cherry tomatoes",
+      "category": "food",
+      "qty": "30 pieces",
+      "kcal": 79.5,
+      "protein_g": 4.12,
+      "carbs_g": 17.62,
+      "fat_g": 0.9,
+      "fiber_g": 5.4
     }
   ],
   "sleep": {
@@ -56,20 +113,22 @@
     "notes": "6h15m (night of 2026-12-27) — below the 7-9h target band, after a late (21:00) Pull session."
   },
   "workout_today": false,
-  "caffeine_shots": 1,
+  "caffeine_shots": 2,
   "micros_sperm_priority": {
-    "zinc_mg": 5.7,
-    "selenium_mcg": 11,
-    "folate_mcg_dfe": 143,
+    "zinc_mg": 11.2,
+    "selenium_mcg": 81,
+    "folate_mcg_dfe": 363,
     "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 27,
+    "vitamin_c_mg": 89,
     "vitamin_d_iu": 0,
-    "vitamin_e_mg": 1.1,
-    "lycopene_mg": 6.5
+    "vitamin_e_mg": 4.3,
+    "lycopene_mg": 19.6
   },
   "steps": null,
   "status_note": "In progress. Slept 6h15m.",
-  "assumptions": [],
+  "assumptions": [
+    "Lunch: 250 g chicken split evenly between chicken balls and teriyaki breast; pashtida 250 g and 30 cherry tomatoes as on 2026-12-27; micros estimated."
+  ],
   "planned_workout": {
     "section": "This week",
     "note": "Quality run moved from Sunday to Tuesday; tennis on Wednesday is projected.",

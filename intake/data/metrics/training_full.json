@@ -1,5 +1,5 @@
 {
-  "now": 1798439353514,
+  "now": 1798452207228,
   "workouts": [
     {
       "datetime": "2026-12-27T21:00",
@@ -13925,7 +13925,7 @@
       "key": "chest",
       "label": "Chest",
       "section": "Chest",
-      "pct": 12,
+      "pct": 11,
       "readyInHours": 0,
       "ready": true
     },
@@ -13933,15 +13933,15 @@
       "key": "back",
       "label": "Back",
       "section": "Back",
-      "pct": 35,
-      "readyInHours": 8.6,
+      "pct": 33,
+      "readyInHours": 5.1,
       "ready": false
     },
     "shoulders": {
       "key": "shoulders",
       "label": "Shoulders",
       "section": "Shoulders",
-      "pct": 28,
+      "pct": 25,
       "readyInHours": 0,
       "ready": true
     },
@@ -13949,8 +13949,8 @@
       "key": "biceps",
       "label": "Biceps",
       "section": "Arms",
-      "pct": 44,
-      "readyInHours": 14.9,
+      "pct": 40,
+      "readyInHours": 11.3,
       "ready": false
     },
     "triceps": {
@@ -13965,7 +13965,7 @@
       "key": "forearms",
       "label": "Forearms",
       "section": "Arms",
-      "pct": 29,
+      "pct": 26,
       "readyInHours": 0,
       "ready": true
     },
@@ -14013,15 +14013,15 @@
       "key": "core",
       "label": "Core",
       "section": "Core",
-      "pct": 43,
-      "readyInHours": 10.9,
+      "pct": 38,
+      "readyInHours": 7.4,
       "ready": false
     },
     "cardio": {
       "key": "cardio",
       "label": "Cardio",
       "section": "Cardio",
-      "pct": 12,
+      "pct": 11,
       "readyInHours": 0,
       "ready": true
     }
@@ -14029,14 +14029,14 @@
   "sections": {
     "Chest": {
       "section": "Chest",
-      "pct": 12,
+      "pct": 11,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "chest",
           "label": "Chest",
           "section": "Chest",
-          "pct": 12,
+          "pct": 11,
           "readyInHours": 0,
           "ready": true
         }
@@ -14044,29 +14044,29 @@
     },
     "Back": {
       "section": "Back",
-      "pct": 35,
-      "readyInHours": 8.6,
+      "pct": 33,
+      "readyInHours": 5.1,
       "muscles": [
         {
           "key": "back",
           "label": "Back",
           "section": "Back",
-          "pct": 35,
-          "readyInHours": 8.6,
+          "pct": 33,
+          "readyInHours": 5.1,
           "ready": false
         }
       ]
     },
     "Shoulders": {
       "section": "Shoulders",
-      "pct": 28,
+      "pct": 25,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
-          "pct": 28,
+          "pct": 25,
           "readyInHours": 0,
           "ready": true
         }
@@ -14074,22 +14074,22 @@
     },
     "Arms": {
       "section": "Arms",
-      "pct": 25,
-      "readyInHours": 14.9,
+      "pct": 23,
+      "readyInHours": 11.3,
       "muscles": [
         {
           "key": "biceps",
           "label": "Biceps",
           "section": "Arms",
-          "pct": 44,
-          "readyInHours": 14.9,
+          "pct": 40,
+          "readyInHours": 11.3,
           "ready": false
         },
         {
           "key": "forearms",
           "label": "Forearms",
           "section": "Arms",
-          "pct": 29,
+          "pct": 26,
           "readyInHours": 0,
           "ready": true
         },
@@ -14152,29 +14152,29 @@
     },
     "Core": {
       "section": "Core",
-      "pct": 43,
-      "readyInHours": 10.9,
+      "pct": 38,
+      "readyInHours": 7.4,
       "muscles": [
         {
           "key": "core",
           "label": "Core",
           "section": "Core",
-          "pct": 43,
-          "readyInHours": 10.9,
+          "pct": 38,
+          "readyInHours": 7.4,
           "ready": false
         }
       ]
     },
     "Cardio": {
       "section": "Cardio",
-      "pct": 12,
+      "pct": 11,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "cardio",
           "label": "Cardio",
           "section": "Cardio",
-          "pct": 12,
+          "pct": 11,
           "readyInHours": 0,
           "ready": true
         }
@@ -16000,14 +16000,14 @@
       },
       {
         "label": "-4w",
-        "stress": 450,
-        "sessions": 3,
+        "stress": 705,
+        "sessions": 4,
         "acwr": 1.35
       },
       {
         "label": "-3w",
-        "stress": 583,
-        "sessions": 4,
+        "stress": 328,
+        "sessions": 3,
         "acwr": 0.63
       },
       {
@@ -16033,17 +16033,17 @@
     "chronic": 82.93,
     "acwr": 1.01,
     "acwrZone": "ok",
-    "sessions28": 19
+    "sessions28": 18
   },
   "recommendation": {
     "section": "Push",
     "program": "Push / Pull / Legs + Cardio",
-    "fatigue": 12,
+    "fatigue": 11,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-28T06:29:13.514Z",
+    "readyAt": "2026-12-28T10:03:27.228Z",
     "neverLogged": false,
-    "daysSince": 5,
+    "daysSince": 5.2,
     "suggestedExercises": [
       {
         "name": "Incline Dumbbell Bench Press",
@@ -16493,25 +16493,25 @@
         "section": "Legs",
         "fatigue": 0,
         "readyInHours": 0,
-        "daysSince": 15.9
+        "daysSince": 16
       },
       {
         "section": "Push",
-        "fatigue": 12,
+        "fatigue": 11,
         "readyInHours": 0,
-        "daysSince": 5
+        "daysSince": 5.2
       },
       {
         "section": "Cardio",
         "fatigue": 0,
         "readyInHours": 0,
-        "daysSince": 1.7
+        "daysSince": 1.8
       },
       {
         "section": "Pull",
-        "fatigue": 35,
-        "readyInHours": 8.6,
-        "daysSince": 0.4
+        "fatigue": 33,
+        "readyInHours": 5.1,
+        "daysSince": 0.5
       }
     ],
     "suggestedCount": 8,
@@ -16519,7 +16519,7 @@
     "typicalSessionSize": 6,
     "aerobicLast7": 3,
     "aerobicTarget": 3,
-    "daysSinceAerobic": 1.7
+    "daysSinceAerobic": 1.8
   },
   "alerts": [
     {
@@ -16535,7 +16535,7 @@
   "timing": {
     "avgGap": 2.6,
     "longestGap": 35.7,
-    "perWeek": 4.8,
+    "perWeek": 4.5,
     "avgHour": 13,
     "todPref": "afternoon",
     "dow": [
@@ -16547,7 +16547,7 @@
       25,
       29
     ],
-    "daysSinceLast": 0.4,
+    "daysSinceLast": 0.5,
     "total": 120
   },
   "relstrength": {
@@ -16614,7 +16614,7 @@
       "Z5": 0
     },
     "maxHr": 190,
-    "daysSinceLast": 1.7,
+    "daysSinceLast": 1.8,
     "recent": [
       {
         "t": 1798295700000,
