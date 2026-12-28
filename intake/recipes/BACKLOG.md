@@ -10,6 +10,9 @@ When processed: analyze through the normal flow (reference only unless
 
 | # | Added | Link | Note |
 |---|-------|------|------|
+| 1 | 2026-12-28 | https://www.instagram.com/reel/Df44nh1uPRM/ | for laptop agent (next computer connection) |
+| 2 | 2026-12-28 | https://www.instagram.com/reel/Dha5dw7AYDV/ | for laptop agent (next computer connection) |
+| 3 | 2026-12-28 | https://www.instagram.com/reel/DgPJtnsOR7f/ | for laptop agent (next computer connection) |
 
 ## Done
 
