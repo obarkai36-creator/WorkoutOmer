@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
   "day_number": 184,
-  "in_progress": true,
+  "in_progress": false,
   "items": [
     {
       "time": "06:00",
@@ -264,6 +264,17 @@
       "fat_g": 4,
       "fiber_g": 0.5,
       "time_approx": true
+    },
+    {
+      "time": "21:00",
+      "name": "Creatine monohydrate",
+      "qty": "5 g",
+      "category": "supplement",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ],
   "sleep": {
@@ -285,8 +296,8 @@
     "vitamin_e_mg": 141.6,
     "lycopene_mg": 37.1
   },
-  "steps": null,
-  "status_note": "In progress. Slept 6h15m.",
+  "steps": 6000,
+  "status_note": "Closed. Slept 6h15m. Rest day.",
   "assumptions": [
     "Lunch: 250 g chicken split evenly between chicken balls and teriyaki breast; pashtida 250 g and 30 cherry tomatoes as on 2026-12-27; micros estimated.",
     "Dinner = same Pro pita set as 2026-12-27; time placeholder 19:00; micros estimated."
