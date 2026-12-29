@@ -158,6 +158,45 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Breaded chicken schnitzel",
+      "category": "food",
+      "qty": "3 small pieces (~120 g)",
+      "kcal": 318,
+      "protein_g": 24,
+      "carbs_g": 14.4,
+      "fat_g": 17.6,
+      "fiber_g": 0.8,
+      "time_approx": true,
+      "note": "Photo estimate, ~40 g per piece; fried schnitzel rate ~265 kcal/100 g."
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Chicken patties with sweet potato & zucchini (recipe library)",
+      "category": "food",
+      "qty": "5 patties (~250 g)",
+      "kcal": 441.7,
+      "protein_g": 34.9,
+      "carbs_g": 16.9,
+      "fat_g": 26.25,
+      "fiber_g": 1.94,
+      "time_approx": true,
+      "note": "Photo estimate, ~50 g each (library: 28-30 per ~1,440 g batch); read as chicken_patties_sweet_potato_zucchini."
+    },
+    {
+      "time": "19:00",
+      "name": "Dinner — Cherry tomato & roasted vegetable soup",
+      "category": "food",
+      "qty": "2 bowls (~600 g)",
+      "kcal": 240,
+      "protein_g": 6,
+      "carbs_g": 33,
+      "fat_g": 9,
+      "fiber_g": 7,
+      "time_approx": true,
+      "note": "~40 kcal/100 g estimated: water base, a little sweet cream across the whole pot; ~300 g per bowl assumed."
     }
   ],
   "sleep": {
@@ -170,19 +209,20 @@
   "workout_today": true,
   "caffeine_shots": 5,
   "micros_sperm_priority": {
-    "zinc_mg": 31.4,
-    "selenium_mcg": 152,
-    "folate_mcg_dfe": 210,
+    "zinc_mg": 35.8,
+    "selenium_mcg": 210,
+    "folate_mcg_dfe": 300,
     "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 1002,
+    "vitamin_c_mg": 1067,
     "vitamin_d_iu": 2000,
-    "vitamin_e_mg": 135.0,
-    "lycopene_mg": 0
+    "vitamin_e_mg": 139.0,
+    "lycopene_mg": 25
   },
   "steps": null,
   "status_note": "In progress. Slept 8h15m. Weigh-in 81.3 kg (07:15). Tight calves: no run. Push done (14:30), 8 PRs.",
   "assumptions": [
-    "Food micros are generic estimates."
+    "Food micros are generic estimates.",
+    "Dinner portions estimated from the photo; soup bowls ~300 g each; time placeholder 19:00."
   ],
   "planned_workout": {
     "section": "This week",
