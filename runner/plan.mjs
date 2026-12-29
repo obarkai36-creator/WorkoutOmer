@@ -114,7 +114,8 @@ if (RP && P) {
   if (iv) { minGoal = Math.round(iv.min); km = iv.km; }
   if (!km) km = typical;
   why.push(`10K plan · ${phase.name} phase (until ${phase.until}) · goal ${RP.goal}.`);
-  if (moved) why.push(`Planned for ${new Date(moved.date + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" })} (${moved.note}).`);
+  if (moved && !moved.date) why.push(moved.note[0].toUpperCase() + moved.note.slice(1) + ".");
+  else if (moved) why.push(`Planned for ${new Date(moved.date + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" })} (${moved.note}).`);
   else why.push(recSec && recSec !== g.day ? `Next lift is ${recSec} (no run); this run is for your ${g.day} day.` : `Scheduled with your ${g.day} day.`);
 } else {
   type = "Easy run"; km = typical * 1.05; p = pace + 0.4; lo = p - 0.15; hi = p + 0.25;

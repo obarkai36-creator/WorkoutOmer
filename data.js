@@ -272,7 +272,8 @@ const EXERCISE_LIBRARY = {
  * Pull (legs fresh), long run on the Cardio day; Legs day has no run. Every
  * 4th week is lighter (recovery). */
 const RUN_PLAN = {
-  next: { kind: "quality", date: "2026-12-29", since: "2026-12-27", note: "together with the Push session", day: "Push" }, // per user: replaces the run on `day` (site + runner app) until any run is logged after `since`
+  next: { kind: "long", since: "2026-12-28", note: "no run on 29 Dec, tight calves; start only once they feel loose", day: "Cardio" }, // forces the next run (site day + runner app) until any run is logged after `since`; optional `date`
+  skip: { day: "Push", date: "2026-12-29" }, // per user 2026-12-29: Push without a run (tight calves)
   goal: "10K in 60-65 min (~6:00-6:30/km) by end of Feb 2027",
   start: "2026-11-28",
   // First session of each run type = baseline test (shown until one is logged).

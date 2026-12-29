@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-28T14:58:57.963Z",
+  "generatedAt": "2026-12-29T05:24:35.589Z",
   "nextRun": {
-    "type": "Quality run",
-    "kind": "quality",
-    "planText": "Intervals: 5 × 3 min at ~6:00/km, 2 min easy jog between",
-    "goalText": "5 × 3 min @ 6:00/km · 33 min in total (~5 km)",
-    "durationGoalMin": 33,
-    "distanceKm": 5,
-    "targetPaceMinKm": 6,
+    "type": "Long run",
+    "kind": "long",
+    "planText": "Long run 6.5 km at 6:45-7:00/km (6 km done 12-25; +0.5 km/week up to 7.5 km)",
+    "goalText": "6.5 km @ 6:53/km",
+    "durationGoalMin": null,
+    "distanceKm": 6.5,
+    "targetPaceMinKm": 6.88,
     "paceRange": [
-      5.9,
-      6.1
+      6.75,
+      7
     ],
-    "targetPace": "6:00/km",
-    "paceRangeText": "5:54–6:06/km",
+    "targetPace": "6:53/km",
+    "paceRangeText": "6:45–7:00/km",
     "hrCap": 148,
     "notBefore": null,
     "why": [
       "10K plan · Build phase (until 2027-01-18) · goal 10K in 60-65 min (~6:00-6:30/km) by end of Feb 2027.",
-      "Planned for Tuesday 29 Dec (together with the Push session).",
-      "2 runs in the last 7 days (weekly aerobic target 3); last run 6 km @ 6:30/km on 2026-12-25."
+      "No run on 29 Dec, tight calves; start only once they feel loose.",
+      "1 runs in the last 7 days (weekly aerobic target 3); last run 6 km @ 6:30/km on 2026-12-25."
     ],
     "liftingNext": "Push"
   },
@@ -54,10 +54,10 @@
   "stats": {
     "typicalRunKm": 5,
     "medianPace": "6:38/km",
-    "daysSinceLastRun": 3,
-    "runsThisWeek": 2,
+    "daysSinceLastRun": 4,
+    "runsThisWeek": 1,
     "weeklyTarget": 3,
-    "km7": 12,
+    "km7": 8.6,
     "km28": 43.4,
     "longest": 13.35
   },

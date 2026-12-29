@@ -864,7 +864,10 @@ function programRecommendation(data, workouts, sectionFat, now, bal, trends) {
   // until any run is logged after `since`.
   const moved = RP && RP.next && RP.next.day === pick.section &&
     !workouts.some((w) => String(w.datetime).slice(0, 10) > RP.next.since && w.exercises.some((x) => /\bRun$/.test(x.name)));
-  const runKind = moved ? RP.next.kind : day.run;
+  // RUN_PLAN.skip = { day, date }: that day's session has no run on that (Israel) date.
+  const skipRun = RP && RP.skip && RP.skip.day === pick.section &&
+    RP.skip.date === new Date(now).toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
+  const runKind = skipRun ? null : moved ? RP.next.kind : day.run;
   if (RP && runKind) {
     const today = new Date(now).toISOString().slice(0, 10);
     const phase = RP.phases.find((p) => today <= p.until) || RP.phases[RP.phases.length - 1];
