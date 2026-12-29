@@ -24,6 +24,73 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "09:20",
+      "name": "Danone PRO yogurt",
+      "category": "food",
+      "qty": "1 cup",
+      "kcal": 112,
+      "protein_g": 20,
+      "carbs_g": 6,
+      "fat_g": 0.5,
+      "fiber_g": 0
+    },
+    {
+      "time": "11:30",
+      "name": "Lunch — Cheese pashtida with spinach + whole-spelt pasta (recipe library)",
+      "category": "food",
+      "qty": "100 g",
+      "kcal": 82.2,
+      "protein_g": 6.89,
+      "carbs_g": 6.28,
+      "fat_g": 3.39,
+      "fiber_g": 0.78,
+      "note": "'pasta pie' read as cheese_pashtida_spinach_pasta_logged, same rate as 2026-11-10."
+    },
+    {
+      "time": "11:30",
+      "name": "Lunch — Angel PRO Pita",
+      "category": "food",
+      "qty": "2 units (125 g)",
+      "kcal": 251.2,
+      "protein_g": 25.8,
+      "carbs_g": 28.4,
+      "fat_g": 2.4,
+      "fiber_g": 7.4
+    },
+    {
+      "time": "11:30",
+      "name": "Lunch — Simfonia cheese spread",
+      "category": "food",
+      "qty": "30 g",
+      "kcal": 32.4,
+      "protein_g": 2.94,
+      "carbs_g": 1.38,
+      "fat_g": 1.5,
+      "fiber_g": 0
+    },
+    {
+      "time": "11:30",
+      "name": "Lunch — Yellow cheese 9%",
+      "category": "food",
+      "qty": "4 slices",
+      "kcal": 200,
+      "protein_g": 30,
+      "carbs_g": 0,
+      "fat_g": 9,
+      "fiber_g": 0
+    },
+    {
+      "time": "11:50",
+      "name": "Double espresso",
+      "category": "drink",
+      "qty": "2 shots",
+      "kcal": 5,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ],
   "sleep": {
@@ -34,20 +101,22 @@
     "notes": "8h15m (night of 2026-12-28) — within the 7-9h target band."
   },
   "workout_today": false,
-  "caffeine_shots": 2,
+  "caffeine_shots": 4,
   "micros_sperm_priority": {
-    "zinc_mg": 2.8,
-    "selenium_mcg": 0,
-    "folate_mcg_dfe": 100,
+    "zinc_mg": 9.6,
+    "selenium_mcg": 40,
+    "folate_mcg_dfe": 180,
     "omega3_epa_dha_mg": 0,
     "vitamin_c_mg": 0,
     "vitamin_d_iu": 0,
-    "vitamin_e_mg": 0,
+    "vitamin_e_mg": 0.7,
     "lycopene_mg": 0
   },
   "steps": null,
   "status_note": "In progress. Slept 8h15m. Weigh-in 81.3 kg (07:15). Tight calves: Push only, no run.",
-  "assumptions": [],
+  "assumptions": [
+    "Food micros are generic estimates."
+  ],
   "planned_workout": {
     "section": "This week",
     "note": "No run today, calves are tight. Tennis on Wednesday is projected and depends on how they feel.",
