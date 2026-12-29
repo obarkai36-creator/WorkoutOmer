@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
   "day_number": 185,
-  "in_progress": true,
+  "in_progress": false,
   "items": [
     {
       "time": "07:30",
@@ -197,6 +197,17 @@
       "fiber_g": 7,
       "time_approx": true,
       "note": "~40 kcal/100 g estimated: water base, a little sweet cream across the whole pot; ~300 g per bowl assumed."
+    },
+    {
+      "time": "20:45",
+      "name": "Omega-3 fish oil (EPA/DHA)",
+      "qty": "1 serving",
+      "category": "supplement",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ],
   "sleep": {
@@ -212,14 +223,14 @@
     "zinc_mg": 34.6,
     "selenium_mcg": 195,
     "folate_mcg_dfe": 300,
-    "omega3_epa_dha_mg": 0,
+    "omega3_epa_dha_mg": 1000,
     "vitamin_c_mg": 1067,
     "vitamin_d_iu": 2000,
     "vitamin_e_mg": 139.0,
     "lycopene_mg": 25
   },
-  "steps": null,
-  "status_note": "In progress. Slept 8h15m. Weigh-in 81.3 kg (07:15). Tight calves: no run. Push done (14:30), 8 PRs.",
+  "steps": 3000,
+  "status_note": "Closed. Slept 8h15m. Weigh-in 81.3 kg (07:15). Tight calves: no run. Push done (14:30), 8 PRs.",
   "assumptions": [
     "Food micros are generic estimates.",
     "Schnitzel portion estimated from the photo, patties ~130 g per user; soup bowls ~300 g each; time placeholder 19:00."
