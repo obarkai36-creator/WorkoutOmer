@@ -448,18 +448,18 @@ const SNAPSHOT = [
   { name: "Back Extension (45°)", section: "Legs", latest: { sets: 4, reps: 8, weight: 80.45, text: "BW × 4×8 (first logged)" }, best: { sets: 4, reps: 8, weight: 80.45, text: "BW × 4×8" } },
   { name: "Side Plank", section: "Core", iso: true, latest: { sets: 2, seconds: 30, weight: 81.7, text: "BW × 2×30s each side (ties best)" }, best: { sets: 2, seconds: 30, weight: 80.25, text: "BW × 2×30s each side" } },
   { name: "Hanging Knee Raise", section: "Core", latest: { sets: 4, reps: 9, weight: 80.25, text: "BW × 4×9 (new PR)" }, best: { sets: 4, reps: 9, weight: 80.25, text: "BW × 4×9" } },
-  { name: "Standing Cable Chest Press", section: "Chest", latest: { sets: 4, reps: 9, weight: 36, text: "18kg each side × 4×9 (new PR)" }, best: { sets: 4, reps: 9, weight: 36, text: "18kg each side × 4×9 (new PR)" } },
-  { name: "Low-to-High Cable Press", section: "Chest", latest: { sets: 4, reps: 9, weight: 28, text: "14kg each side × 4×9 (new PR)" }, best: { sets: 4, reps: 9, weight: 28, text: "14kg each side × 4×9 (new PR)" } },
-  { name: "Mid Cable Fly", section: "Chest", latest: { sets: 4, reps: 10, weight: 36, text: "18kg each side × 4×10 (new PR)" }, best: { sets: 4, reps: 10, weight: 36, text: "18kg each side × 4×10 (new PR)" } },
-  { name: "Cable Shoulder Press", section: "Shoulders", latest: { sets: 2, reps: 10, weight: 36, text: "18kg each side × 2×10 (new PR; after 2×8 at 14kg each side)" }, best: { sets: 2, reps: 10, weight: 36, text: "18kg each side × 2×10 (new PR; after 2×8 at 14kg each side)" } },
-  { name: "Cable Lateral Raise", section: "Shoulders", latest: { sets: 4, reps: 6, weight: 14, text: "14kg each arm × 4×6 (new PR, heavier)" }, best: { sets: 4, reps: 6, weight: 14, text: "14kg each arm × 4×6 (new PR, heavier)" } },
-  { name: "Overhead Cable Triceps Extension", section: "Arms", latest: { sets: 3, reps: 10, weight: 18, text: "18kg × 3×10 (new PR; after 1×10 at 14kg)" }, best: { sets: 3, reps: 10, weight: 18, text: "18kg × 3×10 (new PR; after 1×10 at 14kg)" } },
+  { name: "Standing Cable Chest Press", section: "Chest", latest: { sets: 4, reps: 10, weight: 36, text: "18kg each side × 4×10 (new PR)" }, best: { sets: 4, reps: 10, weight: 36, text: "18kg each side × 4×10" } },
+  { name: "Low-to-High Cable Press", section: "Chest", latest: { sets: 4, reps: 10, weight: 28, text: "14kg each side × 4×10 (new PR)" }, best: { sets: 4, reps: 10, weight: 28, text: "14kg each side × 4×10" } },
+  { name: "Mid Cable Fly", section: "Chest", latest: { sets: 4, reps: 11, weight: 36, text: "18kg each side × 4×11 (new PR)" }, best: { sets: 4, reps: 11, weight: 36, text: "18kg each side × 4×11" } },
+  { name: "Cable Shoulder Press", section: "Shoulders", latest: { sets: 3, reps: 11, weight: 36, text: "18kg each side × 3×11 (new PR)" }, best: { sets: 3, reps: 11, weight: 36, text: "18kg each side × 3×11" } },
+  { name: "Cable Lateral Raise", section: "Shoulders", latest: { sets: 4, reps: 7, weight: 14, text: "14kg each arm × 4×7 (new PR)" }, best: { sets: 4, reps: 7, weight: 14, text: "14kg each arm × 4×7" } },
+  { name: "Overhead Cable Triceps Extension", section: "Arms", latest: { sets: 3, reps: 11, weight: 18, text: "18kg × 3×11 (new PR)" }, best: { sets: 3, reps: 11, weight: 18, text: "18kg × 3×11" } },
   { name: "Cable Front Raise", section: "Shoulders", latest: { sets: 4, reps: 8, weight: 18, text: "18kg × 4×8 (ties best)" }, best: { sets: 4, reps: 8, weight: 18, text: "18kg × 4×8 (ties best)" } },
   { name: "Machine Incline Press", section: "Chest", latest: { sets: 4, reps: 10, weight: 55, text: "55kg × 4×10 (first logged, hotel)" }, best: { sets: 4, reps: 10, weight: 55, text: "55kg × 4×10" } },
   { name: "Machine Shoulder Press", section: "Shoulders", latest: { sets: 3, reps: 6, weight: 56, text: "56kg × 3×6 (first logged, hotel)" }, best: { sets: 3, reps: 6, weight: 56, text: "56kg × 3×6" } },
   { name: "V-Bar Triceps Pushdown", section: "Arms", latest: { sets: 4, reps: 8, weight: 58.5, text: "58.5kg × 4×8 (first logged, V-bar)" }, best: { sets: 4, reps: 8, weight: 58.5, text: "58.5kg × 4×8 (first logged, V-bar)" } },
-  { name: "Cable Bar Pushdown", section: "Arms", latest: { sets: 4, reps: 10, weight: 27, text: "27kg × 4×10 (home stack, first kg log)" }, best: { sets: 4, reps: 10, weight: 27, text: "27kg × 4×10 (home stack)" } },
-  { name: "VKR to Sides", section: "Core", latest: { sets: 4, reps: 8, weight: 81.2, text: "BW × 4×8" }, best: { sets: 4, reps: 8, weight: 81.2, text: "BW × 4×8" } },
+  { name: "Cable Bar Pushdown", section: "Arms", latest: { sets: 4, reps: 11, weight: 38.3, text: "38.3kg × 4×11 (new PR)" }, best: { sets: 4, reps: 11, weight: 38.3, text: "38.3kg × 4×11" } },
+  { name: "VKR to Sides", section: "Core", latest: { sets: 4, reps: 9, weight: 81.3, text: "BW × 4×9 (new PR)" }, best: { sets: 4, reps: 9, weight: 81.3, text: "BW × 4×9" } },
 ];
 
 /* ---- WORKOUTS — dated sessions (newest first) ------------------------------
@@ -472,6 +472,21 @@ const SNAPSHOT = [
  * log real timestamps. Today's session time is set to this morning.
  */
 const WORKOUTS = [
+  // 29 Dec — Push (cables)
+  {
+    datetime: "2026-12-29T14:30", note: "Push day (14:30), cable session, no run (tight calves). New PRs on all 8 exercises. Cable Bar Pushdown 38.3kg is far above the 27kg best, which was on the home stack; stacks may not be comparable.",
+    exercises: [
+      { name: "Low-to-High Cable Press", sets: [ { reps: 10, weight: 28 }, { reps: 10, weight: 28 }, { reps: 10, weight: 28 }, { reps: 10, weight: 28 } ] },
+      { name: "Standing Cable Chest Press", sets: [ { reps: 10, weight: 36 }, { reps: 10, weight: 36 }, { reps: 10, weight: 36 }, { reps: 10, weight: 36 } ] },
+      { name: "Mid Cable Fly", sets: [ { reps: 11, weight: 36 }, { reps: 11, weight: 36 }, { reps: 11, weight: 36 }, { reps: 11, weight: 36 } ] },
+      { name: "Cable Shoulder Press", sets: [ { reps: 11, weight: 36 }, { reps: 11, weight: 36 }, { reps: 11, weight: 36 } ] },
+      { name: "Cable Lateral Raise", sets: [ { reps: 7, weight: 14 }, { reps: 7, weight: 14 }, { reps: 7, weight: 14 }, { reps: 7, weight: 14 } ] },
+      { name: "Overhead Cable Triceps Extension", sets: [ { reps: 11, weight: 18 }, { reps: 11, weight: 18 }, { reps: 11, weight: 18 } ] },
+      { name: "Cable Bar Pushdown", sets: [ { reps: 11, weight: 38.3 }, { reps: 11, weight: 38.3 }, { reps: 11, weight: 38.3 }, { reps: 11, weight: 38.3 } ] },
+      { name: "VKR to Sides", sets: [ { reps: 9 }, { reps: 9 }, { reps: 9 }, { reps: 9 } ] },
+    ],
+  },
+
   // 27 Dec — Pull (evening)
   {
     datetime: "2026-12-27T21:00", note: "Pull. PRs: Cable Face Pull, Low Pulley Biceps Curl, Forearm Twists, Cable External Rotation, Dead Hang (single 45s). Quality run moved to Tue 29 Dec.",

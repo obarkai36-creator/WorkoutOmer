@@ -2,16 +2,16 @@
   "_note": "Training sessions (manually mirrored from ../data.js) + a live report_snapshot computed by sync_training_snapshot.mjs from ../data.js + ../engine.js — run that script after editing data.js so this stays correlated with the workout dashboard.",
   "report_snapshot": {
     "report_date": "2026-12-29",
-    "latest_session": "Pull. PRs: Cable Face Pull, Low Pulley Biceps Curl, Forearm Twists, Cable External Rotation, Dead Hang (single 45s). Quality run moved to Tue 29 Dec.",
-    "sessions_logged": 120,
-    "sessions_per_week": 4.5,
+    "latest_session": "Push day (14:30), cable session, no run (tight calves). New PRs on all 8 exercises. Cable Bar Pushdown 38.3kg is far above the 27kg best, which was on the home stack; stacks may not be comparable.",
+    "sessions_logged": 121,
+    "sessions_per_week": 4.8,
     "typical_time": "afternoon",
     "aerobic_28d_km": 43.4,
     "aerobic_sessions_28d": 10,
     "avg_pace": "9:53/km",
     "avg_hr": 142,
-    "acwr": 0.81,
-    "recommended_next": "Push day",
+    "acwr": 1.16,
+    "recommended_next": "Cardio day",
     "alerts": [
       "Nothing acutely concerning. The notes below are housekeeping, not warnings."
     ],
@@ -914,6 +914,14 @@
       "duration_min": 60,
       "intensity": "moderate",
       "notes": "Pull (21:00): PRs on Cable Face Pull, Low Pulley Biceps Curl, Forearm Twists, Cable External Rotation, Dead Hang (single 45s). Quality run moved to Tue 29 Dec. Duration estimated.",
+      "_source": "manual log"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "Strength — Push (PPL)",
+      "duration_min": 60,
+      "intensity": "moderate",
+      "notes": "Push (14:30, cable session): new PRs on all 8 exercises. No run, tight calves. Duration estimated.",
       "_source": "manual log"
     }
   ]
