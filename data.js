@@ -235,6 +235,7 @@ const EXERCISE_LIBRARY = {
   "Treadmill Run":          { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.3, calves: 0.3 } },
   "Outdoor Walk":           { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.2, calves: 0.2 } },
   "Stationary Bike":        { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.4 } },
+  "Tennis":                 { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.4, calves: 0.4, forearms: 0.2, core: 0.2 } }, // added 2026-12-30; no distance
 };
 
 /* ---- PROGRAM — Push / Pull / Legs + Cardio (adopted 2026-11-12) -----------
@@ -472,6 +473,14 @@ const SNAPSHOT = [
  * log real timestamps. Today's session time is set to this morning.
  */
 const WORKOUTS = [
+  // 30 Dec — Tennis
+  {
+    datetime: "2026-12-30T18:00", note: "Tennis, 1 hour (18:00-19:00). Effort not given; ~590 kcal gross (net ~510; 7.3 MET general tennis, 81.3 kg), rough estimate.",
+    exercises: [
+      { name: "Tennis", durationMin: 60 },
+    ],
+  },
+
   // 29 Dec — Push (cables)
   {
     datetime: "2026-12-29T14:30", note: "Push day (14:30), cable session, no run (tight calves). New PRs on all 8 exercises. Cable Bar Pushdown 38.3kg is far above the 27kg best, which was on the home stack; stacks may not be comparable.",

@@ -185,6 +185,66 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Angel PRO Pita",
+      "category": "food",
+      "qty": "2 units (125 g)",
+      "kcal": 251.2,
+      "protein_g": 25.8,
+      "carbs_g": 28.4,
+      "fat_g": 2.4,
+      "fiber_g": 7.4,
+      "time_approx": true
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Cottage cheese",
+      "category": "food",
+      "qty": "250 g",
+      "kcal": 245,
+      "protein_g": 27.5,
+      "carbs_g": 8.5,
+      "fat_g": 10.75,
+      "fiber_g": 0,
+      "time_approx": true
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Yellow cheese 9%",
+      "category": "food",
+      "qty": "2 slices",
+      "kcal": 100,
+      "protein_g": 15,
+      "carbs_g": 0,
+      "fat_g": 4.5,
+      "fiber_g": 0,
+      "time_approx": true
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Red onion",
+      "category": "food",
+      "qty": "0.5 (~55 g)",
+      "kcal": 22,
+      "protein_g": 0.6,
+      "carbs_g": 5.1,
+      "fat_g": 0.05,
+      "fiber_g": 0.9,
+      "time_approx": true
+    },
+    {
+      "time": "19:30",
+      "name": "Dinner — Cherry tomatoes",
+      "category": "food",
+      "qty": "5 pieces",
+      "kcal": 13.25,
+      "protein_g": 0.69,
+      "carbs_g": 2.94,
+      "fat_g": 0.15,
+      "fiber_g": 0.9,
+      "time_approx": true
     }
   ],
   "sleep": {
@@ -194,33 +254,36 @@
     "quality": null,
     "notes": "5h45m (night of 2026-12-29) — below the 7-9h target band."
   },
-  "workout_today": false,
+  "workout_today": true,
   "caffeine_shots": 5,
   "micros_sperm_priority": {
-    "zinc_mg": 16.5,
-    "selenium_mcg": 78,
-    "folate_mcg_dfe": 268,
+    "zinc_mg": 22.0,
+    "selenium_mcg": 130,
+    "folate_mcg_dfe": 343,
     "omega3_epa_dha_mg": 1000,
-    "vitamin_c_mg": 111,
+    "vitamin_c_mg": 124,
     "vitamin_d_iu": 0,
-    "vitamin_e_mg": 5.4,
-    "lycopene_mg": 34.5
+    "vitamin_e_mg": 6.4,
+    "lycopene_mg": 36.7
   },
   "steps": null,
-  "status_note": "In progress. Slept 5h45m.",
+  "status_note": "In progress. Slept 5h45m. Tennis 1 h (18:00).",
   "assumptions": [
-    "Lunch: bolognese weight estimated from the photo; ptitim 130 g cooked; time placeholder 12:00; micros estimated."
+    "Lunch: bolognese weight estimated from the photo; ptitim 130 g cooked; time placeholder 12:00; micros estimated.",
+    "Dinner time placeholder 19:30 (after tennis); micros estimated."
   ],
   "planned_workout": {
-    "section": "This week",
-    "note": "Tennis on Wednesday is projected and depends on how the calves feel.",
+    "section": "Tennis",
+    "note": "",
     "exercises": [
       {
-        "name": "Wed 30 Dec — Tennis",
+        "name": "Tennis",
         "last": "",
         "target": "Projected",
-        "reasoning": "Counts as a cardio load, log it once played."
+        "done": "1 hour, 18:00-19:00",
+        "reasoning": ""
       }
-    ]
+    ],
+    "completed": true
   }
 }
