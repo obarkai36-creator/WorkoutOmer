@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
   "day_number": 186,
-  "in_progress": true,
+  "in_progress": false,
   "items": [
     {
       "time": "05:30",
@@ -245,6 +245,28 @@
       "fat_g": 0.15,
       "fiber_g": 0.9,
       "time_approx": true
+    },
+    {
+      "time": "21:00",
+      "name": "Creatine monohydrate",
+      "qty": "5 g",
+      "category": "supplement",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    },
+    {
+      "time": "21:00",
+      "name": "Advance Physician Formulas Vitamin C+D3+E+Zinc+Selenium",
+      "category": "supplement",
+      "qty": "2 capsules",
+      "kcal": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
     }
   ],
   "sleep": {
@@ -257,20 +279,21 @@
   "workout_today": true,
   "caffeine_shots": 5,
   "micros_sperm_priority": {
-    "zinc_mg": 22.0,
-    "selenium_mcg": 130,
+    "zinc_mg": 42.0,
+    "selenium_mcg": 230,
     "folate_mcg_dfe": 343,
     "omega3_epa_dha_mg": 1000,
-    "vitamin_c_mg": 124,
-    "vitamin_d_iu": 0,
-    "vitamin_e_mg": 6.4,
+    "vitamin_c_mg": 1124,
+    "vitamin_d_iu": 2000,
+    "vitamin_e_mg": 140.4,
     "lycopene_mg": 36.7
   },
-  "steps": null,
-  "status_note": "In progress. Slept 5h45m. Tennis 1 h (18:00).",
+  "steps": 6000,
+  "status_note": "Closed. Slept 5h45m. Tennis 1 h (18:00). Steps exclude the tennis hour.",
   "assumptions": [
     "Lunch: bolognese weight estimated from the photo; ptitim 130 g cooked; time placeholder 12:00; micros estimated.",
-    "Dinner time placeholder 19:30 (after tennis); micros estimated."
+    "Dinner time placeholder 19:30 (after tennis); micros estimated.",
+    "Steps (6,000) exclude tennis, per user."
   ],
   "planned_workout": {
     "section": "Tennis",
