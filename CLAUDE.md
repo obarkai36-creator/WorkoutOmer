@@ -58,10 +58,9 @@
   `PROGRAM.queue` {since, order:[...]} forces an ORDER of upcoming sessions
   (walks don't count as Cardio; only runs). Set 2026-12-27: Pull → Push →
   Cardio → Legs (Legs skipped 12-27, per user; cycle restarted at Pull).
-- Week of 12-27 (per user): Tue 12-29 Push WITHOUT a run (tight calves; intervals dropped, back with the
-  next Pull), Wed 12-30 tennis (projected). `RUN_PLAN.next` {kind, since, note, day, date?} forces the next run
-  (site day + runner app) until a run is logged after `since`; `RUN_PLAN.skip` {day, date} = no run that date.
-  Copy `planned_workout` into new day files until Wed.
+- Tight calves since 12-29 (per user): Push done without a run, intervals dropped until the next Pull; tennis 1 h
+  on 12-30. `RUN_PLAN.next` {kind, since, note, day, date?} forces the next run (site day + runner app) until a run
+  is logged after `since`; `RUN_PLAN.skip` {day, date} = no run that date. Tennis = aerobic library exercise, `durationMin` only.
 - 10K goal: 60-65 min by end of Feb 2027. `RUN_PLAN` in data.js (Base→12-21,
   Build→01-18, Specific→02-15, Taper→02-28); Push = easy run after lifting,
   Pull = quality run, Cardio = long run, Legs none. Baselines: quality 2 km
