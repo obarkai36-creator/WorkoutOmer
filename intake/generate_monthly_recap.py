@@ -234,13 +234,22 @@ def aggregate_month(ym, profile, sperm_model, all_days, weight_entries, sleep_en
     sperm_best = sperm_in[sperm_overalls.index(max(sperm_overalls))] if sperm_overalls else None
     sperm_worst = sperm_in[sperm_overalls.index(min(sperm_overalls))] if sperm_overalls else None
 
-    new_pr_pat = re.compile(r"\bnew\s+prs?\b", re.IGNORECASE)
-    prs = [w for w in workout_entries if in_range(w["date"], start, end) and new_pr_pat.search(w.get("notes") or "")]
-    # Count individual PRs, not PR sessions: prefer the note's "N new PRs" tally,
-    # else count each "(new PR" mention.
+    # Individual PRs per session note. Handles every phrasing in use: "7 new PRs",
+    # "2 PRs (A, B)", "new PRs on all 8 exercises", "PRs: A, B, C" / "PRs on A, B",
+    # and one "(new PR" per lift.
     def _pr_n(note):
-        m = re.findall(r"(\d+)\s+new\s+prs?\b", note, re.IGNORECASE)
-        return int(m[-1]) if m else max(1, len(re.findall(r"\(new pr", note, re.IGNORECASE)))
+        m = re.findall(r"(\d+)\s+(?:new\s+)?prs?\b", note, re.IGNORECASE)
+        if m:
+            return int(m[-1])
+        m = re.search(r"\bprs\s+on\s+all\s+(\d+)", note, re.IGNORECASE)
+        if m:
+            return int(m.group(1))
+        m = re.search(r"\bPRs(?:\s+on|:)\s+([^.;]+)", note)
+        if m:
+            return len(re.split(r",\s*(?![^(]*\))", m.group(1)))
+        n = len(re.findall(r"\(new pr", note, re.IGNORECASE))
+        return n or (1 if re.search(r"\bnew\s+prs?\b", note, re.IGNORECASE) else 0)
+    prs = [w for w in workout_entries if in_range(w["date"], start, end) and _pr_n(w.get("notes") or "")]
     pr_count = sum(_pr_n(w.get("notes") or "") for w in prs)
 
     training = run_training_stats(ym)
