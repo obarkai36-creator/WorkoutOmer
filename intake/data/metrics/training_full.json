@@ -1,5 +1,5 @@
 {
-  "now": 1798715235615,
+  "now": 1798721088471,
   "workouts": [
     {
       "datetime": "2026-12-30T18:00",
@@ -14187,7 +14187,7 @@
       "key": "chest",
       "label": "Chest",
       "section": "Chest",
-      "pct": 28,
+      "pct": 27,
       "readyInHours": 0,
       "ready": true
     },
@@ -14195,7 +14195,7 @@
       "key": "back",
       "label": "Back",
       "section": "Back",
-      "pct": 10,
+      "pct": 9,
       "readyInHours": 0,
       "ready": true
     },
@@ -14203,7 +14203,7 @@
       "key": "shoulders",
       "label": "Shoulders",
       "section": "Shoulders",
-      "pct": 15,
+      "pct": 14,
       "readyInHours": 0,
       "ready": true
     },
@@ -14219,7 +14219,7 @@
       "key": "triceps",
       "label": "Triceps",
       "section": "Arms",
-      "pct": 19,
+      "pct": 18,
       "readyInHours": 0,
       "ready": true
     },
@@ -14283,22 +14283,22 @@
       "key": "cardio",
       "label": "Cardio",
       "section": "Cardio",
-      "pct": 40,
-      "readyInHours": 8.5,
+      "pct": 38,
+      "readyInHours": 6.9,
       "ready": false
     }
   },
   "sections": {
     "Chest": {
       "section": "Chest",
-      "pct": 28,
+      "pct": 27,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "chest",
           "label": "Chest",
           "section": "Chest",
-          "pct": 28,
+          "pct": 27,
           "readyInHours": 0,
           "ready": true
         }
@@ -14306,14 +14306,14 @@
     },
     "Back": {
       "section": "Back",
-      "pct": 10,
+      "pct": 9,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "back",
           "label": "Back",
           "section": "Back",
-          "pct": 10,
+          "pct": 9,
           "readyInHours": 0,
           "ready": true
         }
@@ -14321,14 +14321,14 @@
     },
     "Shoulders": {
       "section": "Shoulders",
-      "pct": 15,
+      "pct": 14,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
-          "pct": 15,
+          "pct": 14,
           "readyInHours": 0,
           "ready": true
         }
@@ -14343,7 +14343,7 @@
           "key": "triceps",
           "label": "Triceps",
           "section": "Arms",
-          "pct": 19,
+          "pct": 18,
           "readyInHours": 0,
           "ready": true
         },
@@ -14429,15 +14429,15 @@
     },
     "Cardio": {
       "section": "Cardio",
-      "pct": 40,
-      "readyInHours": 8.5,
+      "pct": 38,
+      "readyInHours": 6.9,
       "muscles": [
         {
           "key": "cardio",
           "label": "Cardio",
           "section": "Cardio",
-          "pct": 40,
-          "readyInHours": 8.5,
+          "pct": 38,
+          "readyInHours": 6.9,
           "ready": false
         }
       ]
@@ -16303,9 +16303,9 @@
     "fatigue": 0,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2026-12-31T11:07:15.615Z",
+    "readyAt": "2026-12-31T12:44:48.471Z",
     "neverLogged": false,
-    "daysSince": 0.7,
+    "daysSince": 0.8,
     "suggestedExercises": [
       {
         "name": "Outdoor Run",
@@ -16348,17 +16348,17 @@
         "section": "Legs",
         "fatigue": 1,
         "readyInHours": 0,
-        "daysSince": 19.1
+        "daysSince": 19.2
       },
       {
         "section": "Pull",
-        "fatigue": 10,
+        "fatigue": 9,
         "readyInHours": 0,
-        "daysSince": 3.6
+        "daysSince": 3.7
       },
       {
         "section": "Push",
-        "fatigue": 28,
+        "fatigue": 27,
         "readyInHours": 0,
         "daysSince": 1.9
       },
@@ -16366,7 +16366,7 @@
         "section": "Cardio",
         "fatigue": 0,
         "readyInHours": 0,
-        "daysSince": 0.7
+        "daysSince": 0.8
       }
     ],
     "suggestedCount": 2,
@@ -16374,7 +16374,7 @@
     "typicalSessionSize": 1,
     "aerobicLast7": 3,
     "aerobicTarget": 3,
-    "daysSinceAerobic": 0.7
+    "daysSinceAerobic": 0.8
   },
   "alerts": [
     {
@@ -16403,7 +16403,7 @@
       25,
       29
     ],
-    "daysSinceLast": 0.7,
+    "daysSinceLast": 0.8,
     "total": 122
   },
   "relstrength": {
@@ -16470,7 +16470,7 @@
       "Z5": 0
     },
     "maxHr": 190,
-    "daysSinceLast": 0.7,
+    "daysSinceLast": 0.8,
     "recent": [
       {
         "t": 1798653600000,
