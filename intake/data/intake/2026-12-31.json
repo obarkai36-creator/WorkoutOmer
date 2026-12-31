@@ -46,6 +46,70 @@
       "carbs_g": 11.75,
       "fat_g": 0.6,
       "fiber_g": 3.6
+    },
+    {
+      "time": "12:45",
+      "name": "Lunch — salad: vegetables (cucumber, red onion, cherry tomatoes, white + red cabbage)",
+      "category": "food",
+      "qty": "~350 g (assumed)",
+      "kcal": 79,
+      "protein_g": 3.6,
+      "carbs_g": 18.2,
+      "fat_g": 0.5,
+      "fiber_g": 5,
+      "time_approx": true,
+      "note": "Same order as 2026-12-24, same breakdown. same breakdown as 2026-11-15. Credits ~4.5mg lycopene, ~75mg vitamin C, ~70mcg folate."
+    },
+    {
+      "time": "12:45",
+      "name": "Lunch — salad: roasted sweet potato + roasted cauliflower",
+      "category": "food",
+      "qty": "~80 g each (assumed)",
+      "kcal": 130,
+      "protein_g": 3.2,
+      "carbs_g": 24,
+      "fat_g": 4,
+      "fiber_g": 5,
+      "time_approx": true,
+      "note": "~4 g roasting oil assumed. Credits ~20mg vitamin C, ~20mcg folate."
+    },
+    {
+      "time": "12:45",
+      "name": "Lunch — salad: croutons",
+      "category": "food",
+      "qty": "~20 g (assumed)",
+      "kcal": 82,
+      "protein_g": 2.4,
+      "carbs_g": 14,
+      "fat_g": 2,
+      "fiber_g": 1,
+      "time_approx": true
+    },
+    {
+      "time": "12:45",
+      "name": "Lunch — salad: chicken breast",
+      "category": "food",
+      "qty": "2 portions (~200 g)",
+      "kcal": 330,
+      "protein_g": 62,
+      "carbs_g": 0,
+      "fat_g": 7.2,
+      "fiber_g": 0,
+      "time_approx": true,
+      "note": "Credits ~55mcg selenium, ~2mg zinc."
+    },
+    {
+      "time": "12:45",
+      "name": "Lunch — salad: pesto",
+      "category": "food",
+      "qty": "2 portions (~60 g)",
+      "kcal": 290,
+      "protein_g": 3,
+      "carbs_g": 3.6,
+      "fat_g": 30,
+      "fiber_g": 1,
+      "time_approx": true,
+      "note": "~30 g per portion (2026-11-15), all assumed eaten. Credits ~4mg vitamin E."
     }
   ],
   "sleep": {
@@ -58,16 +122,18 @@
   "workout_today": false,
   "caffeine_shots": 2,
   "micros_sperm_priority": {
-    "zinc_mg": 5.9,
-    "selenium_mcg": 11,
-    "folate_mcg_dfe": 150,
+    "zinc_mg": 9.1,
+    "selenium_mcg": 68,
+    "folate_mcg_dfe": 245,
     "omega3_epa_dha_mg": 0,
-    "vitamin_c_mg": 36,
+    "vitamin_c_mg": 131,
     "vitamin_d_iu": 0,
-    "vitamin_e_mg": 1.6,
-    "lycopene_mg": 8.7
+    "vitamin_e_mg": 6.6,
+    "lycopene_mg": 13.2
   },
   "steps": null,
   "status_note": "In progress. Slept 7h55m.",
-  "assumptions": []
+  "assumptions": [
+    "Lunch: portions assumed as on 2026-12-24, both pesto portions counted; time placeholder 12:45."
+  ]
 }
