@@ -56,8 +56,8 @@
   engine.js `programRecommendation()`). `PROGRAM.schedule`
   {"YYYY-MM-DD": day} forces a day (skipped once that day is logged).
   `PROGRAM.queue` {since, order:[...]} forces an ORDER of upcoming sessions
-  (walks don't count as Cardio; only runs). Set 2026-12-27: Pull → Push →
-  Cardio → Legs (Legs skipped 12-27, per user; cycle restarted at Pull).
+  (walks don't count as Cardio; only runs). Set 2026-12-31 (per user): Pull
+  (likely Fri 01-01) → Cardio (long run, Sat 01-02) → Legs.
 - Tight calves since 12-29 (per user): Push done without a run, intervals dropped until the next Pull; tennis 1 h
   on 12-30. `RUN_PLAN.next` {kind, since, note, day, date?} forces the next run (site day + runner app) until a run
   is logged after `since`; `RUN_PLAN.skip` {day, date} = no run that date. Tennis = aerobic library exercise, `durationMin` only.

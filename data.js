@@ -273,7 +273,7 @@ const EXERCISE_LIBRARY = {
  * Pull (legs fresh), long run on the Cardio day; Legs day has no run. Every
  * 4th week is lighter (recovery). */
 const RUN_PLAN = {
-  next: { kind: "long", since: "2026-12-28", note: "no run on 29 Dec, tight calves; start only once they feel loose", day: "Cardio" }, // forces the next run (site day + runner app) until any run is logged after `since`; optional `date`
+  next: { kind: "long", since: "2026-12-28", note: "no run on 29 Dec, tight calves; start only once they feel loose", day: "Cardio", date: "2027-01-02" }, // forces the next run (site day + runner app) until any run is logged after `since`; optional `date`
   skip: { day: "Push", date: "2026-12-29" }, // per user 2026-12-29: Push without a run (tight calves)
   goal: "10K in 60-65 min (~6:00-6:30/km) by end of Feb 2027",
   start: "2026-11-28",
@@ -307,7 +307,7 @@ const PROGRAM = {
   name: "Push / Pull / Legs + Cardio",
   adopted: "2026-11-12",
   sessionsPerWeek: 4,
-  queue: { since: "2026-12-27", order: ["Pull", "Push", "Cardio", "Legs"] }, // per user 2026-12-27: Legs skipped, cycle restarts at Pull
+  queue: { since: "2026-12-31", order: ["Pull", "Cardio", "Legs"] }, // per user 2026-12-31: Pull (likely Fri 1 Jan), Cardio on Sat 2 Jan, then Legs
   targetExercises: 6, // trimmed 8 -> 6 on 2026-11-27 (per user) to make room for the 10K plan runs; 1 core + the run on Push/Pull
   coreRotation: [["Plank"], ["Hanging Knee Raise"], ["Pallof Press"], ["VKR"], ["Cable Crunch"], ["Side Plank"], ["VKR to Sides"], ["Dead Bug"], ["Bird Dog"], ["Slow Bicycle Crunch"], ["Standing Cross-Body Knee Drive"]], // 1 per session since 2026-11-27 (10K plan)
   days: {
