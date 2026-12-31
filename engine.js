@@ -864,9 +864,11 @@ function programRecommendation(data, workouts, sectionFat, now, bal, trends) {
   // until any run is logged after `since`.
   const moved = RP && RP.next && RP.next.day === pick.section &&
     !workouts.some((w) => String(w.datetime).slice(0, 10) > RP.next.since && w.exercises.some((x) => /\bRun$/.test(x.name)));
-  // RUN_PLAN.skip = { day, date }: that day's session has no run on that (Israel) date.
+  // RUN_PLAN.skip = { day, date } or { day, until }: that day's session has no run on that
+  // (Israel) date, or on any date up to and including `until`.
+  const ilToday = new Date(now).toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
   const skipRun = RP && RP.skip && RP.skip.day === pick.section &&
-    RP.skip.date === new Date(now).toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
+    (RP.skip.date === ilToday || (RP.skip.until && ilToday <= RP.skip.until));
   const runKind = skipRun ? null : moved ? RP.next.kind : day.run;
   if (RP && runKind) {
     const today = new Date(now).toISOString().slice(0, 10);
