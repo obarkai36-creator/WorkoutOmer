@@ -247,8 +247,11 @@ def main():
         closed = not out[os.path.join(HERE, "data/intake", date + ".json")]["in_progress"]
         if closed:
             run("python3", "generate_dashboard.py", date, "--unified", cwd=HERE)
-        if closed or spec.get("sleep") or spec.get("weigh"):
+        trained = "data.js" in run("git", "status", "--porcelain").stdout  # a workout was edited in first
+        if closed or trained or spec.get("sleep") or spec.get("weigh"):
             run("node", "sync_training_snapshot.mjs", cwd=HERE)
+            if trained:
+                run("node", "runner/plan.mjs")
             run("node", "export_training_state.mjs", cwd=HERE)
         for x in sorted({date, latest}):
             run("python3", "export_site_data.py", x, cwd=HERE)

@@ -2,18 +2,17 @@
   "_note": "Training sessions (manually mirrored from ../data.js) + a live report_snapshot computed by sync_training_snapshot.mjs from ../data.js + ../engine.js — run that script after editing data.js so this stays correlated with the workout dashboard.",
   "report_snapshot": {
     "report_date": "2027-01-01",
-    "latest_session": "Tennis, 1 hour (18:00-19:00). Effort not given; ~590 kcal gross (net ~510; 7.3 MET general tennis, 81.3 kg), rough estimate.",
-    "sessions_logged": 122,
+    "latest_session": "Pull (09:30), no run as planned (long run next day). PRs: Pull-Ups, Cable Face Pull, Low Pulley Biceps Curl, Cable External Rotation, Bird Dog. Incline Hammer Curl kept at 16kg each for form.",
+    "sessions_logged": 123,
     "sessions_per_week": 4.8,
     "typical_time": "afternoon",
-    "aerobic_28d_km": 43.4,
-    "aerobic_sessions_28d": 11,
+    "aerobic_28d_km": 42.8,
+    "aerobic_sessions_28d": 10,
     "avg_pace": "9:53/km",
     "avg_hr": 142,
-    "acwr": 0.71,
-    "recommended_next": "Pull day",
+    "acwr": 1,
+    "recommended_next": "Cardio day",
     "alerts": [
-      "Load ratio 0.71 (<0.8). A normal training week will bring this back up.",
       "Nothing acutely concerning. The notes below are housekeeping, not warnings."
     ],
     "next_run": "Long run 6.5 km @ 6:53/km"
@@ -934,6 +933,14 @@
       "kcal": 590,
       "net_kcal": 510,
       "weight_kg_used": 81.3,
+      "_source": "manual log"
+    },
+    {
+      "date": "2027-01-01",
+      "type": "Strength — Pull (PPL)",
+      "duration_min": 45,
+      "intensity": "moderate",
+      "notes": "Pull (09:30): PRs on Pull-Ups, Cable Face Pull, Low Pulley Biceps Curl, Cable External Rotation, Bird Dog. No run, as planned. Duration estimated.",
       "_source": "manual log"
     }
   ]
