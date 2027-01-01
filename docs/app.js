@@ -526,7 +526,8 @@ function renderTrainingDetail(day, isLatest) {
     <div class="dpanel span"><h4>Muscle fatigue &amp; recovery</h4>
       ${Object.entries(sections).filter(([name]) => name !== "Cardio").map(([name, s]) => `
       <div class="metric"><div class="metric-top"><span>${name}</span><span class="vals">${s.pct}% · ${s.readyInHours ? "ready in " + fmt(s.readyInHours,1) + "h" : "ready now"}</span></div>
-      <div class="track"><div class="fill" style="width:${s.pct}%;background:${s.pct >= 50 ? COLORS.warn : COLORS.good}"></div></div></div>`).join("")}
+      <div class="track"><div class="fill" style="width:${s.pct}%;background:${s.pct >= 50 ? COLORS.warn : COLORS.good}"></div></div>${(s.muscles || []).length > 1 ? `<div class="metric-note">${s.muscles.map((m) => `${m.label} ${m.pct}%${m.reported ? " (you reported)" : ""}`).join(" · ")}</div>` : ""}</div>`).join("")}
+      <div class="small muted" style="margin-top:8px">Each bar shows the most tired muscle in the group. Runs and sport count too, and a soreness report overrides the estimate.</div>
     </div>
     <div class="dpanel span"><h4>Recommended next session</h4>
       <div class="bignum" style="color:${HUES.training.b}">${rec.deload ? "Full-body deload" : rec.section}</div>${rec.program ? `<div class="small muted">${rec.program}</div>` : ""}

@@ -81,6 +81,10 @@
   stay at 16kg each until the user says otherwise. SNAPSHOT `stayAtWeight`
   makes the target repeat the latest session; remove it to resume progression.
 - Dead Hang is a single hang permanently (2026-12-22, per user), never multi-set.
+- Muscle fatigue (reworked 2027-01-01, per user: legs read ~1% two days after tennis): lifting = volume vs reference
+  session; cardio/sport = library `impact` (% per hour at RPE 6), `family` = first time in 3 weeks hits harder;
+  `strain` = lower back from lifts. Section % = its most tired muscle; Cardio readiness follows Legs. ACWR is separate.
+  When the user says how sore they are, add a `SORENESS` entry at the top in data.js (scale there); ask nothing extra.
 - Push/pull corrective bias only if `bal.pushPull` leaves 0.8-1.3.
 
 ## Site (`docs/`, GitHub Pages)
@@ -94,7 +98,7 @@
   written by export_training_state.mjs; never fetch files outside docs/).
   A new Training panel needs a match in `TRAIN_GROUPS` (else it lands in Log).
 - Bump `?v=` in docs/index.html whenever app.js/pages.js/style.css/pages.css
-  change (currently `20261226-1`). Installable (manifest + network-first sw.js).
+  change (currently `20270101-1`). Installable (manifest + network-first sw.js).
   Previous design, still openable: docs/_archive/pre-night-2026-12-23/.
 - Never drop a panel just because its data is empty — show an empty state.
 - Copy button includes optional rows.

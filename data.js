@@ -105,6 +105,7 @@ const MUSCLES = {
   glutes:     { label: "Glutes",     section: "Legs",      recoveryHours: 72, role: null   },
   adductors:  { label: "Adductors",  section: "Legs",      recoveryHours: 48, role: null   },
   calves:     { label: "Calves",     section: "Legs",      recoveryHours: 48, role: null   },
+  lowerback:  { label: "Lower back", section: "Legs",      recoveryHours: 72, role: null   }, // fatigue only (see `strain`/`impact`): loaded by running, tennis, RDLs
   core:       { label: "Core",       section: "Core",      recoveryHours: 36, role: null   },
   cardio:     { label: "Cardio",     section: "Cardio",    recoveryHours: 36, role: null   },
 };
@@ -195,17 +196,17 @@ const EXERCISE_LIBRARY = {
   // Legs
   "Leg Press":              { kind: "strength", muscles: { quads: 1.0, glutes: 0.5, hamstrings: 0.3 } },
   "Angled Leg Press":       { kind: "strength", muscles: { quads: 1.0, glutes: 0.5 } },
-  "Hack Squat":             { kind: "strength", muscles: { quads: 1.0, glutes: 0.4 } },
+  "Hack Squat":             { kind: "strength", muscles: { quads: 1.0, glutes: 0.4 }, strain: { lowerback: 0.3 } },
   "Leg Extensions":         { kind: "strength", muscles: { quads: 1.0 } },
-  "Heels-Elevated Goblet Squat": { kind: "strength", muscles: { quads: 1.0, glutes: 0.3, core: 0.2 } }, // added 2026-12-12: DB quad-biased sub for Leg Extensions (heels on plate/wedge, upright torso, knees forward)
+  "Heels-Elevated Goblet Squat": { kind: "strength", muscles: { quads: 1.0, glutes: 0.3, core: 0.2 }, strain: { lowerback: 0.3 } }, // added 2026-12-12: DB quad-biased sub for Leg Extensions (heels on plate/wedge, upright torso, knees forward)
   "Single-Leg Extensions":  { kind: "strength", muscles: { quads: 1.0 } },
   "Leg Curls":              { kind: "strength", muscles: { hamstrings: 1.0 } },
   "Outer Thigh":            { kind: "strength", muscles: { glutes: 0.8, quads: 0.2 } },
   "Inner Thigh":            { kind: "strength", muscles: { adductors: 1.0 } },
   "Glute Extension":        { kind: "strength", muscles: { glutes: 1.0, hamstrings: 0.4 } },
-  "Dumbbell RDL":           { kind: "strength", muscles: { hamstrings: 1.0, glutes: 0.6, back: 0.3 } },
-  "Dumbbell Sumo Squat":    { kind: "strength", muscles: { glutes: 1.0, quads: 0.7, adductors: 0.5 } },
-  "Hip Thrust":             { kind: "strength", muscles: { glutes: 1.0, hamstrings: 0.4 } },
+  "Dumbbell RDL":           { kind: "strength", muscles: { hamstrings: 1.0, glutes: 0.6, back: 0.3 }, strain: { lowerback: 0.7 } },
+  "Dumbbell Sumo Squat":    { kind: "strength", muscles: { glutes: 1.0, quads: 0.7, adductors: 0.5 }, strain: { lowerback: 0.4 } },
+  "Hip Thrust":             { kind: "strength", muscles: { glutes: 1.0, hamstrings: 0.4 }, strain: { lowerback: 0.2 } },
   "Glute Bridge":           { kind: "strength", bodyweight: true, muscles: { glutes: 1.0 } },
 
   // Core
@@ -215,7 +216,7 @@ const EXERCISE_LIBRARY = {
   "Stretching / Mobility (rehab)": { kind: "mobility", iso: true, muscles: {} },
 
   // Added 2026-11-12 to close PPL coverage gaps (catalog-ready, not yet logged)
-  "Back Extension (45°)":   { kind: "strength", bodyweight: true, muscles: { back: 0.6, glutes: 0.6, hamstrings: 0.5 } }, // spinal erectors
+  "Back Extension (45°)":   { kind: "strength", bodyweight: true, muscles: { back: 0.6, glutes: 0.6, hamstrings: 0.5 }, strain: { lowerback: 0.8 } }, // spinal erectors
   "Prone Y-Raise":          { kind: "strength", muscles: { back: 0.7, shoulders: 0.6 } }, // lower/mid traps
   "Cable External Rotation":{ kind: "strength", muscles: { shoulders: 1.0 } }, // rotator cuff (infraspinatus/teres minor)
   "Hanging Knee Raise":     { kind: "strength", bodyweight: true, muscles: { core: 1.0 } }, // lower abs / hip flexion
@@ -227,16 +228,27 @@ const EXERCISE_LIBRARY = {
   "Slow Bicycle Crunch":    { kind: "strength", bodyweight: true, muscles: { core: 1.0 } }, // flexion + rotation
   "Standing Cross-Body Knee Drive": { kind: "strength", bodyweight: true, muscles: { core: 1.0 } }, // standing obliques
 
-  // Cardio
-  "Outdoor Run":            { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.3, calves: 0.3 } },
-  "Long Run":               { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.3, calves: 0.3 } },
-  "Rehabilitation Run":     { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.2, calves: 0.2 } },
-  "Incline Walk":           { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.2, calves: 0.2 } },
-  "Treadmill Run":          { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.3, calves: 0.3 } },
-  "Outdoor Walk":           { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.2, calves: 0.2 } },
-  "Stationary Bike":        { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.4 } },
-  "Tennis":                 { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.4, calves: 0.4, forearms: 0.2, core: 0.2 } }, // added 2026-12-30; no distance
+  // Cardio. `muscles` feeds training load (ACWR) only. Muscle fatigue uses `impact`: % of a
+  // hard lifting session per HOUR at RPE 6, because minutes × RPE and kg × reps are different
+  // units (an hour of tennis used to read as ~1% of a leg day). `family` marks high-impact
+  // activities: the first one in 3 weeks hits harder and takes 1.5× as long to recover.
+  "Outdoor Run":            { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.3, calves: 0.3 }, family: "run", impact: { calves: 85, quads: 65, hamstrings: 60, glutes: 50, lowerback: 30, adductors: 25 } },
+  "Long Run":               { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.3, calves: 0.3 }, family: "run", impact: { calves: 85, quads: 65, hamstrings: 60, glutes: 50, lowerback: 30, adductors: 25 } },
+  "Rehabilitation Run":     { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.2, calves: 0.2 }, family: "run", impact: { calves: 85, quads: 65, hamstrings: 60, glutes: 50, lowerback: 30, adductors: 25 } },
+  "Incline Walk":           { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.2, calves: 0.2 }, impact: { calves: 35, glutes: 25, hamstrings: 20, quads: 15, lowerback: 8 } },
+  "Treadmill Run":          { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.3, calves: 0.3 }, family: "run", impact: { calves: 85, quads: 65, hamstrings: 60, glutes: 50, lowerback: 30, adductors: 25 } },
+  "Outdoor Walk":           { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.2, calves: 0.2 }, impact: { calves: 18, quads: 12, hamstrings: 10, glutes: 10, lowerback: 5 } },
+  "Stationary Bike":        { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.4 }, impact: { quads: 45, glutes: 25, hamstrings: 15, calves: 10 } },
+  "Tennis":                 { kind: "aerobic", muscles: { cardio: 1.0, quads: 0.4, calves: 0.4, forearms: 0.2, core: 0.2 }, family: "racket", impact: { calves: 80, hamstrings: 70, quads: 65, lowerback: 65, glutes: 60, adductors: 55, forearms: 30, shoulders: 25, core: 25 } }, // added 2026-12-30; no distance
 };
+
+/* ---- SORENESS — how the user says they feel (newest first) -----------------
+ * { at, muscles: { key: % }, note }. Scale: mild 35, moderate 55, very sore 75, barely
+ * able to train 90; 0 = "feels fine". The newest report for a muscle overrides the
+ * model at that moment, then fades over the muscle's recovery window; later sessions add on top. */
+const SORENESS = [
+  { at: "2027-01-01T10:45", muscles: { calves: 75, hamstrings: 75, lowerback: 75 }, note: "still very sore two days after tennis" },
+];
 
 /* ---- PROGRAM — Push / Pull / Legs + Cardio (adopted 2026-11-12) -----------
  * 4 sessions/week (each day once), 60-75 min, 1-2 alternating core exercises
@@ -1706,5 +1718,5 @@ const WORKOUTS = [
 
 /* Expose for the engine. */
 if (typeof window !== "undefined") {
-  window.GYM_DATA = { ATHLETE, MUSCLES, SECTION_ORDER, EXERCISE_LIBRARY, PROGRAM, RUN_PLAN, SNAPSHOT, WORKOUTS, BODYWEIGHT, SLEEP };
+  window.GYM_DATA = { ATHLETE, MUSCLES, SECTION_ORDER, EXERCISE_LIBRARY, PROGRAM, RUN_PLAN, SORENESS, SNAPSHOT, WORKOUTS, BODYWEIGHT, SLEEP };
 }

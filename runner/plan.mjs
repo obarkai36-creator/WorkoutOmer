@@ -122,7 +122,7 @@ if (RP && P) {
 }
 // Safety checks on top of the plan
 if (gap > 21) { km = Math.min(km, Math.max(1.5, typical * 0.8)); minGoal = null; iv = null; why.push(`${Math.round(gap)} days since your last run — capped at ~80% of your usual ${r1(typical)} km.`); }
-if (legPct >= 60) why.push(`Legs ${Math.round(legPct)}% fatigued from lifting — run at the slow end of the range, or wait until recovered.`);
+if (legPct >= 60) why.push(`Legs ${Math.round(legPct)}% fatigued (${legs.filter((m) => m.pct >= 50).map((m) => m.label.toLowerCase()).join(", ")}) — wait until recovered, or walk instead.`);
 if (a.trends.acwr && a.trends.acwr > 1.5) { km *= 0.85; why.push(`Training load ratio ${a.trends.acwr} is high — distance trimmed 15%.`); }
 km = r1(km);
 why.push(`${runs7.length} runs in the last 7 days (weekly aerobic target ${target}); last run ${runs[0] ? `${runs[0].km} km @ ${fmt(runs[0].pace)}/km on ${runs[0].date}` : "—"}.`);

@@ -115,32 +115,62 @@ function referenceLoads(workouts, muscles, snapRef) {
   return ref;
 }
 
-/* ---- fatigue (exponential recovery; recoveryHours = time to reach ready) -- */
+/* ---- fatigue (exponential recovery; recoveryHours = time to reach ready) --
+ * Everything is in % of a hard session for that muscle:
+ *  - lifting: kg-volume / the muscle's reference session;
+ *  - cardio and sport: library `impact` (% per hour at RPE 6), never volume;
+ *  - SORENESS reports replace the modelled value at the time of the report. */
 const TAU_FACTOR = Math.log(100 / READY_THRESHOLD);
-function muscleFatigue(workouts, muscles, ref, now) {
-  const decayed = {};
-  for (const m of Object.keys(muscles)) decayed[m] = 0;
-  for (const w of workouts) {
-    // A session logged with a same-day clock-time later than the moment this
-    // recomputes (e.g. an evening workout logged before the real-world clock
-    // reaches that hour) must still count at full freshness — clamping to 0
-    // instead of skipping it. Skipping made the just-trained muscle look fully
-    // recovered, so the dashboard immediately recommended the same section
-    // again right after training it.
-    const hours = Math.max(0, (now - w.t) / HOUR);
-    for (const [m, load] of Object.entries(w.muscleLoad)) {
-      const tau = muscles[m].recoveryHours / TAU_FACTOR;
-      decayed[m] += load * Math.exp(-hours / tau);
+const NOVEL_DAYS = 21, NOVEL_BOOST = 1.25, NOVEL_RECOVERY = 1.5;
+function fatigueDoses(workouts, lib, muscles, ref) {
+  const family = (w) => new Set(w.exercises.map((e) => lib[e.name] && lib[e.name].family).filter(Boolean));
+  const strainOf = (w) => w.exercises.reduce((o, e) => {
+    for (const [m, share] of Object.entries((lib[e.name] && lib[e.name].strain) || {})) o[m] = (o[m] || 0) + e.load * share;
+    return o;
+  }, {});
+  const strains = workouts.map(strainOf), strainRef = {};
+  for (const s of strains) for (const [m, v] of Object.entries(s)) strainRef[m] = Math.max(strainRef[m] || 1, v);
+  const doses = [];   // { m, t, pct, slow }
+  workouts.forEach((w, i) => {
+    for (const ex of w.exercises) {
+      const def = lib[ex.name];
+      if (!def) continue;
+      if (def.kind === "aerobic") {
+        const rpe = ex.rpe != null ? ex.rpe : (ex.avgHr ? rpeFromHr(ex.avgHr) : 6);
+        const novel = !!def.family && !workouts.some((o) => o.t < w.t && w.t - o.t <= NOVEL_DAYS * DAY && family(o).has(def.family));
+        for (const [m, rate] of Object.entries(def.impact || {}))
+          doses.push({ m, t: w.t, pct: rate * ((ex.durationMin || 0) / 60) * (rpe / 6) * (novel ? NOVEL_BOOST : 1), slow: novel ? NOVEL_RECOVERY : 1 });
+        if (ex.muscles.cardio) doses.push({ m: "cardio", t: w.t, pct: (ex.muscles.cardio / ref.cardio) * 100, slow: 1 });
+      } else {
+        for (const [m, v] of Object.entries(ex.muscles)) doses.push({ m, t: w.t, pct: (v / ref[m]) * 100, slow: 1 });
+      }
     }
-  }
+    for (const [m, v] of Object.entries(strains[i])) doses.push({ m, t: w.t, pct: (v / strainRef[m]) * 100, slow: 1 });
+  });
+  return doses.filter((d) => muscles[d.m] && d.pct > 0);
+}
+function muscleFatigue(workouts, muscles, ref, now, lib, soreness) {
+  const all = fatigueDoses(workouts, lib, muscles, ref);
   const result = {};
   for (const m of Object.keys(muscles)) {
-    const pct = clamp((decayed[m] / ref[m]) * 100, 0, 100);
     const tau = muscles[m].recoveryHours / TAU_FACTOR;
-    const target = ref[m] * (READY_THRESHOLD / 100);
+    // Newest report for this muscle (future ones are ignored when replaying a past day;
+    // 3 h of slack covers local clock times read on a UTC machine).
+    const rep = (soreness || []).filter((r) => r.muscles[m] != null).map((r) => ({ t: new Date(r.at).getTime(), pct: r.muscles[m] }))
+      .filter((r) => r.t <= now + 3 * HOUR).sort((a, b) => b.t - a.t)[0];
+    const doses = all.filter((d) => d.m === m && (!rep || d.t > rep.t));
+    if (rep) doses.push({ t: rep.t, pct: rep.pct, slow: 1 });
+    // Sessions logged with a clock time slightly ahead of `now` count at full
+    // freshness (hours clamped to 0) instead of being skipped.
+    const at = (when) => sum(doses.map((d) => d.pct * Math.exp(-Math.max(0, (when - d.t) / HOUR) / (tau * d.slow))));
+    const pct = clamp(at(now), 0, 100);
     let readyInH = 0;
-    if (decayed[m] > target) readyInH = tau * Math.log(decayed[m] / target);
-    result[m] = { key: m, label: muscles[m].label, section: muscles[m].section, pct: round(pct), readyInHours: round(readyInH, 1), ready: pct < READY_THRESHOLD };
+    if (pct > READY_THRESHOLD) {
+      let lo = 0, hi = 24 * 21;
+      for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (at(now + mid * HOUR) > READY_THRESHOLD) lo = mid; else hi = mid; }
+      readyInH = hi;
+    }
+    result[m] = { key: m, label: muscles[m].label, section: muscles[m].section, pct: round(pct), readyInHours: round(readyInH, 1), ready: pct <= READY_THRESHOLD, reported: !!rep && now - rep.t < 4 * DAY };
   }
   return result;
 }
@@ -152,7 +182,8 @@ function sectionFatigue(fatigue, order) {
   for (const [section, items] of Object.entries(groups)) {
     out[section] = {
       section,
-      pct: round(sum(items.map((i) => i.pct)) / items.length),
+      // The most fatigued muscle, not the average: an average hid one very sore muscle.
+      pct: Math.max(...items.map((i) => i.pct)),
       readyInHours: round(Math.max(...items.map((i) => i.readyInHours)), 1),
       muscles: items.sort((a, b) => b.pct - a.pct),
     };
@@ -732,9 +763,9 @@ function recommendSession(data, workouts, sectionFat, now, bal, trends, sleep, b
  * least-recently-performed option is chosen, so variants rotate week to week
  * (e.g. incline barbell -> incline Smith -> incline DB for the upper chest).
  * Day readiness follows the day's primary section (Push: Chest, Pull: Back,
- * Legs: Legs; Cardio is always ready); among ready days the one trained
+ * Legs and Cardio: Legs, since runs load them); among ready days the one trained
  * longest ago wins. 1-2 core exercises rotate onto every session. */
-const PROGRAM_PRIMARY_SECTION = { Push: "Chest", Pull: "Back", Legs: "Legs" };
+const PROGRAM_PRIMARY_SECTION = { Push: "Chest", Pull: "Back", Legs: "Legs", Cardio: "Legs" };
 function programRecommendation(data, workouts, sectionFat, now, bal, trends) {
   const P = data.PROGRAM;
   const dayNames = Object.keys(P.days);
@@ -839,6 +870,12 @@ function programRecommendation(data, workouts, sectionFat, now, bal, trends) {
   };
 
   const guidance = [];
+  const sore = ((sectionFat.Legs && sectionFat.Legs.muscles) || []).filter((m) => m.pct >= 50);
+  const soreText = sore.map((m) => `${m.label.toLowerCase()} ${m.pct}%`).join(", ");
+  if (sore.length && (pick.section === "Cardio" || pick.section === "Legs"))
+    guidance.push(`Legs are still recovering (${soreText}): wait ~${Math.round(pick.readyInHours)}h, or keep it to an easy walk.`);
+  else if (sore.length && day.run)
+    guidance.push(`Legs are still recovering (${soreText}): lift, but leave out the run.`);
   let suggestedExercises = [];
   if (day.cardio) {
     const o = pickOption(day.options);
@@ -952,7 +989,7 @@ function injuryAlerts(data, fatigue, trends, bal, rec, now) {
   // Heavily fatigued muscles right now.
   for (const f of Object.values(fatigue)) {
     if (f.pct >= 80)
-      alerts.push({ level: "low", title: `${f.label} fatigued (${f.pct}%)`, detail: `Recovers in ~${f.readyInHours}h. Avoid loading it hard before then — you trained it most recently.` });
+      alerts.push({ level: "low", title: `${f.label} fatigued (${f.pct}%)`, detail: `Recovers in ~${f.readyInHours}h. Avoid loading it hard before then — it has not recovered yet.` });
   }
 
   // Long aerobic gap.
@@ -1131,7 +1168,7 @@ function aerobicSummary(workouts, athlete, now) {
 function analyze(data, now = Date.now()) {
   const workouts = normalize(data);
   const ref = referenceLoads(workouts, data.MUSCLES, snapshotReference(data));
-  const fatigue = muscleFatigue(workouts, data.MUSCLES, ref, now);
+  const fatigue = muscleFatigue(workouts, data.MUSCLES, ref, now, data.EXERCISE_LIBRARY, data.SORENESS);
   const sections = sectionFatigue(fatigue, data.SECTION_ORDER);
   const progress = snapshotProgress(data, workouts);
   const bal = balance(data);
