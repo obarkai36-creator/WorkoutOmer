@@ -37,11 +37,12 @@
     (filter chips + grouped TOC by meal type, ● = in rotation). Published as a
     private claude.ai Artifact the user can open anytime without asking for a
     card: https://claude.ai/code/artifact/f7578491-c080-44eb-b485-5ce2b62a432e
-    After adding/adopting recipes, regenerate then RE-PUBLISH TO THAT SAME URL
-    (Artifact tool, pass `url=`) — build the artifact fragment WITHOUT the
-    doctype/html/head/body wrapper (host adds it): `<style>{CSS}</style>` +
-    `<div class='wrap'>…</div>` + the filter `<script>`, from generate_recipe_card
-    (see the one-off python that built it). Don't create a new artifact each time.
+    After adding/adopting recipes, regenerate, then update BOTH artifacts at their
+    SAME links with the claude-artifacts `publish_files` tool (slug + base_version;
+    the generated library.html / library_he.html are full pages, publish as-is as
+    index.html). Hebrew book: https://claude.ai/artifact/DGoHV1jWj5xwENfDHvVWWG .
+    Shared look lives in `intake/library_style.py`. Steps in `/sync`
+    (`.claude/skills/sync/SKILL.md`). Don't create a new artifact each time.
   - **Notify the daily-tracking session (standing rule, added 2026-09-02):**
     whenever a recipe is ADDED or UPDATED and merged to trunk, push a note to the
     daily-tracking session ("Exercise & Lifestyle Tracking",
@@ -60,7 +61,7 @@
     `intake/recipes/`, regenerates both libraries and commits to trunk. Adopted
     inbox recipes carry their own Hebrew `he` block (the Hebrew generator reads it).
     The Action can't republish the artifacts or fire the daily trigger — when the
-    user says "sync", pull trunk, republish both artifacts and fire the trigger for
+    user says "sync" or runs `/sync` (skill has the full steps), pull trunk, republish both artifacts and fire the trigger for
     EVERY recipe in `intake/inbox/pending_sync.json` (not `last_ingest.json`, which
     holds only the last run). Only after all of that succeeds, clear those ids with
     `python3 intake/ingest_inbox.py --synced <id> ...`, commit and push. Prompt + contract:

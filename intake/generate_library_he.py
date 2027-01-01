@@ -685,43 +685,13 @@ HE = {
  },
 }
 
-CSS = """
-:root{--bg:#0b0f17;--panel:#131a26;--panel2:#0f1622;--line:#1f2a3a;--text:#e6edf3;
---muted:#8b9bb0;--accent:#38bdf8;--him:#38bdf8;--her:#f472b6;--good:#22c55e;--warn:#f59e0b}
-*{box-sizing:border-box}
-html{color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--text);direction:rtl;
-font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;line-height:1.6;
--webkit-font-smoothing:antialiased}
-.wrap{max-width:900px;margin:0 auto;padding:28px 16px 64px}
-h1{font-size:26px;margin:0 0 6px}
-.sub{color:var(--muted);margin:0 0 18px;font-size:14px}
-.toc{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 26px}
-.toc a{color:var(--accent);text-decoration:none;font-size:14px}
-.toc a:hover{text-decoration:underline}
-.toc .grp{margin:6px 0}
-.toc .grp b{color:var(--text)}
-h2.section{font-size:19px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 18px}
-.card h3{margin:0 0 4px;font-size:18px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.chip{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.chip.him{border-color:var(--him);color:var(--him)}
-.chip.her{border-color:var(--her);color:var(--her)}
-.chip.type{background:#0f1622}
-.macros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.tile{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:74px;text-align:center}
-.tile .v{font-size:16px;font-weight:700}
-.tile .l{font-size:11px;color:var(--muted)}
-.per{color:var(--muted);font-size:12.5px;margin:0 0 14px}
-.block h4{margin:14px 0 6px;font-size:14px;color:var(--accent)}
-ul.ing{margin:0;padding:0 18px 0 0;list-style:none}
-ul.ing li{padding:4px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px;font-size:14px}
-ul.ing li .q{color:var(--muted);white-space:nowrap}
-ol.steps{margin:0;padding:0 20px 0 0}
-ol.steps li{padding:4px 0;font-size:14px}
-.foot{color:var(--muted);font-size:12px;margin-top:30px;text-align:center}
-"""
+import sys
+from html import escape
+sys.path.insert(0, HERE)
+from library_style import CSS, JS, FONT_LINK, score_cls, fmt  # noqa: E402
+
+SEARCH_META = ("ספר מתכונים בעברית, מימין לשמאל: חיפוש, סינון לפי סוג מנה, ולכל מתכון רכיבים והוראות הכנה. "
+               "Hebrew right-to-left cookbook of rotation recipes with macros, ingredients and cooking steps.")
 
 
 def load_adopted():
@@ -733,98 +703,63 @@ def load_adopted():
     return out
 
 
-def n(v, factor):
-    if v is None:
-        return "—"
-    x = v * factor
-    return str(int(round(x))) if abs(x - round(x)) < 0.05 else str(round(x, 1))
-
-
-def macro_tiles(ps, factor):
-    rows = [("קלוריות", ps.get("kcal")), ("חלבון", ps.get("protein_g")),
-            ("פחמימות", ps.get("carbs_g")), ("שומן", ps.get("fat_g")),
-            ("סיבים", ps.get("fiber_g"))]
-    t = []
-    for label, val in rows:
-        unit = "" if label == "קלוריות" else " ג'"
-        t.append(f"<div class='tile'><div class='v'>{n(val, factor)}{unit}</div><div class='l'>{label}</div></div>")
-    return "<div class='macros'>" + "".join(t) + "</div>"
-
-
 def he_for(r):
     """Hebrew strings: hand-written HE entry wins; else the recipe's own `he` block
     (written by the Cowork inbox flow — see intake/inbox/README.md)."""
     return HE.get(r["id"]) or r["he"]
 
 
+def macros(ps, sg):
+    cells = [("קלוריות", ps.get("kcal"), ""), ("חלבון", ps.get("protein_g"), " ג'"),
+             ("פחמימות", ps.get("carbs_g"), " ג'"), ("שומן", ps.get("fat_g"), " ג'"), ("סיבים", ps.get("fiber_g"), " ג'")]
+    tiles = "".join(f"<div><b{' class=k' if i == 0 else ''}>{fmt(v)}{u if v is not None else ''}</b><span>{l}</span></div>"
+                    for i, (l, v, u) in enumerate(cells))
+    f = 100.0 / sg if sg else None
+    per = (f"<div class='per'>למנה ({sg:g} גרם) · ל-100 גרם: {fmt((ps.get('kcal') or 0) * f)} קק\"ל, "
+           f"{fmt((ps.get('protein_g') or 0) * f)} ג' חלבון</div>") if f else "<div class='per'>למנה</div>"
+    return f"<div class='mac'>{tiles}</div>{per}"
+
+
 def card(r):
     he = he_for(r)
-    ps = r.get("per_serving", {})
-    sg = r.get("serving_g") or 100
-    factor = 100.0 / sg
-    him = r.get("analysis", {}).get("him", {}).get("fit_score")
-    her = r.get("analysis", {}).get("her_preconception", {}).get("fit_score")
-    mt = MEAL_HE.get(r.get("meal_type", "Other"), "אחר")
-    ing = "".join(
-        f"<li><span>{item}</span><span class='q'>{qty}</span></li>" for item, qty in he["ingredients"])
-    steps = "".join(f"<li>{s}</li>" for s in he["cooking"])
-    per_line = (f"ל-100 גרם למעלה · מנה: {he['serving_desc']} "
-                f"(≈{n(ps.get('kcal'), 1)} קק\"ל, {n(ps.get('protein_g'), 1)} ג' חלבון)")
-    return f"""
-<div class='card' id='{r['id']}'>
-  <h3>{he['name']}</h3>
-  <div class='chips'>
-    <span class='chip type'>{mt}</span>
-    <span class='chip him'>אתה {him}/10</span>
-    <span class='chip her'>היריון (ליהי) {her}/10</span>
-  </div>
-  {macro_tiles(ps, factor)}
-  <div class='per'>{per_line}</div>
-  <div class='block'><h4>מרכיבים</h4><ul class='ing'>{ing}</ul></div>
-  <div class='block'><h4>אופן ההכנה</h4><ol class='steps'>{steps}</ol></div>
-</div>"""
+    a = r.get("analysis", {}) or {}
+    him = (a.get("him") or {}).get("fit_score")
+    her = (a.get("her_preconception") or {}).get("fit_score")
+    meal = r.get("meal_type", "Other")
+    ing = "".join(f"<li><span>{escape(item)}</span><span class='q'>{escape(qty)}</span></li>" for item, qty in he["ingredients"])
+    steps = "".join(f"<li>{escape(x)}</li>" for x in he["cooking"])
+    return (f"<article class='rc on' id='{escape(r['id'])}' data-type='{escape(meal)}' data-rot='1' data-name='{escape(he['name'].lower())}'>"
+            f"<h3><a href='#{escape(r['id'])}'>{escape(he['name'])}</a></h3>"
+            f"<div class='meta'>{MEAL_HE.get(meal, 'אחר')}</div>"
+            f"{macros(r.get('per_serving', {}) or {}, r.get('serving_g'))}"
+            f"<div class='per'>מנה: {escape(he['serving_desc'])}</div>"
+            f"<div class='sc'><span>אתה <b class='{score_cls(him)}'>{him if him is not None else '–'}</b>/10</span>"
+            f"<span>ליהי (היריון) <b class='{score_cls(her)}'>{her if her is not None else '–'}</b>/10</span></div>"
+            f"<details><summary>מרכיבים והכנה</summary><div class='cook'>"
+            f"<div><h4>מרכיבים</h4><ul class='ing'>{ing}</ul></div>"
+            f"<div><h4>אופן ההכנה</h4><ol class='st'>{steps}</ol></div></div></details></article>")
 
 
-def build_body(recipes):
+def page(recipes):
     groups = {}
     for r in recipes:
         groups.setdefault(r.get("meal_type", "Other"), []).append(r)
     ordered = [m for m in MEAL_ORDER if m in groups]
-    # TOC
-    toc = ["<div class='toc'>"]
-    for m in ordered:
-        links = " · ".join(
-            f"<a href='#{r['id']}'>{he_for(r)['name']}</a>" for r in groups[m])
-        toc.append(f"<div class='grp'><b>{MEAL_HE[m]}:</b> {links}</div>")
-    toc.append("</div>")
-    body = ["".join(toc)]
-    for m in ordered:
-        body.append(f"<h2 class='section'>{MEAL_HE[m]}</h2>")
-        body.extend(card(r) for r in groups[m])
-    return "".join(body)
-
-
-def page(recipes):
-    sub = (f"{len(recipes)} מתכונים ברוטציה · כל הערכים ל-100 גרם (אתה מחליט כמה לאכול) · "
-           f"ציון לשתי העדשות: אתה + היריון (ליהי). ממוקד בישול.")
-    body = build_body(recipes)
-    return f"""<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ספר המתכונים</title>
-<style>{CSS}</style>
-</head>
-<body>
-<div class="wrap">
-  <h1>ספר המתכונים — עברית</h1>
-  <div class="sub">{sub}</div>
-  {body}
-  <div class="foot">נוצר אוטומטית מ-intake/recipes · גרסה עברית (בישול)</div>
-</div>
-</body>
-</html>"""
+    chips = [f"<button class='chip' type='button' data-type='all' aria-pressed='true'>הכול<small>{len(recipes)}</small></button>"]
+    chips += [f"<button class='chip' type='button' data-type='{m}' aria-pressed='false'>{MEAL_HE[m]}<small>{len(groups[m])}</small></button>" for m in ordered]
+    # every card here is in rotation; the toggle is kept (hidden) so the shared script finds it
+    chips.append("<button class='chip rot' type='button' aria-pressed='false' hidden>ברוטציה</button>")
+    secs = "".join(f"<section data-type='{m}'><h2 class='sec'>{MEAL_HE[m]} <small>{len(groups[m])}</small></h2>"
+                   f"<div class='grid'>{''.join(card(r) for r in sorted(groups[m], key=lambda x: he_for(x)['name']))}</div></section>"
+                   for m in ordered)
+    return (f"<!DOCTYPE html><html lang='he' dir='rtl'><head><meta charset='utf-8'>"
+            f"<meta name='viewport' content='width=device-width,initial-scale=1'><title>ספר המתכונים</title>"
+            f"<meta name='claude:search' content='{escape(SEARCH_META)}'>{FONT_LINK}<style>{CSS}</style></head><body>"
+            f"<header class='top'><h1>ספר המתכונים</h1><p>{len(recipes)} מתכונים ברוטציה · מאקרו למנה ול-100 גרם · ציון לך ולליהי</p></header>"
+            f"<div class='bar'><div class='in'><input id='q' type='search' placeholder='חיפוש מתכון' aria-label='חיפוש מתכון'>"
+            f"<div class='chips'>{''.join(chips)}</div></div></div>"
+            f"<main>{secs}<p class='empty'>לא נמצאו מתכונים.</p></main>"
+            f"<div class='foot'>נוצר אוטומטית מ-intake/recipes</div>{JS}</body></html>")
 
 
 def main():
