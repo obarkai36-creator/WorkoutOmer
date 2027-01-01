@@ -1,5 +1,5 @@
 {
-  "now": 1798790954338,
+  "now": 1798792747818,
   "workouts": [
     {
       "datetime": "2027-01-01T09:30",
@@ -14359,7 +14359,7 @@
       "key": "chest",
       "label": "Chest",
       "section": "Chest",
-      "pct": 20,
+      "pct": 19,
       "readyInHours": 0,
       "ready": true
     },
@@ -14376,7 +14376,7 @@
       "label": "Shoulders",
       "section": "Shoulders",
       "pct": 37,
-      "readyInHours": 8.4,
+      "readyInHours": 8.3,
       "ready": false
     },
     "biceps": {
@@ -14455,7 +14455,7 @@
       "key": "cardio",
       "label": "Cardio",
       "section": "Cardio",
-      "pct": 20,
+      "pct": 19,
       "readyInHours": 0,
       "ready": true
     }
@@ -14463,14 +14463,14 @@
   "sections": {
     "Chest": {
       "section": "Chest",
-      "pct": 20,
+      "pct": 19,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "chest",
           "label": "Chest",
           "section": "Chest",
-          "pct": 20,
+          "pct": 19,
           "readyInHours": 0,
           "ready": true
         }
@@ -14494,14 +14494,14 @@
     "Shoulders": {
       "section": "Shoulders",
       "pct": 37,
-      "readyInHours": 8.4,
+      "readyInHours": 8.3,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
           "pct": 37,
-          "readyInHours": 8.4,
+          "readyInHours": 8.3,
           "ready": false
         }
       ]
@@ -14601,14 +14601,14 @@
     },
     "Cardio": {
       "section": "Cardio",
-      "pct": 20,
+      "pct": 19,
       "readyInHours": 0,
       "muscles": [
         {
           "key": "cardio",
           "label": "Cardio",
           "section": "Cardio",
-          "pct": 20,
+          "pct": 19,
           "readyInHours": 0,
           "ready": true
         }
@@ -16452,14 +16452,14 @@
       },
       {
         "label": "-1w",
-        "stress": 504,
-        "sessions": 5,
+        "stress": 551,
+        "sessions": 6,
         "acwr": 0.91
       },
       {
         "label": "This wk",
-        "stress": 593,
-        "sessions": 6,
+        "stress": 547,
+        "sessions": 5,
         "acwr": 1
       }
     ],
@@ -16475,7 +16475,7 @@
     "fatigue": 0,
     "restHours": 0,
     "readyNow": true,
-    "readyAt": "2027-01-01T08:09:14.338Z",
+    "readyAt": "2027-01-01T08:39:07.818Z",
     "neverLogged": false,
     "daysSince": 1.6,
     "suggestedExercises": [
@@ -16524,9 +16524,9 @@
       },
       {
         "section": "Push",
-        "fatigue": 20,
+        "fatigue": 19,
         "readyInHours": 0,
-        "daysSince": 2.7
+        "daysSince": 2.8
       },
       {
         "section": "Cardio",
@@ -16538,13 +16538,13 @@
         "section": "Pull",
         "fatigue": 23,
         "readyInHours": 0,
-        "daysSince": -0.1
+        "daysSince": 0
       }
     ],
     "suggestedCount": 2,
     "totalAvailable": 2,
     "typicalSessionSize": 1,
-    "aerobicLast7": 3,
+    "aerobicLast7": 2,
     "aerobicTarget": 3,
     "daysSinceAerobic": 1.6
   },
@@ -16557,7 +16557,8 @@
   ],
   "changes": [
     "You're below your PR on 18 lifts — closest wins first: Pec Fly Machine (82% of best), Incline DB Curl (84% of best), EZ Bar Curl (90% of best). Add a rep or a set before adding weight.",
-    "Hamstrings lag quads (2.78×). Keep RDLs/leg curls heavy and add a set."
+    "Hamstrings lag quads (2.78×). Keep RDLs/leg curls heavy and add a set.",
+    "Only 2/3 aerobic sessions this week — add an easy run or row."
   ],
   "timing": {
     "avgGap": 2.5,
@@ -16574,7 +16575,7 @@
       26,
       29
     ],
-    "daysSinceLast": -0.1,
+    "daysSinceLast": 0,
     "total": 123
   },
   "relstrength": {
@@ -16625,7 +16626,7 @@
   "aerobic": {
     "any": true,
     "count": 60,
-    "km7": 8.6,
+    "km7": 2.6,
     "km28": 42.8,
     "totalKm": 239.8,
     "longest": 13.35,
