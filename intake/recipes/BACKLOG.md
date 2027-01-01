@@ -10,11 +10,11 @@ When processed: analyze through the normal flow (reference only unless
 
 | # | Added | Link | Note |
 |---|-------|------|------|
-| 1 | 2026-12-28 | https://www.instagram.com/reel/Df44nh1uPRM/ | for laptop agent (next computer connection) |
-| 2 | 2026-12-28 | https://www.instagram.com/reel/Dha5dw7AYDV/ | for laptop agent (next computer connection) |
-| 3 | 2026-12-28 | https://www.instagram.com/reel/DgPJtnsOR7f/ | for laptop agent (next computer connection) |
 
 ## Done
 
 | # | Link | Recipe id |
 |---|------|-----------|
+| 1 | https://www.instagram.com/reel/Df44nh1uPRM/ | go_yogurt_apple_cake |
+| 2 | https://www.instagram.com/reel/Dha5dw7AYDV/ | rice_paper_cheese_burekas |
+| 3 | https://www.instagram.com/reel/DgPJtnsOR7f/ | one_pot_chicken_ptitim |
