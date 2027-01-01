@@ -2,17 +2,30 @@
   "date": "2027-01-01",
   "ingested": [
     {
-      "id": "one_pot_chicken_ptitim_optimized",
-      "name": "One-pot chicken with ptitim and vegetables (optimized)",
+      "id": "sheet_pan_gnocchi_chicken_tomato",
+      "name": "Sheet-pan gnocchi with chicken thighs and cherry tomatoes (ohav.turtle)",
+      "meal_type": "Chicken",
+      "adopted": false,
+      "replaced": false,
+      "serving_g": 320,
+      "kcal": 597,
+      "protein_g": 26,
+      "carbs_g": 62,
+      "fat_g": 27,
+      "fiber_g": 4.7
+    },
+    {
+      "id": "sheet_pan_gnocchi_chicken_tomato_optimized",
+      "name": "One-pan gnocchi with chicken, tomatoes and greens (optimized)",
       "meal_type": "Chicken",
       "adopted": true,
       "replaced": false,
-      "serving_g": 375,
-      "kcal": 358,
-      "protein_g": 37,
-      "carbs_g": 43,
-      "fat_g": 4,
-      "fiber_g": 5
+      "serving_g": 415,
+      "kcal": 506,
+      "protein_g": 40,
+      "carbs_g": 47,
+      "fat_g": 18,
+      "fiber_g": 6.7
     }
   ],
   "rejected": []
