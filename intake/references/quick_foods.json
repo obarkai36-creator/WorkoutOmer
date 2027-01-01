@@ -1,0 +1,19 @@
+{
+  "_note": "Everyday foods for log_day.py. Values are PER UNIT of `unit` (1 piece/slice/unit, or 1 g when unit is g). Micros are rough generic estimates. Recipes from the library are NOT here: log them with explicit macros from intake/recipes after syncing (see CLAUDE.md).",
+  "yellow_cheese": {"name": "Yellow cheese 9%", "unit": "slice", "m": [50, 7.5, 0, 2.25, 0], "u": {"zinc_mg": 0.9, "selenium_mcg": 3.5}},
+  "cherry_tomatoes": {"name": "Cherry tomatoes", "unit": "piece", "m": [2.65, 0.137, 0.587, 0.03, 0.18], "u": {"zinc_mg": 0.02, "folate_mcg_dfe": 2.5, "vitamin_c_mg": 1.8, "vitamin_e_mg": 0.077, "lycopene_mg": 0.435}},
+  "pro_yogurt": {"name": "Danone PRO Yogurt, 0% fat", "unit": "unit", "m": [112, 20, 6, 0.5, 0], "u": {"zinc_mg": 0.8, "selenium_mcg": 6}},
+  "cottage": {"name": "Cottage cheese", "unit": "g", "m": [0.98, 0.11, 0.034, 0.043, 0], "u": {"zinc_mg": 0.004, "selenium_mcg": 0.097, "folate_mcg_dfe": 0.12}},
+  "pro_pita": {"name": "Angel PRO Pita", "unit": "unit", "m": [125.6, 12.9, 14.2, 1.2, 3.7], "u": {"zinc_mg": 0.5, "selenium_mcg": 5, "folate_mcg_dfe": 8}},
+  "agami_pita": {"name": "Agami Pita Pro (whole spelt)", "unit": "unit", "m": [140, 15, 19, 2.5, 9], "u": {"zinc_mg": 0.5, "selenium_mcg": 5, "folate_mcg_dfe": 8}},
+  "simfonia": {"name": "Simfonia cheese spread", "unit": "g", "m": [1.08, 0.098, 0.046, 0.05, 0], "u": {"zinc_mg": 0.005, "selenium_mcg": 0.05}},
+  "bulgarian_5": {"name": "Bulgarian cheese 5%", "unit": "g", "m": [1.1, 0.16, 0.01, 0.05, 0], "u": {"zinc_mg": 0.02, "selenium_mcg": 0.1}},
+  "honey": {"name": "Honey", "unit": "g", "m": [3.04, 0, 0.83, 0, 0], "u": {}},
+  "green_apple": {"name": "Green apple", "unit": "unit", "m": [95, 0.5, 25, 0.3, 4.4], "u": {"vitamin_c_mg": 8, "folate_mcg_dfe": 5, "vitamin_e_mg": 0.3}},
+  "red_onion": {"name": "Red onion", "unit": "unit", "m": [44, 1.2, 10.2, 0.1, 1.8], "u": {"vitamin_c_mg": 8, "folate_mcg_dfe": 20, "zinc_mg": 0.2}},
+  "ptitim": {"name": "Ptitim (Israeli couscous), cooked", "unit": "g", "m": [1.6, 0.05, 0.32, 0.01, 0.01], "u": {"zinc_mg": 0.004, "selenium_mcg": 0.15}},
+  "hamantasch": {"name": "Hamantasch with chocolate filling", "unit": "g", "m": [4.4, 0.06, 0.6, 0.2, 0.027], "u": {}},
+  "dark_chocolate": {"name": "Dark chocolate", "unit": "g", "m": [5.8, 0.08, 0.46, 0.42, 0.1], "u": {"zinc_mg": 0.03}},
+  "chicken_breast": {"name": "Chicken breast, cooked", "unit": "g", "m": [1.65, 0.31, 0, 0.036, 0], "u": {"zinc_mg": 0.01, "selenium_mcg": 0.275}},
+  "teriyaki_chicken": {"name": "Teriyaki chicken breast", "unit": "g", "m": [1.679, 0.271, 0.064, 0.032, 0], "u": {"zinc_mg": 0.01, "selenium_mcg": 0.25}}
+}

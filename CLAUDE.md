@@ -18,6 +18,10 @@
 - Occasional mid-day messages are still logged live as before.
 
 ## Logging pipeline (per daily message)
+- Use the `log` skill (`python3 intake/log_day.py`, one JSON per message): it does steps 1, 2, 4 and 5 below
+  and rolls back on any problem. Workouts (step 3) are still edited by hand first. The steps are the fallback.
+- New clone: `git config core.hooksPath .githooks` (pre-commit check, `intake/check_day.py`). A closed day may
+  only change with `ALLOW_PAST=<date>` / `"allow_past": true`, on the user's request. Never `--no-verify`.
 1. Edit `intake/data/intake/<date>.json` (items, sleep, caffeine_shots,
    steps, in_progress, micros_sperm_priority).
 2. Mirrors under `intake/data/metrics/`: sleep.json, ejaculation.json

@@ -226,6 +226,11 @@ def persist_training_load(target_date):
                      "for the EWMA-ACWR methodology.",
             "entries": [],
         }
+    # Rebuilding an older day (e.g. a food correction) must not rewrite its saved
+    # load: today's bodyweight and library would leak into the history.
+    saved = next((e for e in store["entries"] if e["date"] == target_date), None)
+    if saved and any(e["date"] > target_date for e in store["entries"]):
+        return saved
     store["entries"] = [e for e in store["entries"] if e["date"] != target_date] + [entry]
     store["entries"].sort(key=lambda e: e["date"])
     with open(path, "w", encoding="utf-8") as f:
