@@ -61,7 +61,7 @@
   {"YYYY-MM-DD": day} forces a day (skipped once that day is logged).
   `PROGRAM.queue` {since, order:[...]} forces an ORDER of upcoming sessions
   (walks don't count as Cardio; only runs). Set 2026-12-31 (per user): Pull
-  (likely Fri 01-01) → Cardio (long run, Sat 01-02) → Legs.
+  (likely Fri 01-01) → Cardio (long run, moved to Mon 01-04, sore after tennis) → Legs.
 - Tight calves since 12-29 (per user): Push done without a run, intervals dropped until the next Pull; tennis 1 h
   on 12-30. `RUN_PLAN.next` {kind, since, note, day, date?} forces the next run (site day + runner app) until a run
   is logged after `since`; `RUN_PLAN.skip` {day, date | until} = no run that date / up to that date (now: Pull until 01-01). Tennis = aerobic library exercise, `durationMin` only.
