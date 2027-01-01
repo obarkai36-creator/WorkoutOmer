@@ -1,7 +1,7 @@
 {
   "_note": "Training sessions (manually mirrored from ../data.js) + a live report_snapshot computed by sync_training_snapshot.mjs from ../data.js + ../engine.js — run that script after editing data.js so this stays correlated with the workout dashboard.",
   "report_snapshot": {
-    "report_date": "2026-12-31",
+    "report_date": "2027-01-01",
     "latest_session": "Tennis, 1 hour (18:00-19:00). Effort not given; ~590 kcal gross (net ~510; 7.3 MET general tennis, 81.3 kg), rough estimate.",
     "sessions_logged": 122,
     "sessions_per_week": 4.8,
@@ -10,9 +10,10 @@
     "aerobic_sessions_28d": 11,
     "avg_pace": "9:53/km",
     "avg_hr": 142,
-    "acwr": 0.88,
+    "acwr": 0.71,
     "recommended_next": "Pull day",
     "alerts": [
+      "Load ratio 0.71 (<0.8). A normal training week will bring this back up.",
       "Nothing acutely concerning. The notes below are housekeeping, not warnings."
     ],
     "next_run": "Long run 6.5 km @ 6:53/km"
