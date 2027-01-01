@@ -24,6 +24,17 @@
       "carbs_g": 0,
       "fat_g": 0,
       "fiber_g": 0
+    },
+    {
+      "time": "09:00",
+      "name": "Danone PRO Yogurt, 0% fat",
+      "category": "food",
+      "qty": "1 unit",
+      "kcal": 112,
+      "protein_g": 20,
+      "carbs_g": 6,
+      "fat_g": 0.5,
+      "fiber_g": 0
     }
   ],
   "sleep": {
@@ -36,8 +47,8 @@
   "workout_today": false,
   "caffeine_shots": 2,
   "micros_sperm_priority": {
-    "zinc_mg": 2.8,
-    "selenium_mcg": 0,
+    "zinc_mg": 3.6,
+    "selenium_mcg": 6,
     "folate_mcg_dfe": 100,
     "omega3_epa_dha_mg": 0,
     "vitamin_c_mg": 0,
@@ -47,5 +58,7 @@
   },
   "steps": null,
   "status_note": "In progress. Slept 8h40m. Weigh-in 81.1 kg.",
-  "assumptions": []
+  "assumptions": [
+    "Food micros are generic estimates."
+  ]
 }
