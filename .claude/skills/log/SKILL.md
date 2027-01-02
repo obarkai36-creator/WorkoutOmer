@@ -30,7 +30,7 @@ every file back.
 | `items[].coffee` / `.supp` | `espresso`, `double_espresso` / `mayven`, `essential5`, `omega3`, `creatine` |
 | other item | explicit `name`, `qty`, all five macros, `micros`; `shots` for other coffees |
 | `meal`, `note`, `time_approx` | "Lunch — " prefix, free note, time not given by the user |
-| `sleep` | `"23:20-8:00"`; required when the message opens a new day |
+| `sleep` | `"23:20-8:00"`; required when the message opens a new day, except while tracking is paused (`SLEEP_PAUSES` in generate_dashboard.py) |
 | `remove` | `[{"time": "19:00", "name": "yogurt"}]`; swap = remove + item in one call |
 | `weigh` | `{"weight_kg": 81.1, "body_fat_pct": 26.9, ...}` (keys as in metrics/weight.json) |
 | `events`, `retainers` | `[{"time": "21:00", "type": "self"}]`, `true`/`false` only if the user said so |

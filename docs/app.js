@@ -247,7 +247,7 @@ function renderHero(day, energy, sperm) {
     </div>
   </div>
   <div class="panel" style="margin-top:12px">
-    <h2>Energy factors <span class="tag">— all 5 inputs, not just the biggest drag</span></h2>
+    <h2>Energy factors <span class="tag">— every tracked input, not just the biggest drag</span></h2>
     ${Object.entries(energy.factors).map(([k, v]) => metricRow({
       label: k.charAt(0).toUpperCase() + k.slice(1), consumed: v, target: null, pct: v,
       note: energy.details ? energy.details[k] : "",
@@ -302,7 +302,7 @@ function renderTiles(day, row, isLatest) {
       <div class="sub" style="margin-top:2px">${day.sleep.sleep_start} – ${day.sleep.sleep_end}</div>
       <div class="tile-divider"></div>
       <div class="trendrow"><span class="trend-pill ${day.sleep.duration_hours >= 7 && day.sleep.duration_hours <= 9 ? "" : "warn"}">${day.sleep.duration_hours >= 7 && day.sleep.duration_hours <= 9 ? "In target band" : "Outside 7-9h band"}</span></div>` :
-      `<div class="empty-state">No sleep logged this day.</div>`}
+      `<div class="empty-state">${day.sleep_paused ? "Sleep tracking is paused." : "No sleep logged this day."}</div>`}
     </div>
 
     <div class="tile tap" data-tile="bodycomp">
@@ -636,7 +636,7 @@ function renderSpermDetail(day) {
 }
 
 function renderSleepDetail(day) {
-  if (!day.sleep) return `<div class="empty-state">No sleep logged this day.</div>`;
+  if (!day.sleep) return `<div class="empty-state">${day.sleep_paused ? "Sleep tracking is paused. Earlier nights are still in the trend below." : "No sleep logged this day."}</div>${day.sleep_paused ? `<div class="dgrid"><div class="dpanel span"><h4>Sleep trend <span class="tag">(last 30 days)</span></h4><div class="chart-box"><canvas id="chSleepPillar"></canvas></div></div></div>` : ""}`;
   const windows = [7, 30, 90].map((n) => {
     const rows = trailingRows(state.current, n).filter((r) => r.sleep_hours !== null && r.sleep_hours !== undefined);
     return { n, rows, avg: rows.length ? rows.reduce((s, r) => s + r.sleep_hours, 0) / rows.length : null };
@@ -907,7 +907,7 @@ function renderToday(day, row, isLatest) {
   const kpis = [
     kpi("nutrition", "Calories", `${fmt(m.calories.consumed)}<small>/${m.calories.target}</small>`, day.exclude_from_monthly_macros ? "not fully tracked" : `${m.calories.pct ?? "—"}% of target`, HUES.nutrition.b),
     kpi("nutrition", "Protein", `${fmt(m.protein_g.consumed)}<small>/${m.protein_g.target}g</small>`, `carbs ${fmt(m.carbs_g.consumed)} · fat ${fmt(m.fat_g.consumed)} · fiber ${fmt(m.fiber_g.consumed)}`, HUES.nutrition.b),
-    kpi("sleep", "Sleep", day.sleep ? `${fmt(day.sleep.duration_hours,1)}<small>h</small>` : "—", day.sleep ? `${day.sleep.sleep_start}–${day.sleep.sleep_end}${sleepOk ? "" : " · off target"}` : "not logged", HUES.sleep.b),
+    kpi("sleep", "Sleep", day.sleep ? `${fmt(day.sleep.duration_hours,1)}<small>h</small>` : "—", day.sleep ? `${day.sleep.sleep_start}–${day.sleep.sleep_end}${sleepOk ? "" : " · off target"}` : day.sleep_paused ? "paused" : "not logged", HUES.sleep.b),
     kpi("supplements", "Steps", day.steps ? fmt(day.steps) : "—", day.steps ? "logged" : "not logged yet", COLORS.good),
     kpi("energy", "Energy", e ? `${e.overall}` : "—", e ? e.band.label : "no score", HUES.energy.b),
     kpi("sperm", "Sperm score", day.sperm_score ? `${day.sperm_score.overall}` : "🔒", day.sperm_trend ? `90-day ${day.sperm_trend.overall}` : (day.sperm_score ? day.sperm_score.band.label : "locked"), HUES.sperm.b),

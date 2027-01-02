@@ -338,6 +338,24 @@ def _paused(label, date):
     return bool(date) and any(l == label and s <= date <= e for l, s, e in SUPPLEMENT_PAUSES)
 
 
+# Sleep tracking off (per user). Wake-up dates, inclusive. While paused, a night that
+# isn't logged is left out of the scores instead of counting as a neutral 70.
+# To resume: set the real end date.
+SLEEP_PAUSES = [
+    ("2027-01-02", "2099-12-31"),  # until further notice; first night was long but interrupted, no times given
+]
+
+
+def sleep_paused(date):
+    return any(s <= date <= e for s, e in SLEEP_PAUSES)
+
+
+def weighted_score(factors, weights):
+    """Weighted mean over the factors that are present (weights renormalized)."""
+    present = {k: w for k, w in weights.items() if k in factors}
+    return sum(factors[k] * w for k, w in present.items()) / sum(present.values())
+
+
 def expected_supplements_for(date=None):
     multivit_row = MULTIVIT_ROW_THORNE if (date and date < MAYVEN_SWAP_DATE) else MULTIVIT_ROW_MAYVEN
     rows = list(BASE_SUPPLEMENTS_PRE) + [multivit_row]
@@ -667,8 +685,11 @@ def compute_window_factors(profile, target_date, all_days, weight_entries, sleep
         "alcohol": alcohol, "heat_travel_exposure": heat_travel_exposure, "smoking": smoking,
         "ejaculatory_frequency": ejaculatory_frequency,
     }
+    sleep_off = not week_nights and sleep_paused(target_date)
+    if sleep_off:
+        del factors["sleep"]
     caveats = [c for c in [
-        "No nights logged in this window yet — sleep factor defaulted to neutral." if not week_nights else "",
+        "Sleep tracking is paused — left out of the score." if sleep_off else "No nights logged in this window yet — sleep factor defaulted to neutral." if not week_nights else "",
         "No ejaculation events logged yet — factor defaulted to neutral." if not ejac_entries else "",
         f"{untracked_days_in_window} day(s) in this window had no food tracking (macro break) — excluded from the nutrition factor." if untracked_days_in_window else "",
     ] if c]
@@ -790,19 +811,19 @@ def compute_energy_score(profile, target_date, todays_intake, sleep_entries, lif
     food_untracked = bool(todays_intake.get("exclude_from_monthly_macros"))
     if food_untracked:
         del factors["nutrition"]
-        weights = {k: w for k, w in weights.items() if k != "nutrition"}
-        total_w = sum(weights.values())
-        weights = {k: w / total_w for k, w in weights.items()}
+    sleep_off = not night and sleep_paused(target_date)
+    if sleep_off:
+        del factors["sleep"]
 
-    overall = round(sum(factors[k] * w for k, w in weights.items()))
+    overall = round(weighted_score(factors, weights))
 
     caveats = [c for c in [
-        "no sleep logged for last night" if not night else "",
+        "sleep tracking paused — excluded from the score" if sleep_off else "no sleep logged for last night" if not night else "",
         "no workout history yet" if not workout_dates else "",
         "nutrition not tracked today (macro break) — excluded from the score" if food_untracked else "",
     ] if c]
     factor_desc = "today's caffeine/alcohol" if food_untracked else "today's nutrition/caffeine/alcohol"
-    notes = f"Computed for {target_date} from last night's sleep, {factor_desc}, and recent movement." \
+    notes = f"Computed for {target_date} from {'' if sleep_off else "last night's sleep, "}{factor_desc}{'' if sleep_off else ','} and recent movement." \
         + (" (" + "; ".join(caveats) + ")." if caveats else "")
 
     # Raw numbers behind each factor score, for the "advanced stats" breakdown —
@@ -817,6 +838,8 @@ def compute_energy_score(profile, target_date, todays_intake, sleep_entries, lif
     }
     if food_untracked:
         del details["nutrition"]
+    if sleep_off:
+        del details["sleep"]
 
     return {"date": target_date, "overall": overall, "factors": factors, "details": details, "notes": notes}
 
@@ -927,7 +950,7 @@ def generate_suggestions(profile, all_days, weight_entries, sleep_entries, lifes
     if len(recent_alcohol) >= 5:
         sugg.append(f"Alcohol logged on {len(recent_alcohol)} of the last 14 days — well above the <=1/week baseline and the most consistent drag on the sperm-optimization score. A genuine dry stretch is the single highest-leverage change available right now.")
 
-    if sleep_entries:
+    if sleep_entries and not sleep_paused(target_date):
         avg_sleep = sum(e["duration_hours"] for e in sleep_entries) / len(sleep_entries)
         if len(sleep_entries) < 14:
             sugg.append(f"Average logged sleep is {avg_sleep:.1f}h across {len(sleep_entries)} night(s) tracked — keep logging nightly to get a reliable trend (still an early sample).")
@@ -1021,9 +1044,9 @@ def build(target_date, unified=False):
         wk = sperm["weeks"][-1]
         trend = sperm.get("trend", [wk])[-1]
     weights = sperm["model"]["weights"]
-    overall = sum(wk["factors"][k] * w for k, w in weights.items())
+    overall = weighted_score(wk["factors"], weights)
     sband = band_for(overall, sperm["model"]["bands"])
-    trend_overall = round(sum(trend["factors"][k] * w for k, w in weights.items()))
+    trend_overall = round(weighted_score(trend["factors"], weights))
     trend_band = band_for(trend_overall, sperm["model"]["bands"])
 
     td_ref = datetime.strptime(target_date, "%Y-%m-%d")
@@ -1032,7 +1055,7 @@ def build(target_date, unified=False):
     sleep_upto = sorted(
         [e for e in sleep.get("entries", []) if e["date"] <= target_date],
         key=lambda e: e["date"])
-    if sleep_upto:
+    if sleep_upto and (sleep_upto[-1]["date"] == target_date or not sleep_paused(target_date)):
         latest_sleep = sleep_upto[-1]
         last7_sleep = [e for e in sleep_upto
                        if 0 <= (td_ref - datetime.strptime(e["date"], "%Y-%m-%d")).days < 7]
@@ -1277,7 +1300,7 @@ def build(target_date, unified=False):
         qv_chips.append({"v": "🔒", "k": "Sperm score"})
     qv_chips.append({"v": f"{tot['kcal']:g}", "k": f"kcal (of {t['calories_kcal']:g})"})
     qv_chips.append({"v": f"{tot['protein_g']:g}g", "k": f"protein (of {t['protein_g']:g}g)"})
-    if sleep_upto:
+    if sleep_panel:
         qv_chips.append({"v": f"{h:g}h", "k": f"Sleep ({sleep_label})", "color": sleep_color})
     if intake.get("workout_today"):
         wsum = intake.get("workout_summary") or ""

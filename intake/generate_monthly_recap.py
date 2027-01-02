@@ -230,7 +230,7 @@ def aggregate_month(ym, profile, sperm_model, all_days, weight_entries, sleep_en
     energy_worst = min(energy_in, key=lambda d: d["overall"]) if energy_in else None
 
     sperm_in = [w for w in sperm_weeks if not w.get("sample") and in_range(w["week_end"], start, end)]
-    sperm_overalls = [sum(w["factors"][k] * wt for k, wt in sperm_model["weights"].items()) for w in sperm_in]
+    sperm_overalls = [sum(w["factors"][k] * wt for k, wt in sperm_model["weights"].items() if k in w["factors"]) / sum(wt for k, wt in sperm_model["weights"].items() if k in w["factors"]) for w in sperm_in]
     sperm_best = sperm_in[sperm_overalls.index(max(sperm_overalls))] if sperm_overalls else None
     sperm_worst = sperm_in[sperm_overalls.index(min(sperm_overalls))] if sperm_overalls else None
 

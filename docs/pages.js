@@ -125,7 +125,7 @@ function pageToday(day, row, isLatest) {
   const wt = [...state.index.days.filter((r) => r.date <= state.current && r.weight_kg != null)];
   const T = (go, n, v, u, s, sp) => `<button class="st" data-go="${go}"><div class="n">${n}</div><div class="v">${v}${u ? `<small>${u}</small>` : ""}</div><div class="s">${s}</div>${spark(sp)}</button>`;
   const tiles = `<div class="tiles">
-    ${T("body:Sleep", "Sleep", day.sleep ? fmt(day.sleep.duration_hours, 1) : "—", "h", day.sleep ? `${day.sleep.sleep_start}–${day.sleep.sleep_end}` : "not logged", rows.map((r) => r.sleep_hours))}
+    ${T("body:Sleep", "Sleep", day.sleep ? fmt(day.sleep.duration_hours, 1) : "—", "h", day.sleep ? `${day.sleep.sleep_start}–${day.sleep.sleep_end}` : day.sleep_paused ? "paused" : "not logged", rows.map((r) => r.sleep_hours))}
     ${T("body:Weight", "Weight", wt.length ? fmt(wt.at(-1).weight_kg, 1) : "—", "kg", wt.length ? `weighed ${short(wt.at(-1).date)}` : "", wt.slice(-10).map((r) => r.weight_kg))}
     ${T("body:Weight", "Steps", day.steps ? fmt(day.steps) : "—", "", day.steps ? "" : "not logged", rows.map((r) => r.steps))}
     ${T("body:Energy", "Energy", e ? e.overall : "—", "", e ? e.band.label : "no score", rows.map((r) => r.energy_score))}

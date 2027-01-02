@@ -100,7 +100,7 @@ def export_day(target_date, all_days_by_date, profile, weight_entries, sleep_ent
     if score_unlocked:
         wk = gd.compute_current_week(profile, target_date, all_days_list, weight_entries,
                                       sleep_entries, lifestyle_events, ejac_entries)
-        overall = round(sum(wk["factors"][k] * w for k, w in sperm_weights.items()))
+        overall = round(gd.weighted_score(wk["factors"], sperm_weights))
         sperm_score = {**wk, "overall": overall, "band": gd.band_for(overall, sperm_bands)}
 
         # ~90-day trailing trend — the biologically-relevant window
@@ -108,7 +108,7 @@ def export_day(target_date, all_days_by_date, profile, weight_entries, sleep_ent
         # "current habits" score above rather than replacing it.
         trend = gd.compute_trailing_trend(profile, target_date, all_days_list, weight_entries,
                                            sleep_entries, lifestyle_events, ejac_entries)
-        trend_overall = round(sum(trend["factors"][k] * w for k, w in sperm_weights.items()))
+        trend_overall = round(gd.weighted_score(trend["factors"], sperm_weights))
         sperm_trend = {**trend, "overall": trend_overall, "band": gd.band_for(trend_overall, sperm_bands)}
 
     energy = gd.compute_energy_score(profile, target_date, intake, sleep_entries,
@@ -137,6 +137,7 @@ def export_day(target_date, all_days_by_date, profile, weight_entries, sleep_ent
         "items": items,
         "weight": weight_entry,
         "sleep": sleep_entry,
+        "sleep_paused": sleep_entry is None and gd.sleep_paused(target_date),
         "lifestyle_events": day_lifestyle,
         "ejaculation_events": day_ejac,
         "retainers": retainer_entry,

@@ -36,6 +36,8 @@
 5. EOD: steps, `in_progress: false`, `python3 generate_dashboard.py <date> --unified`,
    export. Retainers: only note it if the last 3 CALENDAR nights are all
    unworn/unlogged (goal 2x/week); don't ask otherwise.
+- Sleep tracking is OFF from 2027-01-02 until the user says otherwise (`SLEEP_PAUSES` in generate_dashboard.py):
+  don't ask for it, days open without it, scores leave it out. To resume, set the end date there.
 - Untracked-food days: `exclude_from_monthly_macros: true` + `exclude_reason`;
   items logged before the request stay. Still log supplements, caffeine,
   workouts, sleep, lifestyle.
@@ -98,7 +100,7 @@
   written by export_training_state.mjs; never fetch files outside docs/).
   A new Training panel needs a match in `TRAIN_GROUPS` (else it lands in Log).
 - Bump `?v=` in docs/index.html whenever app.js/pages.js/style.css/pages.css
-  change (currently `20270101-1`). Installable (manifest + network-first sw.js).
+  change (currently `20270102-1`). Installable (manifest + network-first sw.js).
   Previous design, still openable: docs/_archive/pre-night-2026-12-23/.
 - Never drop a panel just because its data is empty — show an empty state.
 - Copy button includes optional rows.

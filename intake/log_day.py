@@ -32,6 +32,11 @@ class Bad(Exception):
     pass
 
 
+def sleep_paused(date):
+    from generate_dashboard import sleep_paused as f  # SLEEP_PAUSES lives there, next to SUPPLEMENT_PAUSES
+    return f(date)
+
+
 def load(p):
     with open(p, encoding="utf-8") as f:
         return json.load(f)
@@ -200,7 +205,7 @@ def apply(spec, foods):
             notes.append("closed without steps")
         d["in_progress"] = False
         d["status_note"] = d["status_note"].replace("In progress.", "Closed.")
-    if d["sleep"] is None:
+    if d["sleep"] is None and not sleep_paused(date):
         raise Bad(f"{date} has no sleep yet; include \"sleep\" when opening a day")
     out[path] = d
     return out, notes
