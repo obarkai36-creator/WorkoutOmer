@@ -2720,6 +2720,22 @@
       },
       "notes": "Computed from real logged data for 2026-12-25 → 2026-12-31 (7 day(s) logged this window).",
       "sample": false
+    },
+    {
+      "week_start": "2026-12-26",
+      "week_end": "2027-01-01",
+      "window_days": 7,
+      "factors": {
+        "nutrition": 85,
+        "body_composition": 3,
+        "sleep": 96,
+        "alcohol": 100,
+        "heat_travel_exposure": 100,
+        "smoking": 100,
+        "ejaculatory_frequency": 85
+      },
+      "notes": "Computed from real logged data for 2026-12-26 → 2027-01-01 (7 day(s) logged this window). 1 day(s) in this window had no food tracking (macro break) — excluded from the nutrition factor.",
+      "sample": false
     }
   ],
   "trend": [
@@ -5457,6 +5473,22 @@
         "ejaculatory_frequency": 100
       },
       "notes": "Computed from real logged data for 2026-10-03 → 2026-12-31 (90 day(s) logged this window). 34 day(s) in this window had no food tracking (macro break) — excluded from the nutrition factor.",
+      "sample": false
+    },
+    {
+      "week_start": "2026-10-04",
+      "week_end": "2027-01-01",
+      "window_days": 90,
+      "factors": {
+        "nutrition": 88,
+        "body_composition": 3,
+        "sleep": 92,
+        "alcohol": 98,
+        "heat_travel_exposure": 100,
+        "smoking": 100,
+        "ejaculatory_frequency": 100
+      },
+      "notes": "Computed from real logged data for 2026-10-04 → 2027-01-01 (90 day(s) logged this window). 35 day(s) in this window had no food tracking (macro break) — excluded from the nutrition factor.",
       "sample": false
     }
   ]
