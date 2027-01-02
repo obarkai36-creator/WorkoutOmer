@@ -1,7 +1,7 @@
 {
   "date": "2027-01-02",
   "day_number": 189,
-  "in_progress": true,
+  "in_progress": false,
   "items": [
     {
       "time": "09:30",
@@ -96,9 +96,11 @@
     "vitamin_e_mg": 134,
     "lycopene_mg": 0
   },
-  "steps": null,
-  "status_note": "In progress. Food not tracked today.",
-  "assumptions": [],
+  "steps": 9000,
+  "status_note": "Closed. Food not tracked today.",
+  "assumptions": [
+    "Steps include the 5.8 km morning walk, per user."
+  ],
   "exclude_from_monthly_macros": true,
   "exclude_reason": "Food not tracked today, per user."
 }
