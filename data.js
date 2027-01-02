@@ -485,6 +485,14 @@ const SNAPSHOT = [
  * log real timestamps. Today's session time is set to this morning.
  */
 const WORKOUTS = [
+  // 2027-01-02 — Outdoor Walk auto-logged by Omer Runner
+  {
+    datetime: "2027-01-02T09:39", runId: "run-202701020939-5t7x", note: "Walk — 5.8 km @ 10:30/km (Omer Runner, auto-logged) · ~352 kcal (net 265; ACSM walking, 0.7% grade, 81.1 kg) · splits 10:29, 10:40, 11:01, 10:08, 10:15 · per 500 m 10:24, 10:34, 11:04, 10:17, 10:43, 11:18, 10:03, 10:13, 10:00, 10:29, 10:18, 10:47 (last 0.3 km)",
+    exercises: [
+      { name: "Outdoor Walk", distanceKm: 5.8, durationMin: 60.88, elevationGainM: 41, kcal: 352 },
+    ],
+  },
+
   // 1 Jan — Pull (morning)
   {
     datetime: "2027-01-01T09:30", note: "Pull (09:30), no run as planned (long run next day). PRs: Pull-Ups, Cable Face Pull, Low Pulley Biceps Curl, Cable External Rotation, Bird Dog. Incline Hammer Curl kept at 16kg each for form.",

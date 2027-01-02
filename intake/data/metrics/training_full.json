@@ -1,6 +1,36 @@
 {
-  "now": 1798872766979,
+  "now": 1798879329283,
   "workouts": [
+    {
+      "datetime": "2027-01-02T09:39",
+      "runId": "run-202701020939-5t7x",
+      "note": "Walk — 5.8 km @ 10:30/km (Omer Runner, auto-logged) · ~352 kcal (net 265; ACSM walking, 0.7% grade, 81.1 kg) · splits 10:29, 10:40, 11:01, 10:08, 10:15 · per 500 m 10:24, 10:34, 11:04, 10:17, 10:43, 11:18, 10:03, 10:13, 10:00, 10:29, 10:18, 10:47 (last 0.3 km)",
+      "exercises": [
+        {
+          "name": "Outdoor Walk",
+          "distanceKm": 5.8,
+          "durationMin": 60.88,
+          "elevationGainM": 41,
+          "kcal": 352,
+          "load": 547.9200000000001,
+          "top1RM": 0,
+          "topWeight": 0,
+          "muscles": {
+            "cardio": 547.9200000000001,
+            "quads": 109.58400000000002,
+            "calves": 109.58400000000002
+          },
+          "kind": "aerobic"
+        }
+      ],
+      "t": 1798882740000,
+      "muscleLoad": {
+        "cardio": 547.9200000000001,
+        "quads": 109.58400000000002,
+        "calves": 109.58400000000002
+      },
+      "isAerobic": true
+    },
     {
       "datetime": "2027-01-01T09:30",
       "note": "Pull (09:30), no run as planned (long run next day). PRs: Pull-Ups, Cable Face Pull, Low Pulley Biceps Curl, Cable External Rotation, Bird Dog. Incline Hammer Curl kept at 16kg each for form.",
@@ -14378,8 +14408,8 @@
       "key": "shoulders",
       "label": "Shoulders",
       "section": "Shoulders",
-      "pct": 33,
-      "readyInHours": 4,
+      "pct": 31,
+      "readyInHours": 2.2,
       "ready": false,
       "reported": false
     },
@@ -14387,8 +14417,8 @@
       "key": "biceps",
       "label": "Biceps",
       "section": "Arms",
-      "pct": 37,
-      "readyInHours": 8.7,
+      "pct": 36,
+      "readyInHours": 6.9,
       "ready": false,
       "reported": false
     },
@@ -14414,8 +14444,8 @@
       "key": "quads",
       "label": "Quads",
       "section": "Legs",
-      "pct": 44,
-      "readyInHours": 32.9,
+      "pct": 55,
+      "readyInHours": 48.8,
       "ready": false,
       "reported": false
     },
@@ -14423,8 +14453,8 @@
       "key": "hamstrings",
       "label": "Hamstrings",
       "section": "Legs",
-      "pct": 54,
-      "readyInHours": 34.7,
+      "pct": 62,
+      "readyInHours": 43.7,
       "ready": false,
       "reported": true
     },
@@ -14432,8 +14462,8 @@
       "key": "glutes",
       "label": "Glutes",
       "section": "Legs",
-      "pct": 44,
-      "readyInHours": 31.6,
+      "pct": 53,
+      "readyInHours": 44.9,
       "ready": false,
       "reported": false
     },
@@ -14441,7 +14471,7 @@
       "key": "adductors",
       "label": "Adductors",
       "section": "Legs",
-      "pct": 25,
+      "pct": 24,
       "readyInHours": 0,
       "ready": true,
       "reported": false
@@ -14450,8 +14480,8 @@
       "key": "calves",
       "label": "Calves",
       "section": "Legs",
-      "pct": 45,
-      "readyInHours": 16.4,
+      "pct": 62,
+      "readyInHours": 28.9,
       "ready": false,
       "reported": true
     },
@@ -14459,8 +14489,8 @@
       "key": "lowerback",
       "label": "Lower back",
       "section": "Legs",
-      "pct": 54,
-      "readyInHours": 34.7,
+      "pct": 57,
+      "readyInHours": 38.5,
       "ready": false,
       "reported": true
     },
@@ -14477,9 +14507,9 @@
       "key": "cardio",
       "label": "Cardio",
       "section": "Cardio",
-      "pct": 9,
-      "readyInHours": 0,
-      "ready": true,
+      "pct": 79,
+      "readyInHours": 29.7,
+      "ready": false,
       "reported": false
     }
   },
@@ -14518,15 +14548,15 @@
     },
     "Shoulders": {
       "section": "Shoulders",
-      "pct": 33,
-      "readyInHours": 4,
+      "pct": 31,
+      "readyInHours": 2.2,
       "muscles": [
         {
           "key": "shoulders",
           "label": "Shoulders",
           "section": "Shoulders",
-          "pct": 33,
-          "readyInHours": 4,
+          "pct": 31,
+          "readyInHours": 2.2,
           "ready": false,
           "reported": false
         }
@@ -14534,15 +14564,15 @@
     },
     "Arms": {
       "section": "Arms",
-      "pct": 37,
-      "readyInHours": 8.7,
+      "pct": 36,
+      "readyInHours": 6.9,
       "muscles": [
         {
           "key": "biceps",
           "label": "Biceps",
           "section": "Arms",
-          "pct": 37,
-          "readyInHours": 8.7,
+          "pct": 36,
+          "readyInHours": 6.9,
           "ready": false,
           "reported": false
         },
@@ -14568,24 +14598,15 @@
     },
     "Legs": {
       "section": "Legs",
-      "pct": 54,
-      "readyInHours": 34.7,
+      "pct": 62,
+      "readyInHours": 48.8,
       "muscles": [
         {
           "key": "hamstrings",
           "label": "Hamstrings",
           "section": "Legs",
-          "pct": 54,
-          "readyInHours": 34.7,
-          "ready": false,
-          "reported": true
-        },
-        {
-          "key": "lowerback",
-          "label": "Lower back",
-          "section": "Legs",
-          "pct": 54,
-          "readyInHours": 34.7,
+          "pct": 62,
+          "readyInHours": 43.7,
           "ready": false,
           "reported": true
         },
@@ -14593,8 +14614,17 @@
           "key": "calves",
           "label": "Calves",
           "section": "Legs",
-          "pct": 45,
-          "readyInHours": 16.4,
+          "pct": 62,
+          "readyInHours": 28.9,
+          "ready": false,
+          "reported": true
+        },
+        {
+          "key": "lowerback",
+          "label": "Lower back",
+          "section": "Legs",
+          "pct": 57,
+          "readyInHours": 38.5,
           "ready": false,
           "reported": true
         },
@@ -14602,8 +14632,8 @@
           "key": "quads",
           "label": "Quads",
           "section": "Legs",
-          "pct": 44,
-          "readyInHours": 32.9,
+          "pct": 55,
+          "readyInHours": 48.8,
           "ready": false,
           "reported": false
         },
@@ -14611,8 +14641,8 @@
           "key": "glutes",
           "label": "Glutes",
           "section": "Legs",
-          "pct": 44,
-          "readyInHours": 31.6,
+          "pct": 53,
+          "readyInHours": 44.9,
           "ready": false,
           "reported": false
         },
@@ -14620,7 +14650,7 @@
           "key": "adductors",
           "label": "Adductors",
           "section": "Legs",
-          "pct": 25,
+          "pct": 24,
           "readyInHours": 0,
           "ready": true,
           "reported": false
@@ -14645,16 +14675,16 @@
     },
     "Cardio": {
       "section": "Cardio",
-      "pct": 9,
-      "readyInHours": 0,
+      "pct": 79,
+      "readyInHours": 29.7,
       "muscles": [
         {
           "key": "cardio",
           "label": "Cardio",
           "section": "Cardio",
-          "pct": 9,
-          "readyInHours": 0,
-          "ready": true,
+          "pct": 79,
+          "readyInHours": 29.7,
+          "ready": false,
           "reported": false
         }
       ]
@@ -15027,7 +15057,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Low Row",
@@ -15362,7 +15392,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Cable Face Pull",
@@ -15383,7 +15413,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Cable Shoulder Press",
@@ -15631,7 +15661,7 @@
         "isPR": false,
         "belowPR": true,
         "gap": 1,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Incline DB Curl",
@@ -15732,7 +15762,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Biceps Curl Machine",
@@ -16292,7 +16322,7 @@
         "isPR": true,
         "belowPR": false,
         "gap": 0,
-        "inToday": true
+        "inToday": false
       },
       {
         "name": "Slow Bicycle Crunch",
@@ -16473,14 +16503,14 @@
     "weeks": [
       {
         "label": "-5w",
-        "stress": 446,
-        "sessions": 3,
+        "stress": 685,
+        "sessions": 4,
         "acwr": 1.23
       },
       {
         "label": "-4w",
-        "stress": 796,
-        "sessions": 4,
+        "stress": 558,
+        "sessions": 3,
         "acwr": 0.98
       },
       {
@@ -16505,24 +16535,24 @@
         "label": "This wk",
         "stress": 667,
         "sessions": 6,
-        "acwr": 0.8
+        "acwr": 0.97
       }
     ],
-    "acute": 62.65,
-    "chronic": 77.93,
-    "acwr": 0.8,
+    "acute": 80.65,
+    "chronic": 82.9,
+    "acwr": 0.97,
     "acwrZone": "ok",
-    "sessions28": 19
+    "sessions28": 20
   },
   "recommendation": {
     "section": "Cardio",
     "program": "Push / Pull / Legs + Cardio",
-    "fatigue": 54,
-    "restHours": 34.7,
+    "fatigue": 62,
+    "restHours": 48.8,
     "readyNow": false,
-    "readyAt": "2027-01-03T17:34:46.979Z",
+    "readyAt": "2027-01-04T09:30:09.283Z",
     "neverLogged": false,
-    "daysSince": 2.5,
+    "daysSince": 0,
     "suggestedExercises": [
       {
         "name": "Outdoor Run",
@@ -16541,24 +16571,24 @@
         }
       },
       {
-        "name": "Slow Bicycle Crunch",
+        "name": "Standing Cross-Body Knee Drive",
         "region": "Core (rotating)",
         "alternatives": [],
         "optional": false,
-        "best": "BW × 2×10 each side",
-        "best1RM": 108.9,
+        "best": "BW × 2×12 each side",
+        "best1RM": 114.4,
         "iso": false,
         "target": {
           "status": "progress",
-          "text": "+1 rep (aim 2×11)",
-          "note": "Add 1 rep per set at the same weight — aim for 2×11 from BW × 2×10 each side.",
-          "plan": "BW*2*11"
+          "text": "+2.5kg (reset to 2×8)",
+          "note": "You're at 12 reps on BW × 2×12 each side — step the weight up ~2.5kg and reset to 2×8.",
+          "plan": "BW*2*8"
         },
         "core": true
       }
     ],
     "guidance": [
-      "Legs are still recovering (hamstrings 54%, lower back 54%): wait ~35h, or keep it to an easy walk.",
+      "Legs are still recovering (hamstrings 62%, calves 62%, lower back 57%, quads 55%, glutes 53%): wait ~49h, or keep it to an easy walk.",
       "Long-run day of the 4-day week (10K plan)."
     ],
     "ranked": [
@@ -16566,33 +16596,33 @@
         "section": "Push",
         "fatigue": 13,
         "readyInHours": 0,
-        "daysSince": 3.7
+        "daysSince": 3.8
       },
       {
         "section": "Pull",
         "fatigue": 16,
         "readyInHours": 0,
-        "daysSince": 0.9
+        "daysSince": 1
       },
       {
         "section": "Legs",
-        "fatigue": 54,
-        "readyInHours": 34.7,
-        "daysSince": 20.9
+        "fatigue": 62,
+        "readyInHours": 48.8,
+        "daysSince": 21
       },
       {
         "section": "Cardio",
-        "fatigue": 54,
-        "readyInHours": 34.7,
-        "daysSince": 2.5
+        "fatigue": 62,
+        "readyInHours": 48.8,
+        "daysSince": 0
       }
     ],
     "suggestedCount": 2,
     "totalAvailable": 2,
     "typicalSessionSize": 1,
-    "aerobicLast7": 2,
+    "aerobicLast7": 3,
     "aerobicTarget": 3,
-    "daysSinceAerobic": 2.5
+    "daysSinceAerobic": 0
   },
   "alerts": [
     {
@@ -16603,13 +16633,12 @@
   ],
   "changes": [
     "You're below your PR on 18 lifts — closest wins first: Pec Fly Machine (82% of best), Incline DB Curl (84% of best), EZ Bar Curl (90% of best). Add a rep or a set before adding weight.",
-    "Hamstrings lag quads (2.78×). Keep RDLs/leg curls heavy and add a set.",
-    "Only 2/3 aerobic sessions this week — add an easy run or row."
+    "Hamstrings lag quads (2.78×). Keep RDLs/leg curls heavy and add a set."
   ],
   "timing": {
     "avgGap": 2.5,
     "longestGap": 35.7,
-    "perWeek": 4.8,
+    "perWeek": 5,
     "avgHour": 13,
     "todPref": "afternoon",
     "dow": [
@@ -16619,10 +16648,10 @@
       11,
       10,
       26,
-      29
+      30
     ],
-    "daysSinceLast": 0.9,
-    "total": 123
+    "daysSinceLast": 0,
+    "total": 124
   },
   "relstrength": {
     "bodyweightKg": 81.1,
@@ -16671,15 +16700,15 @@
   },
   "aerobic": {
     "any": true,
-    "count": 60,
-    "km7": 2.6,
-    "km28": 42.8,
-    "totalKm": 239.8,
+    "count": 61,
+    "km7": 8.4,
+    "km28": 48.6,
+    "totalKm": 245.6,
     "longest": 13.35,
     "avgHr": 142,
     "bestPace": 3.152635719905586,
-    "avgPace": 9.884613543175195,
-    "paceTrend": 0.34,
+    "avgPace": 9.895349300735944,
+    "paceTrend": 1.11,
     "zones": {
       "Z1": 0,
       "Z2": 2,
@@ -16688,8 +16717,16 @@
       "Z5": 0
     },
     "maxHr": 190,
-    "daysSinceLast": 2.5,
+    "daysSinceLast": 0,
     "recent": [
+      {
+        "t": 1798882740000,
+        "name": "Outdoor Walk",
+        "distanceKm": 5.8,
+        "durationMin": 60.88,
+        "avgHr": null,
+        "pace": 10.496551724137932
+      },
       {
         "t": 1798653600000,
         "name": "Tennis",
@@ -16721,14 +16758,6 @@
         "durationMin": 21.53,
         "avgHr": null,
         "pace": 6.332352941176471
-      },
-      {
-        "t": 1797683220000,
-        "name": "Outdoor Walk",
-        "distanceKm": 6.5,
-        "durationMin": 67.14,
-        "avgHr": null,
-        "pace": 10.329230769230769
       }
     ]
   },

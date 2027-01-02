@@ -2,15 +2,15 @@
   "_note": "Training sessions (manually mirrored from ../data.js) + a live report_snapshot computed by sync_training_snapshot.mjs from ../data.js + ../engine.js — run that script after editing data.js so this stays correlated with the workout dashboard.",
   "report_snapshot": {
     "report_date": "2027-01-02",
-    "latest_session": "Pull (09:30), no run as planned (long run next day). PRs: Pull-Ups, Cable Face Pull, Low Pulley Biceps Curl, Cable External Rotation, Bird Dog. Incline Hammer Curl kept at 16kg each for form.",
-    "sessions_logged": 123,
-    "sessions_per_week": 4.8,
+    "latest_session": "Walk — 5.8 km @ 10:30/km (Omer Runner, auto-logged) · ~352 kcal (net 265; ACSM walking, 0.7% grade, 81.1 kg) · splits 10:29, 10:40, 11:01, 10:08, 10:15 · per 500 m 10:24, 10:34, 11:04, 10:17, 10:43, 11:18, 10:03, 10:13, 10:00, 10:29, 10:18, 10:47 (last 0.3 km)",
+    "sessions_logged": 124,
+    "sessions_per_week": 5,
     "typical_time": "afternoon",
-    "aerobic_28d_km": 42.8,
-    "aerobic_sessions_28d": 10,
-    "avg_pace": "9:53/km",
+    "aerobic_28d_km": 48.6,
+    "aerobic_sessions_28d": 11,
+    "avg_pace": "9:54/km",
     "avg_hr": 142,
-    "acwr": 0.8,
+    "acwr": 0.97,
     "recommended_next": "Cardio day",
     "alerts": [
       "Nothing acutely concerning. The notes below are housekeeping, not warnings."
@@ -942,6 +942,92 @@
       "intensity": "moderate",
       "notes": "Pull (09:30): PRs on Pull-Ups, Cable Face Pull, Low Pulley Biceps Curl, Cable External Rotation, Bird Dog. No run, as planned. Duration estimated.",
       "_source": "manual log"
+    },
+    {
+      "date": "2027-01-02",
+      "type": "Outdoor Walk",
+      "duration_min": 61,
+      "intensity": "easy",
+      "notes": "5.8 km · 10:30/km · +41 m",
+      "kcal": 352,
+      "net_kcal": 265,
+      "weight_kg_used": 81.1,
+      "pace_segments": [
+        {
+          "to_km": 0.5,
+          "km": 0.5,
+          "pace_min_km": 10.4,
+          "gain_m": 0
+        },
+        {
+          "to_km": 1,
+          "km": 0.5,
+          "pace_min_km": 10.56,
+          "gain_m": 0
+        },
+        {
+          "to_km": 1.5,
+          "km": 0.5,
+          "pace_min_km": 11.07,
+          "gain_m": 0
+        },
+        {
+          "to_km": 2,
+          "km": 0.5,
+          "pace_min_km": 10.28,
+          "gain_m": 3
+        },
+        {
+          "to_km": 2.5,
+          "km": 0.5,
+          "pace_min_km": 10.71,
+          "gain_m": 3
+        },
+        {
+          "to_km": 3,
+          "km": 0.5,
+          "pace_min_km": 11.3,
+          "gain_m": 0
+        },
+        {
+          "to_km": 3.5,
+          "km": 0.5,
+          "pace_min_km": 10.05,
+          "gain_m": 7
+        },
+        {
+          "to_km": 4,
+          "km": 0.5,
+          "pace_min_km": 10.21,
+          "gain_m": 7
+        },
+        {
+          "to_km": 4.5,
+          "km": 0.5,
+          "pace_min_km": 10,
+          "gain_m": 0
+        },
+        {
+          "to_km": 5,
+          "km": 0.5,
+          "pace_min_km": 10.49,
+          "gain_m": 3
+        },
+        {
+          "to_km": 5.5,
+          "km": 0.5,
+          "pace_min_km": 10.3,
+          "gain_m": 13
+        },
+        {
+          "to_km": 5.8,
+          "km": 0.3,
+          "pace_min_km": 10.78,
+          "gain_m": 3
+        }
+      ],
+      "_source": "omer-runner",
+      "run_id": "run-202701020939-5t7x"
     }
   ]
 }
