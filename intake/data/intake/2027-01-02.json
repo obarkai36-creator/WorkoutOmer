@@ -2,10 +2,34 @@
   "date": "2027-01-02",
   "day_number": 189,
   "in_progress": true,
-  "items": [],
+  "items": [
+    {
+      "time": "09:30",
+      "name": "Black coffee",
+      "category": "drink",
+      "qty": "1 cup",
+      "kcal": 2,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0,
+      "note": "counted as 1 shot of caffeine"
+    },
+    {
+      "time": "10:35",
+      "name": "Double espresso",
+      "category": "drink",
+      "qty": "2 shots",
+      "kcal": 5,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0,
+      "fiber_g": 0
+    }
+  ],
   "sleep": null,
   "workout_today": false,
-  "caffeine_shots": 0,
+  "caffeine_shots": 3,
   "micros_sperm_priority": {
     "zinc_mg": 0,
     "selenium_mcg": 0,
